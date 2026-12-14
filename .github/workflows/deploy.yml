@@ -71,6 +71,10 @@ jobs:
 
             dir="${dir%/}"
 
+            if [ "$dir" = "valvomo-data" ]; then
+              continue
+            fi
+
             echo "Deploying: $dir"
 
             $SSH_COMMAND "$REMOTE_USER@$REMOTE_HOST" \
