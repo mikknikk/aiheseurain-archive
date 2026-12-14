@@ -1,0 +1,108 @@
+<title>Rakenna ESP32:lla huonekohtainen CO₂-seurantalaite</title>
+<description>Yhdistä ESP32 ja Sensirion SCD41, seuraa huoneen hiilidioksidipitoisuuden muutoksia ESPHome-sensorina ja tuo mittaukset Home Assistantiin. Opas käsittelee kytkennän, käyttöönoton, sijoittelun, kalibroinnin ja mittaustulosten tulkinnan.</description>
+<content:encoded><![CDATA[
+<h2>Seuraa ilmanvaihdon vaikutusta omassa huoneessa</h2>
+<p>Huoneen hiilidioksidipitoisuus muuttuu ihmisten määrän, oleskelun ja ilmanvaihdon mukaan. Yksinkertainen mittauslaite auttaa näkemään, miten nopeasti pitoisuus nousee käytön aikana ja miten se laskee tuuletuksen jälkeen. Tarkoitus ei ole rakentaa lääketieteellistä tai turvallisuuskriittistä hälytintä, vaan saada näkyviin huoneen olosuhteiden kehitys ja verrata eri ilmanvaihtotapoja.</p>
+<p>Tämä projekti eroaa aiemmin käsitellyistä ESP32-ohjauspaneelista, ruukkukasvin kosteusmittarista ja e-paperisesta kotinäytöstä: tässä pääosassa on varsinainen CO₂-mittaus ja sen aikasarjan hyödyntäminen. Laite lähettää mittaustiedot langattomasti Home Assistantiin, jossa niitä voi tarkastella historiagraafina ja käyttää omiin ilmoituksiin.</p>
+
+<h2>Valitut osat ja toimintaperiaate</h2>
+<p>Suositeltu mittausanturi on <strong>Sensirion SCD41</strong>. Se mittaa hiilidioksidia fotoakustisella NDIR-periaatteella ja tarjoaa lisäksi lämpötila- ja suhteellisen kosteuden lukemat. Anturin digitaalinen liitäntä on I²C. Valmistajan määrittelemä CO₂-mittausalue on 400–5000 ppm; ilmoitettu tarkkuus tällä alueella on mittausolosuhteista riippuen noin ±(40 ppm + 5 % lukemasta). Anturin tyypillinen vasteaika on noin minuutti, joten yksittäiseen nopeaan muutokseen ei pidä suhtautua välittömänä lukemana. <a href="https://sensirion.com/products/catalog/SCD41">Sensirionin SCD41-tuotesivu</a> ja <a href="https://sensirion.com/en/media/documents/E0F04247/631EF271/CD_DS_SCD40_SCD41_Datasheet_D1.pdf">SCD4x-datasheet</a> sisältävät tarkat tekniset rajat.</p>
+<p>ESP32 toimii Wi-Fi-yhteydellä varustettuna ohjaimena. ESPHome lukee anturia I²C-väylän kautta ja välittää CO₂-, lämpötila- ja kosteussensorit Home Assistantiin. Erillistä näyttöä ei tarvita ensimmäiseen versioon: käyttöönotto ja graafit tehdään Home Assistantin käyttöliittymässä. Näin laite pysyy pienenä ja osia tarvitaan vähemmän.</p>
+
+<h2>Tarvikkeet</h2>
+<ul>
+<li>ESP32-kehityskortti, esimerkiksi tavallinen ESP32 DevKit -kortti, jossa on Wi-Fi ja vapaat I²C-liitännät.</li>
+<li>Sensirion SCD41 -anturi valmiilla breakout-/kehityskortilla. Pelkkä paljas SMD-anturi ei ole aloittelijan juotostyöhön sopiva vaihtoehto.</li>
+<li>USB-virtalähde ja datakaapeli ESP32:n ohjelmointiin ja jatkuvaan virransyöttöön.</li>
+<li>Koekytkentälevy tai juotettava prototyyppilevy sekä hyppylankoja.</li>
+<li>Ilmaa läpäisevä kotelo, jossa anturin aukot eivät peity.</li>
+<li>Home Assistant -palvelin ja Wi-Fi-verkko.</li>
+</ul>
+<p>Valitse SCD41-moduuli, jonka valmistaja dokumentoi 3,3 voltin logiikalle sopivaksi. Breakout-korttien jännitteensieto ja mahdolliset tasonsiirtimet vaihtelevat, joten tarkista juuri ostamasi moduulin kytkentäohje. Älä oleta, että kaikkien SCD41-korttien pinnijärjestys on sama.</p>
+
+<h2>Kytkentä</h2>
+<p>Tavallisessa klassiseen ESP32-DevKit-korttiin perustuvassa prototyypissä I²C-väylän voi usein sijoittaa pinneihin GPIO21 (SDA) ja GPIO22 (SCL). Nämä eivät ole universaaleja kaikille ESP32-korteille: tarkista oman korttisi pinout ja vältä käynnistystilaan tai muihin toimintoihin varattuja pinnejä.</p>
+<ol>
+<li>Katkaise USB-virta ennen johtojen kytkemistä.</li>
+<li>Yhdistä moduulin GND ESP32:n GND-liitäntään.</li>
+<li>Yhdistä moduulin käyttöjännite sen breakout-kortin ohjeen mukaiseen 3,3 V- tai 5 V -syöttöön. Tarkista erityisesti, onko kortilla oma jännitteensäädin.</li>
+<li>Yhdistä SDA valittuun ESP32:n SDA-pinniin ja SCL vastaavaan SCL-pinniin.</li>
+<li>Tarkista, etteivät SDA ja SCL ole vaihtuneet ja ettei mikään paljas johdin pääse oikosulkuun.</li>
+<li>Kytke USB-virta ja tarkista ESPHome-lokeista, että I²C-laite löytyy. SCD4x:n oletusosoite on 0x62.</li>
+</ol>
+<p>SCD41:n anturielementin ilmanvaihtoaukkoja ei saa peittää kotelolla, teipillä tai vaahtomuovilla. Sijoita moduuli niin, että huoneilma pääsee vaihtumaan sen ympärillä.</p>
+
+<h2>ESPHome-konfiguraatio</h2>
+<p>Alla on anturin vähimmäiskonfiguraation runko klassiselle ESP32 DevKit -kortille. Lisää se omaan ESPHome-laitteesi YAML-tiedostoon ja yhdistä se jo käytössä olevaan Wi-Fi- ja Home Assistant -asetukseen. Kortin pinnejä ja alustatunnistetta pitää muuttaa, jos käytössä on jokin muu ESP32-malli.</p>
+<pre><code>i2c:
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+
+sensor:
+  - platform: scd4x
+    co2:
+      name: "Huoneen CO2"
+      id: room_co2
+    temperature:
+      name: "Huoneen lämpötila"
+    humidity:
+      name: "Huoneen suhteellinen kosteus"
+    update_interval: 60s
+</code></pre>
+<p>ESPHome dokumentoi SCD4x-komponentin suoraan: I²C-väylä on määriteltävä, anturin oletusosoite on 0x62 ja mittausten oletuspäivitysväli 60 sekuntia. Katso <a href="https://esphome.io/components/sensor/scd4x/">ESPHome SCD4x -komponentin ohje</a> ajantasaisista asetuksista, mittaustiloista ja kalibrointitoiminnoista. <a href="https://esphome.io/components/i2c/">ESPHome I²C -dokumentaatio</a> auttaa väylän vianetsinnässä.</p>
+<p>Kun konfiguraatio on tallennettu, käännä firmware ESPHomessa, asenna se ESP32:een ja tarkista laitteen lokit. Home Assistantin pitäisi löytää ESPHome-laite ja näyttää kolme mittausentiteettiä. Jos anturia ei löydy, tarkista ensin käyttöjännite, yhteinen maa, SDA/SCL-johdot, pinniasetus ja I²C-osoite.</p>
+
+<h2>Sijoittelu ja mittausten tulkinta</h2>
+<ul>
+<li>Aseta laite oleskeluvyöhykkeelle, suunnilleen huoneessa hengityskorkeudelle, mutta pois suorasta uloshengityksestä.</li>
+<li>Vältä ikkunan, ulko-oven, ilmanvaihtoventtiilin ja lämpöpatterin välitöntä läheisyyttä. Ne voivat tehdä lukemasta paikallisen ilmavirran mittarin koko huoneen sijasta.</li>
+<li>Älä sulje anturia tiiviiseen koteloon. Jätä sille esteetön ilmanvaihto ja suojaa elektroniikka kosketukselta.</li>
+<li>Anna laitteen käydä vakaasti ennen kuin teet johtopäätöksiä. Tarkastele mieluummin tuntien ja päivien kehitystä kuin yksittäistä lukemaa.</li>
+<li>Kirjaa kokeilun yhteyteen huoneen käyttö, henkilömäärä, ikkunoiden tai ovien avaaminen ja ilmanvaihdon asetukset. Näin graafin muutoksia voi verrata todellisiin tapahtumiin.</li>
+</ul>
+<p>CO₂ on hyödyllinen ilmanvaihdon ja ihmisten aiheuttaman kuormituksen indikaattori, mutta se ei mittaa hiukkasia, allergeeneja, kosteuden aiheuttamia vaurioita tai kaikkia kemiallisia epäpuhtauksia. Hyvä CO₂-lukema ei siis yksin todista sisäilmaa hyväksi, eikä tämä laite korvaa häkä- tai palovaroitinta.</p>
+
+<h2>Kalibrointi ja mittauksen luotettavuus</h2>
+<p>SCD4x:n automaattinen itsekalibrointi (ASC) on oletusarvoisesti käytössä. Valmistajan algoritmi olettaa, että anturi altistuu vähintään kerran viikossa noin 400 ppm:n ilmakehän CO₂-pitoisuudelle. Jos anturi on jatkuvasti tilassa, jossa pitoisuus ei koskaan laske lähelle tätä oletusta, automaattikalibroinnin toiminta voi vääristyä. Tarkista sijoitus ja käyttöympäristö ennen kuin luotat pitkän aikavälin lukemiin. <a href="https://sensirion.com/en/media/documents/E0F04247/631EF271/CD_DS_SCD40_SCD41_Datasheet_D1.pdf">Valmistajan datasheetin kalibrointiluku</a> kuvaa ASC:n oletukset ja pakotetun uudelleenkalibroinnin.</p>
+<p>Älä pakota kalibrointia mielivaltaisella ppm-arvolla. Pakotettu kalibrointi edellyttää vakaata, tunnettua CO₂-vertailupitoisuutta ja valmistajan määrittelemää menettelyä. ESPHome-ohjeessa neuvotaan käyttämään samaa mittaustilaa kuin normaalissa käytössä ja odottamaan vakaassa ympäristössä yli kolme minuuttia ennen kalibrointia. Jos sinulla ei ole luotettavaa vertailumittausta, jätä manuaalinen kalibrointi tekemättä.</p>
+<p>Anturin ilmoitettu tarkkuus ei tarkoita, että koteloon rakennettu kokonaislaite olisi automaattisesti yhtä tarkka. Lämpö komponenttien lähellä, ilmavirta, virtalähde, asennus ja anturin käsittely vaikuttavat lopputulokseen. Käytä laitetta ennen kaikkea saman huoneen trendien ja muutosten seurantaan.</p>
+
+<h2>Home Assistant: graafi ja käytännön kokeilu</h2>
+<p>Luo Home Assistantiin historiagraafi CO₂-entiteetistä ja lisää samaan näkymään lämpötila sekä kosteus. Näin näet, liittyvätkö pitoisuuden muutokset esimerkiksi huoneen käyttöön tai tuuletukseen. Lisää tarvittaessa pitkäaikainen tilasto ja ilmoitus, joka perustuu itse valitsemaasi rajaan ja riittävän pitkään keskiarvoon. Älä tee ilmoituksesta yhden mittauspisteen perusteella laukeavaa hälytystä.</p>
+<ol>
+<li>Seuraa ensin tyhjää huonetta muutaman tunnin ajan ja tarkista, että lukema pysyy uskottavana.</li>
+<li>Pidä huoneessa tavanomainen oleskelujakso ja merkitse sen alku sekä loppu.</li>
+<li>Avaa ikkuna tai muuta ilmanvaihtoa hallitusti ja tarkkaile, miten mittaus reagoi.</li>
+<li>Toista koe eri päivinä ja eri henkilömäärillä. Vertaa käyriä, älä vain yksittäisiä huippuarvoja.</li>
+<li>Muuta ilmoituksen rajaa vasta, kun olet nähnyt oman tilasi normaalin vaihtelun ja ymmärrät anturin vasteviiveen.</li>
+</ol>
+<p>Yksinkertainen jatkokehitys on lisätä toinen samanlainen anturi eri huoneeseen. Useamman huoneen vertailu auttaa huomaamaan, missä ilmanvaihto toimii eri tavoin. Merkitse laitteet ja niiden sijainnit selkeästi, jotta Home Assistantin historiat eivät sekoitu keskenään.</p>
+
+<h2>Vaikeustaso, aika ja kustannukset</h2>
+<p><strong>Vaikeustaso:</strong> aloittelija–keskitaso, jos käytät valmista SCD41-breakout-korttia ja ESPHome on jo tuttu. Jos rakennat oman piirilevyn tai kirjoitat mittausajurin itse, työ muuttuu selvästi vaativammaksi.</p>
+<p><strong>Arvioitu toteutusaika:</strong> noin 2–4 tuntia valmiilla moduulilla, ESPHome-ympäristöllä ja Home Assistantilla. Ensimmäisen käyttöönoton ongelmanratkaisu ja kotelon suunnittelu voivat pidentää aikaa.</p>
+<p><strong>Kustannukset:</strong> suurin yksittäinen kustannus on SCD41-moduuli; lisäksi tarvitaan ESP32-kortti, johdot, USB-virtalähde ja kotelo. Hinnat vaihtelevat moduulin, breakout-kortin ja myyjän mukaan, joten tarkista osat ennen tilaamista.</p>
+<p><strong>Sopii:</strong> harrastajalle, joka haluaa oppia I²C-anturin, ESPHomen ja Home Assistantin yhdistämistä ja seurata oman kodin ilmanvaihdon vaikutuksia.</p>
+
+<h2>Vaihtoehtoiset toteutustavat</h2>
+<ul>
+<li><strong>Valmis CO₂-monitorin firmware:</strong> <a href="https://github.com/confirm/CO2-sensors">confirm/CO2-sensors</a> tarjoaa ESP32- ja SCD41-pohjaisen esimerkin, jossa on OLED-näyttö, 3D-tulostettava kotelo sekä Prometheus/Grafana-mittausdata. Se sopii, jos haluat Home Assistantin sijasta teknisemmän metriikkaputken.</li>
+<li><strong>Yksinkertainen itsenäinen näyttölaite:</strong> <a href="https://www.schematik.io/projects/build-a-co2-room-monitor">Schematikin CO₂-monitoriohje</a> näyttää ESP32:n, SCD41:n ja pienen OLED-näytön yhdistelmän ilman täyttä kodin automaatiojärjestelmää. Se on hyvä vaihtoehto, jos haluat lukeman näkyviin suoraan laitteessa.</li>
+<li><strong>Monianturinen ilmanlaatumittari:</strong> <a href="https://github.com/roepkefeller/air-quality-sensor">roepkefeller/air-quality-sensor</a> yhdistää SCD41:n muihin ilmanlaatuantureihin, ESPHomeen ja Home Assistantiin. Se on selvästi laajempi ja vaativampi jatkoprojekti kuin tässä kuvattu CO₂-perusmittari.</li>
+</ul>
+
+<h2>Turvallisuus ja rajaukset</h2>
+<p>Käytä vain valmistajan määrittelemää pienjännite-USB-virtalähdettä. Älä kytke verkkosähköä koekytkentälevyyn tai mikrokontrollerin pinneihin. Kiinnitä johdot niin, etteivät ne irtoa tai aiheuta oikosulkua, ja pidä laite poissa kosteista paikoista. Säilytä Wi-Fi-salaisuudet ESPHomen secrets-tiedostossa, älä lähdekoodissa. Älä avaa Home Assistantia tai laitteen hallintapalvelua internetiin ilman asianmukaista suojausta.</p>
+<p>Laite ei ole sertifioitu sisäilma-, työterveys- tai turvallisuusmittari. Älä käytä sitä ainoana perusteena ilmanvaihdon, työskentelyn tai rakennuksen turvallisuutta koskeville päätöksille. Jos epäilet sisäilmaongelmaa, selvitä syy asianmukaisilla mittauksilla ja asiantuntija-arviolla.</p>
+
+<h2>Hyödylliset projektit ja dokumentaatio</h2>
+<ul>
+<li><a href="https://esphome.io/components/sensor/scd4x/">ESPHome: SCD4x-komponentti</a> – valmis ajuri, asetukset, mittaustilat ja kalibrointitoiminnot.</li>
+<li><a href="https://sensirion.com/products/catalog/SCD41">Sensirion SCD41</a> – valmistajan tuotesivu, mittausalue ja tekniset ominaisuudet.</li>
+<li><a href="https://sensirion.com/en/media/documents/E0F04247/631EF271/CD_DS_SCD40_SCD41_Datasheet_D1.pdf">Sensirion SCD4x datasheet</a> – sähköiset rajat, vasteajat, ASC-oletukset ja kalibrointiohjeet.</li>
+<li><a href="https://github.com/confirm/CO2-sensors">confirm/CO2-sensors</a> – valmis ESPHome-esimerkki, laitteisto ja 3D-kotelon tiedostot.</li>
+<li><a href="https://www.schematik.io/projects/build-a-co2-room-monitor">Schematik: Build a CO2 Room Monitor</a> – itsenäisen ESP32 + SCD41 + OLED -laitteen vaiheittainen toteutus.</li>
+</ul>
+<p>Aloita yhdellä huoneella ja ilman näyttöä. Kun mittaus, Wi-Fi-yhteys ja Home Assistantin historiagraafi toimivat luotettavasti, lisää kotelo, paikallinen merkkivalo tai toinen mittauspiste. Pidä ensimmäinen versio mahdollisimman yksinkertaisena: silloin on helpompi erottaa anturin, kytkennän ja ohjelmiston ongelmat toisistaan.</p>
+]]></content:encoded>
