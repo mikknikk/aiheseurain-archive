@@ -16,12 +16,20 @@ concurrency:
 
 jobs:
   deploy:
-    name: Deploy root directories
+    name: Deploy archive and Valvomo data
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Generate Valvomo JSON data
+        run: |
+          set -euo pipefail
+
+          python3 .github/scripts/generate_valvomo_data.py \
+            --archive-root . \
+            --output-dir valvomo-data
 
       - name: Install SSH configuration
         env:
@@ -31,13 +39,13 @@ jobs:
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
 
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          printf '%s\\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
 
-          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf '%s\\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
 
-      - name: Deploy directories
+      - name: Deploy archive directories
         env:
           REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
           REMOTE_PATH: ${{ secrets.REMOTE_PATH }}
@@ -56,7 +64,7 @@ jobs:
           $SSH_COMMAND "$REMOTE_USER@$REMOTE_HOST" \
             "mkdir -p '$REMOTE_PATH'"
 
-          echo "Deploying root directories..."
+          echo "Deploying archive directories..."
 
           for dir in */; do
             [ -d "$dir" ] || continue
@@ -74,5 +82,16 @@ jobs:
               "$dir/" \
               "$REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH/$dir/"
           done
+
+          echo "Deploying Valvomo JSON data..."
+
+          $SSH_COMMAND "$REMOTE_USER@$REMOTE_HOST" \
+            "mkdir -p '/home/aiheseurain/aiheseurain/public/valvomo/data'"
+
+          rsync -az --delete \
+            --itemize-changes \
+            -e "$SSH_COMMAND" \
+            "valvomo-data/" \
+            "$REMOTE_USER@$REMOTE_HOST:/home/aiheseurain/aiheseurain/public/valvomo/data/"
 
           echo "Deployment completed successfully."
