@@ -1,0 +1,17 @@
+Kattavan tämän ajon haun perusteella ei löytynyt uusia Suomessa järjestettäviä intialaisten elokuvien näytöksiä eikä aiemmin ilmoittamattomia hiljattain menneitä näytöksiä.
+
+Tarkistetut lähteet ja hakunäkökulmat:
+- Leffa-ajat.fi:n Helsingin päivittäinen näytöslista 15.12.2026 sekä sen elokuvien, paikkojen ja näytösaikojen tiedot.
+- Huts.fi:n Suomenlaajuinen elokuvanäytösten kooste (113 tapahtumaa, 25 tapahtumapaikkaa; päivitys 12.12.2026).
+- Kinossa.fi:n Suomen elokuvateatterien koonti ja tulevien näytösten lista.
+- Leffavuoro.fi:n Helsingin 20 elokuvateatterin näytöskooste.
+- Kinoafisha.info:n Helsingin teatterikohtaiset ohjelmistot ja Suomen tulevien elokuvajulkaisujen luettelo.
+- Helsingin elokuvatapahtumien koosteet GoWith.events-, Mitä menoa- ja Meet-Date-Party-palveluissa.
+- Erilliset haut Bollywood-, tamil-, telugu-, malajalam- ja intialaisiin elokuviin sekä Suomessa järjestettäviin intialaisen elokuvan näytöksiin liittyvillä hakutermeillä.
+- Aiempi julkaistu näytösvahtisyöte: feeds/intialaiset-elokuvat/screening-monitor.xml. Syötteessä ei ollut aiempia näytösitemeitä.
+
+Tarkistetuissa ajantasaisissa Suomen näytöskoosteissa ei tullut vastaan intialaiseksi tunnistettavaa elokuvaa eikä hakutuloksista löytynyt Suomessa järjestettävää intialaisen elokuvan erikoisnäytöstä tai festivaalinäytöstä. Hakutuloksissa esiintyneet intialaiset elokuvatapahtumat koskivat Intiassa järjestettävää IFFK-festivaalia, eivät Suomessa järjestettäviä näytöksiä, joten niitä ei sisällytetä tähän raporttiin.
+
+Haku painottui 15.12.2026 ajantasaisiin ohjelmistoihin sekä niiden kautta löytyviin lähteisiin. Kaikkien Suomen pienten paikallisten tapahtumapaikkojen omia ohjelmistoja ei voitu erikseen varmentaa. Siksi tulos ei todista, ettei yksittäisiä paikallisia näytöksiä voisi olla olemassa; julkaistavaa, lähteistettyä näytöstä ei kuitenkaan löytynyt.
+
+JSON sisältää tyhjän screenings-taulukon. Tämä on normaali no-report-tulos, ei tekninen virhe.
