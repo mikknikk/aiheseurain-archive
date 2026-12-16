@@ -74,8 +74,18 @@ def collect_tasks(archive_root: Path) -> list[dict]:
                 metadata = read_json(task_dir / "metadata.json")
                 failure = read_json(task_dir / ".failure.json")
                 task_id = str(publication.get("task_id") or task_dir.name)
-                topic_id = str(publication.get("topic_id") or metadata.get("topic_id") or "")
-                task_type_id = str(publication.get("task_type_id") or metadata.get("task_type_id") or "")
+                topic_id = str(
+                    publication.get("topic_id")
+                    or metadata.get("topic_id")
+                    or failure.get("topic_id")
+                    or ""
+                )
+                task_type_id = str(
+                    publication.get("task_type_id")
+                    or metadata.get("task_type_id")
+                    or failure.get("task_type_id")
+                    or ""
+                )
                 has_report = (task_dir / "item.xml").is_file()
                 has_no_report = (task_dir / "no-report").is_file()
                 completed = (task_dir / "task-completed").is_file()
