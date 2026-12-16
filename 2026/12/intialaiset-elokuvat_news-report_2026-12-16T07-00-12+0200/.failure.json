@@ -1,0 +1,8 @@
+{
+  "task_id": "intialaiset-elokuvat_news-report_2026-12-16T07-00-12+0200",
+  "expected_task_id": "intialaiset-elokuvat_news-report_2026-12-16T07-00-14+0200",
+  "topic_id": "",
+  "task_type_id": "",
+  "failed_at": "2026-12-16T09:27:51.590388+02:00",
+  "failure_reason": "Inbox task_id mismatch: folder task_id 'intialaiset-elokuvat_news-report_2026-12-16T07-00-12+0200' does not match current-task.json task_id 'intialaiset-elokuvat_news-report_2026-12-16T07-00-14+0200'. Delivery rejected before RSS publication."
+}
