@@ -1,6 +1,6 @@
 # Arkistorepositorio
 
-Arkistorepositorio (`mikknikk/aiheseurain-archive`) sisältää Aiheseurain-järjestelmän käsitellyt toimitukset sekä raportintuottajan käyttämät tehtävätilannekuvat.
+Arkistorepositorio (`mikknikk/aiheseurain-archive`) sisältää Aiheseurain-järjestelmän käsitellyt toimitukset ja niiden arkistometatiedot.
 
 ## Hakemistorakenne
 
@@ -24,14 +24,9 @@ Toimituskansion sisäinen rakenne säilyy tehtävätyypin mukaisena. Tavallisia 
 
 Arkistopolkujen muodostaminen ja toimitusten etsiminen on keskitetty Aiheseurain-repositorion `scripts/archive.py`-moduuliin. Muut skriptit käyttävät samaa logiikkaa. Myös myöhemmin kehitettävän Valvomon arkistohakujen tulee perustua tähän yhteiseen arkistorajapintaan.
 
-## Raportintuottajan tehtävätilan peilit
+## Tehtävätilannekuvat
 
-Arkistorepositorion juuressa ylläpidetään kahta tehtäväkierron tilannekuvaa:
-
-- `current-task.json`: aktiivinen tehtäväpyyntö.
-- `completed-tasks.json`: valmistuneiden tehtävien historia.
-
-Aiheseurain-repositorion tehtäväkierron workflow päivittää nämä tiedostot aina, kun se tallentaa uuden tehtävätilan. Raportintuottajan tulee lukea molemmat tiedostot samasta Arkistorepositorion commitista. Alkuperäiset kirjoituslähteet ovat edelleen Aiheseurain-repositorion `tasks/`-hakemistossa; Arkistorepositorion juuritason tiedostot ovat raportintuottajan lukukopiot.
+Raportintuottajan käyttämät `current-task.json`- ja `completed-tasks.json`-tilannekuvat eivät kuulu Arkistorepositorioon. Ne julkaistaan Aiheseurain-repositorion tehtäväkierron yhteydessä Inbox-repositorion juureen. Arkistorepositorio sisältää vain käsitellyt toimitukset ja niiden arkistotiedot.
 
 ## Järjestelmän muut repositoriot
 
