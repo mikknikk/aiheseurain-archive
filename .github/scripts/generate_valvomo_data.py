@@ -72,6 +72,7 @@ def collect_tasks(archive_root: Path) -> list[dict]:
 
                 publication = read_json(task_dir / ".publication.json")
                 metadata = read_json(task_dir / "metadata.json")
+                failure = read_json(task_dir / ".failure.json")
                 task_id = str(publication.get("task_id") or task_dir.name)
                 topic_id = str(publication.get("topic_id") or "")
                 task_type_id = str(publication.get("task_type_id") or "")
@@ -79,17 +80,20 @@ def collect_tasks(archive_root: Path) -> list[dict]:
                 has_no_report = (task_dir / "no-report").is_file()
                 completed = (task_dir / "task-completed").is_file()
 
-                if has_report:
+                failed = (task_dir / "task-failed").is_file()
+
+                if failed:
+                    result = "failed"
+                    status = "failed"
+                elif has_report:
                     result = "report"
+                    status = "completed" if completed else "incomplete"
                 elif has_no_report:
                     result = "no-report"
+                    status = "completed" if completed else "incomplete"
                 else:
                     result = "unknown"
-
-                if completed:
-                    status = "completed"
-                else:
-                    status = "incomplete"
+                    status = "completed" if completed else "incomplete"
 
                 pub_date = str(publication.get("pubDate") or "") or None
                 published_at = iso_from_rfc822(pub_date)
@@ -101,6 +105,9 @@ def collect_tasks(archive_root: Path) -> list[dict]:
                     "archive_path": task_dir.relative_to(archive_root).as_posix(),
                     "status": status,
                     "result": result,
+                    "failure_reason": failure.get("failure_reason") or ((task_dir / "task-failed").read_text(encoding="utf-8").strip() if failed else None),
+                    "expected_task_id": failure.get("expected_task_id"),
+                    "failed_at": failure.get("failed_at"),
                     "period_start": metadata.get("period_start"),
                     "period_end": metadata.get("period_end"),
                     "pubDate": pub_date,
@@ -164,7 +171,8 @@ def main() -> int:
         "generated_at": generated_at,
         "task_count": len(tasks),
         "completed_count": sum(1 for task in tasks if task["status"] == "completed"),
-        "incomplete_count": sum(1 for task in tasks if task["status"] != "completed"),
+        "incomplete_count": sum(1 for task in tasks if task["status"] == "incomplete"),
+        "failed_count": sum(1 for task in tasks if task["status"] == "failed"),
         "report_count": sum(1 for task in tasks if task["result"] == "report"),
         "no_report_count": sum(1 for task in tasks if task["result"] == "no-report"),
         "topic_count": len(topics),
