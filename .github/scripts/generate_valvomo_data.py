@@ -73,17 +73,20 @@ def collect_tasks(archive_root: Path) -> list[dict]:
                 publication = read_json(task_dir / ".publication.json")
                 metadata = read_json(task_dir / "metadata.json")
                 failure = read_json(task_dir / ".failure.json")
+                task_snapshot = read_json(task_dir / ".task.json")
                 task_id = str(publication.get("task_id") or task_dir.name)
                 topic_id = str(
                     publication.get("topic_id")
                     or metadata.get("topic_id")
                     or failure.get("topic_id")
+                    or task_snapshot.get("topic_id")
                     or ""
                 )
                 task_type_id = str(
                     publication.get("task_type_id")
                     or metadata.get("task_type_id")
                     or failure.get("task_type_id")
+                    or task_snapshot.get("task_type_id")
                     or ""
                 )
                 has_report = (task_dir / "item.xml").is_file()
@@ -118,8 +121,9 @@ def collect_tasks(archive_root: Path) -> list[dict]:
                     "failure_reason": failure.get("failure_reason") or ((task_dir / "task-failed").read_text(encoding="utf-8").strip() if failed else None),
                     "expected_task_id": failure.get("expected_task_id"),
                     "failed_at": failure.get("failed_at"),
-                    "period_start": metadata.get("period_start"),
+                    "period_start": metadata.get("period_start") or task_snapshot.get("period_start"),
                     "period_end": metadata.get("period_end"),
+                    "profiles": task_snapshot.get("profiles") if isinstance(task_snapshot.get("profiles"), list) else [],
                     "pubDate": pub_date,
                     "published_at": published_at,
                     "guid": publication.get("guid"),
