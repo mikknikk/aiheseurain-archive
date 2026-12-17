@@ -1,0 +1,13 @@
+Suomen kaikkia intialaisiin elokuviin liittyviä julkisia näytöksiä koskeva haku tehtiin. Uusia tulevia tai hiljattain menneitä, aiemmissa raporteissa ilmoittamattomia näytöksiä ei löytynyt. Tämä on normaali no-report-tulos, ei tiedonhakua koskeva tekninen virhe.
+
+Tarkistetut lähteet ja havainnot:
+- Finnkinon virallinen Ramayana: Rise of a Legend -elokuvasivu ilmoittaa, ettei elokuvalle ole näytösaikoja saatavilla. Finnkinon ohjelmistosta ei löytynyt muitakaan intialaisia elokuvia.
+- BioRexin ajankohtainen ohjelmisto ja Ramayana-elokuvan virallinen teatterisivu eivät näyttäneet tulevia näytöksiä.
+- Kinoon.fi:n koko Suomen elokuvavalikoimasta ei löytynyt nykyisiä tai tulevia intialaisia elokuvia. Ramayanan näytössivulla ei ollut tulevan viikon näytöksiä.
+- NytLeffaan.fi:n koko Suomen ohjelmistoluettelossa ei ollut Ramayanaa tai muita tunnistettavia intialaisia elokuvia.
+- Valkokangas.appin Helsingin seuraavan viikon ohjelmistosta ei löytynyt Ramayana- tai Indian-merkintöjä.
+- Leffavuoro.fi:n Helsingin teatterikoosteesta ei löytynyt intialaisia elokuvia.
+- HUTS:n koko Suomen näytöstapahtumien listasta sekä Helsingin kaupungin tapahtumakalenterista ei löytynyt intialaisia elokuvanäytöksiä.
+- Aiemmassa screening-monitor-julkaisussa on jo ilmoitettu Ramayana: Rise of a Legend -elokuvan 23 mennyttä näytöstä ajalta 17.11.–2.12.2026. Näitä ei toistettu. Uusia vastaavia näytöksiä 3.–17.12.2026 ei löytynyt.
+
+Haku kattoi elokuvateatterien virallisia ohjelmistoja, koko Suomen näytösaikojen koontipalveluita sekä tapahtumakalentereita. screenings.json sisältää siksi kelvollisen tyhjän screenings-taulukon. item.xml-tiedostoa ei luotu, koska raportoitavia näytöksiä ei löytynyt.
