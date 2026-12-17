@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "intialaiset-elokuvat",
+  "task_type_id": "screening-monitor",
+  "generated_at": "2026-12-17T08:06:00+02:00",
+  "period_start": null,
+  "period_end": "2026-12-17T08:06:00+02:00",
+  "screenings": [
+    {
+      "screening_id": null,
+      "film": {
+        "title": "Ramayana: Rise of a Legend",
+        "original_title": "Namit Malhotra's Ramayana: Rise of a Legend",
+        "year": 2026,
+        "tmdb_id": 656908,
+        "imdb_id": "tt27988879"
+      },
+      "starts_at": "2026-12-03T13:50:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "completed",
+      "venue": {
+        "name": "Kinopalatsi Helsinki",
+        "municipality": "Helsinki",
+        "address": "Kaisaniemenkatu 2, 00100 Helsinki, Finland",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "screening": "https://kinoon.fi/esitysajat/ramayana-rise-of-a-legend?scope=FIN%3A1100",
+        "ticket": null,
+        "film": "https://www.imdb.com/title/tt27988879/"
+      },
+      "sources": [
+        {
+          "url": "https://kinoon.fi/esitysajat/ramayana-rise-of-a-legend?scope=FIN%3A1100",
+          "type": "other",
+          "accessed_at": "2026-12-17T08:06:00+02:00"
+        },
+        {
+          "url": "https://www.moviedust.com/en/finland/helsinki/cinemas/finnkino-kinopalatsi-helsinki/2026-12-02",
+          "type": "other",
+          "accessed_at": "2026-12-17T08:06:00+02:00"
+        },
+        {
+          "url": "https://www.imdb.com/title/tt27988879/",
+          "type": "other",
+          "accessed_at": "2026-12-17T08:06:00+02:00"
+        }
+      ],
+      "observed_at": "2026-12-17T08:06:00+02:00",
+      "notes": "Aiemmassa RSS-julkaisussa näytökset oli listattu 2.12. asti. Kinoon.fi:n kolmannen osapuolen ohjelmistotiedossa näkyy lisäksi 3.12. klo 13.50 näytös. Yksittäistä näytöstä ei voitu enää varmentaa teatterin omasta arkistosta; puhe- ja tekstityskieli jätetty ilmoittamatta."
+    }
+  ]
+}
