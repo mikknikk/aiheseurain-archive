@@ -1,0 +1,127 @@
+<title>Rakenna Raspberry Pi Picolla USB-makronäppäimistö – neljä painiketta omille pikanäppäimille</title>
+<description>Raspberry Pi Pico ja CircuitPython riittävät pienen USB-HID-makronäppäimistön rakentamiseen. Neljällä painikkeella voi lähettää tietokoneelle esimerkiksi kopiointi-, liittämis-, kumoamis- ja tallennuskomennot. Oppaassa käydään läpi kytkentä, CircuitPythonin asennus, Adafruit HID -kirjasto, valmis koodiesimerkki, testaus ja laajennukset.</description>
+<content:encoded><![CDATA[
+<p>Raspberry Pi Pico voi toimia tietokoneeseen liitettävänä USB-näppäimistönä. Kun siihen kytketään muutama painike, saat pienen makronäppäimistön, jolla voi lähettää toistuvia näppäinyhdistelmiä ilman erillistä sovellusta tai langatonta yhteyttä. Esimerkiksi videon- ja kuvankäsittelyssä, tekstinkäsittelyssä tai ohjelmoinnissa usein tarvittavat komennot voidaan sijoittaa omille fyysisille painikkeilleen.</p>
+<p>Tässä projektissa rakennetaan neljän painikkeen USB-HID-ohjain. Esimerkkitoiminnot ovat kopiointi, liittäminen, kumoaminen ja tallentaminen. Kyseessä on toteutettavaksi ehdotettu DIY-projekti, ei tässä raportissa fyysisellä laitteella testattu valmis rakennelma. Kytkentä ja ohjelma perustuvat Raspberry Pi:n ja CircuitPythonin dokumentoituihin ominaisuuksiin.</p>
+
+<h2>1. Toimintaperiaate</h2>
+<p>Raspberry Pi Pico toimii USB-kaapelilla tietokoneeseen liitettynä HID-laitteena (Human Interface Device). HID on sama yleinen USB-laiteluokka, jota tavalliset näppäimistöt käyttävät. Tietokone tunnistaa Picon näppäimistöksi, ja mikrokontrolleri lähettää painalluksen yhteydessä valitun näppäinyhdistelmän.</p>
+<p>Painikkeet luetaan Picon GPIO-tuloista. CircuitPythonin sisäinen <code>keypad</code>-moduuli hoitaa painikkeiden tilan lukemisen ja kontaktien värähtelyn suodatukseen tarvittavan skannauksen. Erillistä painikeajuria tai ulkoisia ylösvetovastuksia ei tarvita, koska käytämme Picon sisäisiä pull-up-vastuksia.</p>
+
+<h2>2. Tarvikkeet</h2>
+<ul>
+<li>Raspberry Pi Pico (RP2040; tavallinen USB-liitännällä varustettu Pico riittää, Pico W:tä ei tarvita).</li>
+<li>Neljä hetkellisesti sulkeutuvaa painiketta, esimerkiksi tavallisia piirilevylle tarkoitettuja painonappeja tai neljä pientä arcade-painiketta.</li>
+<li>Leipälauta ja naaras–uros- tai uros–uros-jumpperijohtoja Picon liittämiseen.</li>
+<li>USB-datakaapeli, jolla Pico voidaan liittää tietokoneeseen.</li>
+<li>Tietokone CircuitPythonin asentamista ja tiedostojen kopiointia varten.</li>
+<li>Valinnainen kotelo, etulevy ja painikkeiden merkinnät.</li>
+</ul>
+<p><strong>Vaikeustaso:</strong> aloittelija–keskitaso. <strong>Arvioitu toteutusaika:</strong> noin 30–60 minuuttia, jos CircuitPython on ennestään vieras. <strong>Kustannus:</strong> suuntaa-antavasti noin 5–20 euroa ilman työkaluja; hinta riippuu Picon hankintapaikasta, painikkeista ja kotelosta. Juottamista ei tarvita, jos käytät leipälautaa ja siihen sopivia painikkeita.</p>
+
+<h2>3. Kytkentä</h2>
+<p>Yhdistä jokainen painike yhden GPIO-pinnin ja maan (GND) väliin. Painikkeella ei ole tässä kytkennässä napaisuutta. Käytämme neljää peräkkäistä GPIO-pinniä:</p>
+<ul>
+<li>Painike 1: GP2, fyysinen pinni 4.</li>
+<li>Painike 2: GP3, fyysinen pinni 5.</li>
+<li>Painike 3: GP4, fyysinen pinni 6.</li>
+<li>Painike 4: GP5, fyysinen pinni 7.</li>
+<li>Kaikkien painikkeiden toinen liitäntä yhdistetään samaan GND-pinniin, esimerkiksi fyysiseen pinniin 3.</li>
+</ul>
+<p>Kun painiketta ei paineta, GPIO-tulo pysyy sisäisen ylösvetovastuksen ansiosta HIGH-tilassa. Painettaessa kytkin yhdistää tulon maahan ja tila muuttuu LOW-tilaksi. Tästä syystä koodissa käytetään asetusta <code>value_when_pressed=False</code> ja <code>pull=True</code>.</p>
+<p><strong>Älä kytke painikkeita 5 voltin tai 3,3 voltin syöttöön.</strong> Tässä projektissa painikkeet kytketään ainoastaan GPIO-tulon ja GND:n väliin. Picon GPIO-pinnit ovat 3,3 voltin logiikkaa, eivätkä ne ole 5 voltin sietäviä. Tarkista fyysinen pinninumero Picon pinout-kaaviosta ennen virran kytkemistä.</p>
+
+<h2>4. Asenna CircuitPython Picoon</h2>
+<ol>
+<li>Avaa <a href="https://circuitpython.org/board/raspberry_pi_pico/">Raspberry Pi Pico -laitteen CircuitPython-lataussivu</a> ja lataa Picolle tarkoitettu vakaa UF2-versio. Raportin laatimishetkellä sivu tarjosi CircuitPython 11.0.0 -version.</li>
+<li>Irrota Pico USB:stä. Paina ja pidä pohjassa BOOTSEL-painiketta ja liitä USB-kaapeli tietokoneeseen.</li>
+<li>Kun tietokoneelle ilmestyy <code>RPI-RP2</code>-asema, vapauta BOOTSEL ja kopioi ladattu UF2-tiedosto asemalle.</li>
+<li>Pico käynnistyy uudelleen ja tietokoneelle ilmestyy <code>CIRCUITPY</code>-asema. Jos asema ei ilmesty, varmista ensin, että USB-kaapeli siirtää dataa eikä ole pelkkä latauskaapeli.</li>
+</ol>
+<p>Asennuksen jälkeen Picon tiedostoja voi muokata tavallisella tekstieditorilla. CircuitPython suorittaa juurihakemistossa olevan <code>code.py</code>-tiedoston automaattisesti käynnistyksen yhteydessä ja yleensä myös tiedoston tallentamisen jälkeen.</p>
+
+<h2>5. Asenna USB-näppäimistökirjasto</h2>
+<p>Projektin näppäimistötoiminnot toteutetaan Adafruitin CircuitPython HID -kirjastolla. Picon <code>keypad</code>-moduuli sisältyy CircuitPythoniin, joten sitä ei tarvitse asentaa erikseen.</p>
+<ol>
+<li>Avaa <a href="https://circuitpython.org/libraries">CircuitPython Libraries -lataussivu</a> ja lataa samaan CircuitPython-versioon sopiva Adafruit Library Bundle.</li>
+<li>Pura paketti ja etsi siitä kansio <code>adafruit_hid</code>.</li>
+<li>Luo Picon <code>CIRCUITPY</code>-asemalle kansio <code>lib</code>, jos sitä ei vielä ole.</li>
+<li>Kopioi <code>adafruit_hid</code>-kansio kokonaisuudessaan <code>CIRCUITPY/lib/</code>-hakemistoon.</li>
+</ol>
+<p>Älä kopioi koko kirjastopakettia sellaisenaan Picon juureen. Tarvitset tähän projektiin vain HID-kirjaston ja CircuitPythonin omat sisäänrakennetut moduulit.</p>
+
+<h2>6. Ohjelma: neljä pikanäppäintä</h2>
+<p>Tallenna seuraava koodi Picon juureen tiedostoksi <code>code.py</code>. Windows- ja Linux-koneissa käytetään tavallisesti Control-näppäintä. macOS:ssa vastaava muokkausnäppäin on Command, joka vastaa HID-kirjaston <code>Keycode.GUI</code>-arvoa. Valitse koodista omaa käyttöjärjestelmääsi vastaava asetus.</p>
+<pre><code>import board
+import keypad
+import usb_hid
+
+from adafruit_hid.keyboard import Keyboard
+from adafruit_hid.keycode import Keycode
+
+# Windows / Linux:
+MODIFIER = Keycode.CONTROL
+
+# macOS: kommentoi edellinen rivi ja ota tämä käyttöön.
+# MODIFIER = Keycode.GUI
+
+keyboard = Keyboard(usb_hid.devices)
+
+# Jokainen painike yhdistää GPIO-pinnin maahan.
+# key_number 0 = GP2, 1 = GP3, 2 = GP4, 3 = GP5.
+keys = keypad.Keys(
+    (board.GP2, board.GP3, board.GP4, board.GP5),
+    value_when_pressed=False,
+    pull=True,
+    interval=0.02,
+)
+
+actions = (
+    (MODIFIER, Keycode.C),  # Kopioi
+    (MODIFIER, Keycode.V),  # Liitä
+    (MODIFIER, Keycode.Z),  # Kumoa
+    (MODIFIER, Keycode.S),  # Tallenna
+)
+
+while True:
+    event = keys.events.get()
+    if event and event.pressed:
+        keyboard.send(*actions[event.key_number])</code></pre>
+<p>Ohjelman tapahtumasilmukka reagoi vain painikkeen painamiseen, ei sen vapauttamiseen. Näin yksi painallus lähettää yhden näppäinyhdistelmän. <code>keypad.Keys</code>-moduulin oletusarvoinen 20 millisekunnin skannausväli auttaa suodattamaan painikkeiden mekaanista kontaktivärähtelyä. <code>keyboard.send()</code> painaa yhdistelmän ja vapauttaa näppäimet automaattisesti.</p>
+<p>Jos haluat vaihtaa toimintoja, muokkaa vain <code>actions</code>-taulukkoa. Esimerkiksi <code>Keycode.CONTROL</code> voidaan yhdistää muihin HID-näppäinkoodeihin. Huomaa, että sovellukset voivat käyttää samoille yhdistelmille eri toimintoja. Testaa pikanäppäimet aina siinä ohjelmassa, jossa aiot käyttää ohjainta.</p>
+
+<h2>7. Testaa ohjain</h2>
+<ol>
+<li>Irrota Pico USB:stä ja tarkista vielä painikkeiden johdot sekä yhteinen GND-yhteys.</li>
+<li>Liitä Pico tietokoneeseen. Sen pitäisi näkyä USB-näppäimistönä ja <code>CIRCUITPY</code>-asemana.</li>
+<li>Avaa ensin tyhjä tekstieditori tai muu vaaraton testikenttä. Älä testaa makroja komentorivillä tai sovelluksessa, jossa pikanäppäimillä voi olla peruuttamattomia vaikutuksia.</li>
+<li>Kirjoita muutama sana, valitse teksti ja testaa kopiointi sekä liittäminen. Kokeile sitten kumoamista ja tallentamista sopivassa testiasiakirjassa.</li>
+<li>Jos painike ei toimi, tarkista sarjakonsolin virheilmoitukset, <code>board.GP2</code>-tyyppiset pinninimet, kirjaston sijainti sekä kytkennän GND-yhteys.</li>
+</ol>
+<p>Jos Pico lähettää näppäimiä jatkuvasti, irrota USB-kaapeli. Tarkista, ettei GPIO-pinni ole jäänyt pysyvästi maahan ja ettei painike ole väärin kytketty. Jos laite ei tunnistu näppäimistöksi, tarkista, että käytössä on oikealle Pico-mallille tarkoitettu CircuitPython-versio ja että <code>usb_hid</code> on käytössä kyseisessä laiteohjelmistossa.</p>
+
+<h2>8. Kotelointi ja laajennukset</h2>
+<ul>
+<li><strong>Selkeä etulevy:</strong> merkitse painikkeet niiden tehtävän mukaan tai lisää niiden viereen pienet symbolit. Painikkeiden väri ja koko voivat auttaa erottamaan usein käytetyt toiminnot.</li>
+<li><strong>Useampia toimintoja:</strong> lisää painikkeita vapaisiin GPIO-pinneihin ja vastaavat näppäinyhdistelmät <code>actions</code>-taulukkoon. Picon tavallisia GPIO-pinnejä on käytettävissä useita, mutta tarkista pinnien varaukset ja fyysinen pinout ennen laajennusta.</li>
+<li><strong>Kerroksellinen näppäimistö:</strong> lisää erillinen vaihtopainike, jolla valitaan esimerkiksi työskentely-, selain- tai mediasoitinkerros. Tällöin sama fyysinen painike voi lähettää eri komennon valitun tilan mukaan.</li>
+<li><strong>Yksittäiset näppäimet:</strong> HID-kirjastolla voi lähettää myös yksittäisiä näppäimiä, funktionäppäimiä ja hiiren tapahtumia. Tarkista käytettävissä olevat HID-luokat ja näppäinkoodit kirjaston dokumentaatiosta.</li>
+<li><strong>Luovat käyttötavat:</strong> makro-ohjainta voi käyttää esimerkiksi kuvankäsittelyn työkalujen, ääniohjelman kuljetusohjainten tai ohjelmointiympäristön yleisten komentojen laukaisemiseen. Nämä ovat sovellettavia ideoita; niiden toiminta riippuu käytetystä sovelluksesta ja sen pikanäppäinasetuksista.</li>
+</ul>
+<p>Jos haluat myöhemmin suuremman näppäimistön, voit siirtyä yksittäisistä painikkeista rivi- ja sarakematriisiin. Matriisi vähentää tarvittavien GPIO-pinnien määrää, mutta edellyttää huolellisempaa johdotusta ja mahdollisesti diodeja haamupainallusten estämiseksi. Neljän painikkeen versiossa yksittäiset tulot ovat helpompi lähtökohta.</p>
+
+<h2>Turvallisuus ja rajoitukset</h2>
+<p>USB-HID-laite voi lähettää tietokoneelle näppäinkomentoja ilman, että käyttäjä kirjoittaa niitä fyysisellä näppäimistöllä. Käytä itse rakentamaasi laitetta vain omilla tai luvallasi käytettävillä tietokoneilla. Älä liitä tuntematonta HID-laitetta työasemaan, jossa on avoimia ylläpito-, pääkäyttäjä- tai muita arkaluonteisia istuntoja. Pidä USB-kaapeli helposti irrotettavana ja testaa uudet makrot ensin tyhjässä tekstieditorissa.</p>
+<p>Ohjain ei tunnista aktiivista sovellusta eikä tarkista, onko komennolla kyseisessä tilanteessa järkevä vaikutus. Se lähettää vain näppäinyhdistelmän. Tämän vuoksi tallennus-, sulkemis- ja poistamiskomennot kannattaa lisätä vasta, kun perustoiminnot on testattu ja niiden vaikutus tunnetaan.</p>
+
+<h2>Aiheesta muualla</h2>
+<ul>
+<li><a href="https://circuitpython.org/board/raspberry_pi_pico/">CircuitPython: Raspberry Pi Pico -lataussivu</a> – oikea UF2-laiteohjelmisto ja tuetut moduulit.</li>
+<li><a href="https://learn.adafruit.com/getting-started-with-raspberry-pi-pico-circuitpython/circuitpython">Adafruit: Installing CircuitPython on Raspberry Pi Pico</a> – BOOTSEL-asennus ja CIRCUITPY-aseman käyttöönotto.</li>
+<li><a href="https://docs.circuitpython.org/en/latest/shared-bindings/keypad/">CircuitPython: keypad-moduulin dokumentaatio</a> – yksittäisten painikkeiden, painikematriisien ja tapahtumajonon käyttö.</li>
+<li><a href="https://docs.circuitpython.org/projects/hid/en/latest/">Adafruit CircuitPython HID -dokumentaatio</a> – näppäimistö- ja hiiriohjaimen luokat ja näppäinkoodit.</li>
+<li><a href="https://learn.adafruit.com/circuitpython-essentials/circuitpython-hid-keyboard-and-mouse">Adafruit: CircuitPython HID Keyboard and Mouse</a> – vaiheittainen USB-näppäimistöesimerkki ja tarvittavat kirjastot.</li>
+<li><a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html">Raspberry Pi: Pico-sarjan dokumentaatio</a> – GPIO-pinnit, virransyöttö ja laitteiston ominaisuudet.</li>
+<li><a href="https://learn.adafruit.com/piper-make-with-the-raspberry-pi-pico/pi-pico-macropad">Adafruit: Two Keyboard Macro Pad</a> – toinen, kahden painikkeen makronäppäimistötoteutus. Tässä oppaassa toteutus tehdään CircuitPythonilla ja laajennetaan neljään painikkeeseen.</li>
+</ul>
+]]></content:encoded>
