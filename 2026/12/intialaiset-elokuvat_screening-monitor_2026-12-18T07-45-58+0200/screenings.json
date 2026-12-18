@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "intialaiset-elokuvat",
+  "task_type_id": "screening-monitor",
+  "generated_at": "2026-12-18T07:49:46+02:00",
+  "period_start": null,
+  "period_end": "2026-12-18T07:49:46+02:00",
+  "screenings": [
+    {
+      "screening_id": null,
+      "film": {
+        "title": "Ramayana: Rise of a Legend",
+        "original_title": null,
+        "year": 2026,
+        "tmdb_id": 656908,
+        "imdb_id": "tt27988879"
+      },
+      "starts_at": "2026-11-07T18:45:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "completed",
+      "venue": {
+        "name": "Kino Myyri",
+        "municipality": "Vantaa",
+        "address": "Kinorinne 6, 01600 Vantaa",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "screening": "https://www.businesses10.com/FI/Vantaa/298328530028338/Rasa-Entertainment",
+        "ticket": null,
+        "film": "https://www.imdb.com/title/tt27988879/"
+      },
+      "sources": [
+        {
+          "url": "https://www.businesses10.com/FI/Vantaa/298328530028338/Rasa-Entertainment",
+          "type": "other",
+          "accessed_at": "2026-12-18T07:47:52+02:00"
+        },
+        {
+          "url": "https://kinomyyri.fi/",
+          "type": "theater",
+          "accessed_at": "2026-12-18T07:47:52+02:00"
+        }
+      ],
+      "observed_at": "2026-12-18T07:47:52+02:00",
+      "notes": "Rasa Entertainmentin 4.11.2026 julkaisema tapahtumailmoitus. Puhe- ja tekstityskieltä ei ilmoitettu näytöskohtaisesti."
+    },
+    {
+      "screening_id": null,
+      "film": {
+        "title": "Scene",
+        "original_title": null,
+        "year": 2026,
+        "tmdb_id": null,
+        "imdb_id": "tt38192494"
+      },
+      "starts_at": "2026-11-09T19:30:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "completed",
+      "venue": {
+        "name": "Kino Myyri",
+        "municipality": "Vantaa",
+        "address": "Kinorinne 6, 01600 Vantaa",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "screening": "https://kinoon.fi/esitysajat/scene?scope=uusimaa",
+        "ticket": null,
+        "film": "https://www.imdb.com/title/tt38192494/"
+      },
+      "sources": [
+        {
+          "url": "https://kinoon.fi/esitysajat/scene?scope=uusimaa",
+          "type": "other",
+          "accessed_at": "2026-12-18T07:47:52+02:00"
+        },
+        {
+          "url": "https://www.businesses10.com/FI/Vantaa/298328530028338/Rasa-Entertainment",
+          "type": "other",
+          "accessed_at": "2026-12-18T07:47:52+02:00"
+        },
+        {
+          "url": "https://kinomyyri.fi/",
+          "type": "theater",
+          "accessed_at": "2026-12-18T07:47:52+02:00"
+        }
+      ],
+      "observed_at": "2026-12-18T07:47:52+02:00",
+      "notes": "Kinoon.fi:n koontitieto sekä Rasa Entertainmentin 8.11. julkaisema lipunmyynti-ilmoitus. Puhe- ja tekstityskieltä ei ilmoitettu näytöskohtaisesti."
+    },
+    {
+      "screening_id": null,
+      "film": {
+        "title": "Scene",
+        "original_title": null,
+        "year": 2026,
+        "tmdb_id": null,
+        "imdb_id": "tt38192494"
+      },
+      "starts_at": "2026-11-13T19:30:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "completed",
+      "venue": {
+        "name": "Kino Myyri",
+        "municipality": "Vantaa",
+        "address": "Kinorinne 6, 01600 Vantaa",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "screening": "https://www.businesses10.com/FI/Vantaa/298328530028338/Rasa-Entertainment",
+        "ticket": null,
+        "film": "https://www.imdb.com/title/tt38192494/"
+      },
+      "sources": [
+        {
+          "url": "https://www.businesses10.com/FI/Vantaa/298328530028338/Rasa-Entertainment",
+          "type": "other",
+          "accessed_at": "2026-12-18T07:47:52+02:00"
+        },
+        {
+          "url": "https://kinomyyri.fi/",
+          "type": "theater",
+          "accessed_at": "2026-12-18T07:47:52+02:00"
+        }
+      ],
+      "observed_at": "2026-12-18T07:47:52+02:00",
+      "notes": "Rasa Entertainment ilmoitti 10.11. lisänäytöksen suositun kysynnän vuoksi. Puhe- ja tekstityskieltä ei ilmoitettu näytöskohtaisesti."
+    },
+    {
+      "screening_id": null,
+      "film": {
+        "title": "Saapasrasvaa",
+        "original_title": "Boot Polish",
+        "year": 1954,
+        "tmdb_id": 33544,
+        "imdb_id": "tt0046799"
+      },
+      "starts_at": "2026-11-16T19:30:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "completed",
+      "venue": {
+        "name": "Kino Kilta",
+        "municipality": "Turku",
+        "address": "Nunnankatu 4, 20700 Turku",
+        "region": "Turku"
+      },
+      "language": {
+        "dialogue": "hi",
+        "subtitles": [
+          "fi",
+          "sv",
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://taiteentalo.fi/tapahtumat/saapasrasvaa/",
+        "ticket": null,
+        "film": "https://www.imdb.com/title/tt0046799/"
+      },
+      "sources": [
+        {
+          "url": "https://taiteentalo.fi/tapahtumat/saapasrasvaa/",
+          "type": "event_calendar",
+          "accessed_at": "2026-12-18T07:47:52+02:00"
+        },
+        {
+          "url": "https://www.kinokilta.fi/film/saapasrasvaa/",
+          "type": "organizer",
+          "accessed_at": "2026-12-18T07:47:52+02:00"
+        }
+      ],
+      "observed_at": "2026-12-18T07:47:52+02:00",
+      "notes": "KUVIn aluesarjan 35 mm:n arkistonäytös."
+    },
+    {
+      "screening_id": null,
+      "film": {
+        "title": "Ramayana: Rise of a Legend",
+        "original_title": null,
+        "year": 2026,
+        "tmdb_id": 656908,
+        "imdb_id": "tt27988879"
+      },
+      "starts_at": "2026-12-18T19:00:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Finnkino Scala, sali 7",
+        "municipality": "Kuopio",
+        "address": "Ajurinkatu 16, 70110 Kuopio",
+        "region": "Kuopio"
+      },
+      "language": {
+        "dialogue": "hi",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://www.finnkino.fi/elokuvat/ramayana-rise-of-a-legend/HO00000625/?cinema=1150",
+        "ticket": "https://www.finnkino.fi/liput/valitse-paikat/?cinema=1150&showtimeId=1150-9743",
+        "film": "https://www.imdb.com/title/tt27988879/"
+      },
+      "sources": [
+        {
+          "url": "https://www.finnkino.fi/elokuvat/ramayana-rise-of-a-legend/HO00000625/?cinema=1150",
+          "type": "theater",
+          "accessed_at": "2026-12-18T07:47:52+02:00"
+        },
+        {
+          "url": "https://marketplace.epassi.fi/finnkino/info/",
+          "type": "other",
+          "accessed_at": "2026-12-18T07:47:52+02:00"
+        }
+      ],
+      "observed_at": "2026-12-18T07:47:52+02:00",
+      "notes": "Finnkinon virallinen sivu vahvistaa saman päivän näytöksen klo 19.00, hindinkielisen puheen ja englanninkieliset tekstitykset."
+    }
+  ]
+}
