@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "intialaiset-elokuvat",
+  "task_type_id": "screening-monitor",
+  "generated_at": "2026-12-18T06:34:28+02:00",
+  "period_start": null,
+  "period_end": "2026-12-18T06:34:28+02:00",
+  "screenings": [
+    {
+      "screening_id": "1150-9743",
+      "film": {
+        "title": "Ramayana: Rise of a Legend",
+        "original_title": "रामायणम्",
+        "year": 2026,
+        "tmdb_id": 656908,
+        "imdb_id": "tt27988879"
+      },
+      "starts_at": "2026-12-18T19:00:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Scala Kuopio",
+        "municipality": "Kuopio",
+        "address": null,
+        "region": "Kuopio"
+      },
+      "language": {
+        "dialogue": "hi",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://www.finnkino.fi/elokuvat/ramayana-rise-of-a-legend/HO00000625/?cinema=1150",
+        "ticket": "https://www.finnkino.fi/liput/valitse-paikat/?cinema=1150&showtimeId=1150-9743",
+        "film": "https://www.finnkino.fi/elokuvat/ramayana-rise-of-a-legend/HO00000625/"
+      },
+      "sources": [
+        {
+          "url": "https://www.finnkino.fi/elokuvat/ramayana-rise-of-a-legend/HO00000625/?cinema=1150",
+          "type": "theater",
+          "accessed_at": "2026-12-18T06:34:28+02:00"
+        },
+        {
+          "url": "https://mmd.bretbernhoft.com/films/ramayana-rise-of-a-legend-2026/",
+          "type": "other",
+          "accessed_at": "2026-12-18T06:34:28+02:00"
+        }
+      ],
+      "observed_at": "2026-12-18T06:34:28+02:00",
+      "notes": "Finnkinon elokuvasivun näytöslistassa näkyi Scala Kuopion näytös tänään klo 19.00. Sivun teatterivalinta oli Scala Kuopio; näytöstunniste 1150-9743. Puhekieli ja englanninkielinen tekstitys ilmoitettiin Finnkinon näytöstiedoissa."
+    }
+  ]
+}
