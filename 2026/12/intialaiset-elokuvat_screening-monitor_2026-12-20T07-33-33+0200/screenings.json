@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "intialaiset-elokuvat",
+  "task_type_id": "screening-monitor",
+  "generated_at": "2026-12-20T07:42:00+02:00",
+  "period_start": null,
+  "period_end": "2026-12-20T07:42:00+02:00",
+  "screenings": [
+    {
+      "screening_id": null,
+      "film": {
+        "title": "Athimanoharam",
+        "original_title": "Athimanoharam",
+        "year": 2026,
+        "tmdb_id": 1504729,
+        "imdb_id": null
+      },
+      "starts_at": "2026-12-27T19:30:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Kino Myyri",
+        "municipality": "Vantaa",
+        "address": "Kinorinne 6, 01600 Vantaa, Finland",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": "ml",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://kinomyyri.fi/film/athimanoharam/",
+        "ticket": null,
+        "film": null
+      },
+      "sources": [
+        {
+          "url": "https://kinomyyri.fi/film/athimanoharam/",
+          "type": "theater",
+          "accessed_at": "2026-12-20T07:42:00+02:00"
+        },
+        {
+          "url": "https://valkokangas.app/elokuvat/athimanoharam/",
+          "type": "other",
+          "accessed_at": "2026-12-20T07:42:00+02:00"
+        },
+        {
+          "url": "https://cinegraph.org/movies/l366-unknown",
+          "type": "other",
+          "accessed_at": "2026-12-20T07:42:00+02:00"
+        }
+      ],
+      "observed_at": "2026-12-20T07:42:00+02:00",
+      "notes": "Aiemmassa RSS-raportissa ilmoitettu näytös on edelleen tuleva. IMDb-tunniste jätetty null-arvoon, koska samannimiselle elokuvalle löytyi kaksi ristiriitaista IMDb-tietuetta."
+    }
+  ]
+}
