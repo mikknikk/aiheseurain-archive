@@ -1,8 +1,0 @@
-{
-  "task_id": "intialaiset-elokuvat_news-report_2026-12-20T07-03-35+0200",
-  "expected_task_id": "intialaiset-elokuvat_news-report_2026-12-20T07-03-35+0200",
-  "topic_id": "intialaiset-elokuvat",
-  "task_type_id": "news-report",
-  "failed_at": "2026-12-20T07:05:06.462556+02:00",
-  "failure_reason": "Invalid inbox task snapshot: Required task snapshot not found: /home/runner/work/aiheseurain-inbox/aiheseurain-inbox/intialaiset-elokuvat_news-report_2026-12-20T07-03-35+0200/.task.json"
-}
