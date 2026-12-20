@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "intialaiset-elokuvat",
+  "task_type_id": "screening-monitor",
+  "generated_at": "2026-12-20T07:25:00+02:00",
+  "period_start": null,
+  "period_end": "2026-12-20T07:25:00+02:00",
+  "screenings": []
+}

@@ -1,0 +1,16 @@
+Koko Suomen julkiset intialaisten elokuvien näytökset tarkistettiin 20.12.2026 klo 07.25 Suomen aikaa. Uusia, aiemmissa raporteissa ilmoittamattomia näytöksiä ei löytynyt. Myöskään uusia aiemmin ilmoittamatta jääneitä hiljattain menneitä näytöksiä ei löytynyt.
+
+Aiemmin julkaistussa näytösraportissa ilmoitettu malajalaminkielinen Athimanoharam-näytös Kino Myyrissä Vantaalla 27.12.2026 klo 19.30 on edelleen tuleva, mutta se ei ole uusi havainto eikä sitä toisteta tässä raportissa. Finnkinon, BioRexin ja Kino Myyrin ohjelmistoista ei löytynyt muita vahvistettuja tulevia intialaisia elokuvanäytöksiä. Myös kolmannen osapuolen näytöshakuja sekä paikallisia tapahtuma- ja levittäjälähteitä tarkistettiin.
+
+Tarkistetut lähteet:
+- Finnkino: https://www.finnkino.fi/elokuvat/
+- Finnkino: Ramayana: Rise of a Legend: https://www.finnkino.fi/en/films/ramayana/HO00000625/
+- BioRex: https://biorex.fi/
+- Kino Myyri: https://kinomyyri.fi/
+- Kino Myyrin Athimanoharam-näytös: https://kinomyyri.fi/film/athimanoharam/
+- Kinoon.fi: https://kinoon.fi/esitysajat/ramayana-rise-of-a-legend?scope=pirkanmaa
+- Leffa-ajat: https://leffajat.fi/naytosajat/
+- Kinossa: https://kinossa.fi/
+- Rasa Entertainmentin julkiset näytösilmoitukset: https://www.businesses10.com/FI/Vantaa/298328530028338/Rasa-Entertainment
+
+Näytösraportti on silti toimitettu normaalisti: screenings.json sisältää oikean skeeman mukaisen tyhjän screenings-taulukon. Tämä on normaali no-report-tulos, ei tekninen virhe.
