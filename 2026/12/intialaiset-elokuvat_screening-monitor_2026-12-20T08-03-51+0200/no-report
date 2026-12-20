@@ -1,0 +1,7 @@
+Koko Suomen julkisia intialaisten elokuvien näytöksiä tarkistettiin elokuvateatterien omista ohjelmistoista, Kinoon.fi:n ja muiden kolmansien osapuolten näytöstiedoista sekä tapahtumajärjestäjien julkisista ilmoituksista.
+
+Ainoa tällä hetkellä vahvistettu tuleva näytös on malajalamilainen Athimanoharam sunnuntaina 27.12.2026 klo 19.30 Kino Myyrissä Vantaalla. Näytös oli jo ilmoitettu 20.12. klo 07.35 julkaistussa edellisessä screening-monitor-raportissa, eikä sen aika, paikka, kieli, tekstitys tai lipunmyyntilinkki ole muuttunut. Tiedon vahvistavat teatterin oma sivu (https://kinomyyri.fi/film/athimanoharam/), Valkokangas (https://valkokangas.app/elokuvat/athimanoharam/) ja Elokuviin.com (https://elokuviin.com/elokuvat/athimanoharam). Lipunmyyntilinkki: https://kinomyyri.fi/checkout/10bbfbf0-e45c-48a6-8ff8-15f2a5761b9b/.
+
+Kino Myyrin Jana Nayagan -elokuvasivu näyttää, ettei tulevia näytöksiä ole (https://kinomyyri.fi/film/jana-nayagan/). Finnkinon Ramayana: Rise of a Legend -sivu ei ilmoita tulevia näytöksiä. Muiden teatterien, Kinoon.fi:n, Valkokankaan, Elokuviin.comin ja erikoisnäytösten haussa ei löytynyt uusia tulevia intialaisia elokuvanäytöksiä eikä aiemmin raportoimattomia hiljattain menneitä näytöksiä.
+
+Athimanoharamia ei toisteta RSS-julkaisussa, koska näytös on jo raportoitu eikä tietoon tullut muutoksia. Näin ollen toimitus on normaali no-report: screenings.json sisältää tyhjän screenings-taulukon eikä item.xml-tiedostoa luoda.
