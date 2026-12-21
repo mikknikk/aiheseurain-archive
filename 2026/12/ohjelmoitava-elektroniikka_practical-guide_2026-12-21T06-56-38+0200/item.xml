@@ -1,0 +1,141 @@
+<title>Rakenna Raspberry Pi Picolla kahden pelaajan reaktiopeli</title>
+<description>Raspberry Pi Pico, yksi LED ja kaksi painiketta riittävät kahden pelaajan reaktiopeliin. MicroPython-ohjelma arpoo lähtöhetken, tunnistaa varaslähdöt, mittaa reaktioajan mikrosekunteina ja kertoo voittajan Thonny-serial-ikkunassa.</description>
+<content:encoded><![CDATA[
+<p>Raspberry Pi Picosta saa rakennettua yksinkertaisen kahden pelaajan reaktiopelin ilman näyttöä, erillistä ohjainpiiriä tai ulkoisia kirjastoja. Yksi LED toimii lähtömerkkinä, kaksi painiketta pelaajien ohjaimina ja tietokoneen Thonny-ohjelman sarjaportti näyttää tuloksen. Projekti sopii aloittelijalle, mutta tarjoaa myös jatkokehitysmahdollisuuksia esimerkiksi pistelaskuun, äänimerkkeihin ja tulosten tallentamiseen.</p>
+
+<h2>Mitä rakennetaan?</h2>
+<p>Peli sytyttää LEDin satunnaisen odotusajan jälkeen. Pelaajat yrittävät painaa omaa painikettaan mahdollisimman nopeasti LEDin sytyttyä. Ohjelma mittaa ajan LEDin syttymisestä ensimmäiseen painallukseen ja ilmoittaa voittajan sekä reaktioajan millisekunteina.</p>
+<p>Jos painiketta painetaan ennen lähtömerkkiä, ohjelma tulkitsee sen varaslähdöksi ja aloittaa kierroksen uudelleen. Jos molemmat painikkeet ovat painettuina tuloksen tarkistushetkellä, kierros päättyy tasapeliin. Tämä tekee pelistä hieman monipuolisemman kuin pelkkä yhden painikkeen reaktioaikamittari.</p>
+
+<h2>Tarvikkeet</h2>
+<ul>
+<li>Raspberry Pi Pico tai Pico 2, mieluiten valmiiksi juotetuilla pinneillä.</li>
+<li>Yksi tavallinen LED.</li>
+<li>Yksi 220–330 ohmin vastus LEDille.</li>
+<li>Kaksi hetkellistä painonappia.</li>
+<li>Pieni koekytkentälevy ja naaras-uros- tai uros-uroskytkentäjohtoja kortin liitännöistä riippuen.</li>
+<li>USB-datakaapeli ja tietokone, jossa on Thonny tai muu MicroPython-REPL-yhteyden tarjoava ohjelma.</li>
+</ul>
+<p>Projektin vaikeustaso on aloittelija. Osat ovat tavallisia elektroniikan peruskomponentteja, eikä juottamista tarvita, jos Pico-kortissa on valmiit pinnit. Kustannukset riippuvat siitä, onko Pico ja koekytkentätarvikkeet jo olemassa; erillistä näyttöä tai antureita ei tarvita.</p>
+
+<h2>Kytkennät</h2>
+<p>Käytä Pico-kortin GPIO-nastoja GP14, GP15 ja GP16. Painikkeet kytketään GP14- ja GP16-nastoista 3,3 voltin syöttöön. Ohjelma käyttää GPIO-nastojen sisäisiä alasvetovastuksia, joten painikkeiden ei tarvitse sisältää erillisiä vastuksia.</p>
+<table>
+<tr><th>Osa</th><th>Raspberry Pi Pico</th><th>Huomio</th></tr>
+<tr><td>Pelaajan 1 painike</td><td>GP14 (fyysinen pinni 19) ja 3V3(OUT) (pinni 36)</td><td>Painike yhdistää nastan 3,3 volttiin.</td></tr>
+<tr><td>Pelaajan 2 painike</td><td>GP16 (fyysinen pinni 21) ja 3V3(OUT) (pinni 36)</td><td>Painike yhdistää nastan 3,3 volttiin.</td></tr>
+<tr><td>LED</td><td>GP15 (fyysinen pinni 20)</td><td>GP15 → 220–330 Ω vastus → LEDin anodi (pitkä jalka).</td></tr>
+<tr><td>LEDin katodi</td><td>GND</td><td>LEDin lyhyt jalka maahan.</td></tr>
+</table>
+<p>Varmista LEDin napaisuus ja käytä aina sarjavastusta. Kytke johdot virrattomaan korttiin. Pico käyttää GPIO-nastoissaan 3,3 voltin logiikkaa: älä kytke painikkeita 5 voltin nastaan tai syötä 5 voltin signaalia GPIO-liitäntöihin. Tarkista fyysisten pinnien numerot oman Pico-mallisi pinout-kaaviosta ennen kytkemistä.</p>
+
+<h2>Asenna MicroPython ja avaa sarjaportti</h2>
+<ol>
+<li>Lataa Raspberry Pi -dokumentaation kautta juuri omalle Pico-mallillesi tarkoitettu MicroPython UF2 -tiedosto.</li>
+<li>Pidä BOOTSEL-painiketta pohjassa, kun kytket Picon USB:llä tietokoneeseen. Vapauta painike, kun laite näkyy massamuistina.</li>
+<li>Kopioi UF2-tiedosto Pico-levylle. Laite käynnistyy uudelleen MicroPythonilla.</li>
+<li>Avaa Thonny ja valitse tulkiksi MicroPython (Raspberry Pi Pico). Varmista, että REPL-yhteys toimii.</li>
+<li>Liitä alla oleva ohjelma Thonnyyn ja tallenna se Picoon nimellä <code>main.py</code>, jolloin peli käynnistyy automaattisesti virran kytkemisen jälkeen.</li>
+</ol>
+
+<h2>Ohjelmakoodi</h2>
+<p>Ohjelma käyttää vain MicroPythonin mukana tulevia moduuleja. Painikkeiden tilat luetaan ohjelman silmukassa, joten keskeytyskäsittelijöitä tai ulkoisia kirjastoja ei tarvita.</p>
+<pre><code>from machine import Pin
+import time
+import random
+
+led = Pin(15, Pin.OUT)
+player1 = Pin(14, Pin.IN, Pin.PULL_DOWN)
+player2 = Pin(16, Pin.IN, Pin.PULL_DOWN)
+
+def wait_for_release():
+    # Odota, että molemmat pelaajat vapauttavat painikkeensa.
+    while player1.value() or player2.value():
+        time.sleep_ms(10)
+
+def false_start():
+    print("Varaslahto! Kierros alkaa uudelleen.")
+    led.off()
+    wait_for_release()
+    time.sleep_ms(500)
+
+print("REAKTIOPELI")
+print("Pelaaja 1: GP14 | Pelaaja 2: GP16")
+print("Paina omaa nappia vasta, kun LED syttyy.")
+
+while True:
+    wait_for_release()
+    led.off()
+    print("\nValmiina...")
+
+    # Satunnainen odotus estää lähtöhetken ennakoinnin.
+    delay_ms = random.randint(2000, 6000)
+    wait_start = time.ticks_ms()
+    jumped = False
+
+    while time.ticks_diff(time.ticks_ms(), wait_start) < delay_ms:
+        if player1.value() or player2.value():
+            false_start()
+            jumped = True
+            break
+        time.sleep_ms(1)
+
+    if jumped:
+        continue
+
+    # Aloita ajanotto juuri ennen lähtömerkin sytyttämistä.
+    start_us = time.ticks_us()
+    led.on()
+
+    while not (player1.value() or player2.value()):
+        pass
+
+    reaction_us = time.ticks_diff(time.ticks_us(), start_us)
+
+    # Lyhyt vakautusaika auttaa tunnistamaan lähes samanaikaiset painallukset.
+    time.sleep_ms(25)
+    p1 = bool(player1.value())
+    p2 = bool(player2.value())
+
+    led.off()
+    reaction_ms = reaction_us / 1000
+
+    if p1 and p2:
+        print("Tasapeli! Molemmat painoivat lähes samanaikaisesti.")
+    elif p1:
+        print("Pelaaja 1 voitti!")
+    else:
+        print("Pelaaja 2 voitti!")
+
+    print("Reaktioaika: {:.1f} ms".format(reaction_ms))
+    print("Vapauta painikkeet seuraavaa kierrosta varten.")</code></pre>
+<p>Huomaa, että 25 millisekunnin vakautusaika on yksinkertainen tapa erottaa lähes samanaikaiset painallukset. Se ei ole laboratoriotason mittausmenetelmä: painikkeiden mekaaninen värähtely, ohjelman silmukan ajoitus ja pelaajan tapa painaa nappia vaikuttavat tulokseen. Peli soveltuu viihteeseen ja ohjelmoinnin harjoitteluun, ei tieteelliseen reaktioaikatutkimukseen.</p>
+
+<h2>Testaa ja säädä peliä</h2>
+<ol>
+<li>Käynnistä ohjelma ja tarkista, että LED pysyy sammuksissa satunnaisen odotusajan.</li>
+<li>Paina jompaakumpaa painiketta ennen LEDin syttymistä. Ohjelman pitäisi ilmoittaa varaslähdöstä ja aloittaa uusi kierros.</li>
+<li>Odota LEDin syttymistä ja paina omaa painikettasi. Tarkista voittaja ja millisekunteina ilmoitettu reaktioaika Thonnyn Shell-ikkunasta.</li>
+<li>Kokeile painaa molempia painikkeita lähes yhtä aikaa ja tarkista tasapelitilanne.</li>
+<li>Jos painike ei reagoi, tarkista, että se on kytketty GP14:n tai GP16:n ja 3V3(OUT)-nastan väliin. Varmista myös, että ohjelmassa on vastaava <code>Pin.PULL_DOWN</code>.</li>
+</ol>
+<p>Jos haluat tehdä pelistä vaikeamman, muuta satunnaisen odotuksen rajoja esimerkiksi välille 1000–8000 millisekuntia. Voit myös lisätä kierrosmäärän ja tallentaa kummankin pelaajan voitot muuttujiin. Lyhyempi odotus nopeuttaa peliä, mutta liian ennakoitava viive tekee lähtöhetkestä helpommin arvattavan.</p>
+
+<h2>Jatkokehitysideoita</h2>
+<ul>
+<li><strong>Äänimerkki:</strong> lisää aktiivinen summeri ja anna lyhyt äänimerkki lähtöhetkellä. Tarkista summerin käyttöjännite ja ohjaa sitä tarvittaessa transistorilla, jos komponentin virrankulutus ylittää GPIO-nastan turvallisen kuormituksen.</li>
+<li><strong>Pistelasku:</strong> pidä pelaajien voitot muistissa ja näytä kierroksen jälkeen kokonaispisteet. Lisää esimerkiksi ensimmäisenä viiteen voittoon pääsevä voittajaksi.</li>
+<li><strong>OLED-näyttö:</strong> lisää I²C-liitäntäinen SSD1306-näyttö, jotta tulokset näkyvät ilman tietokoneen sarjaporttia. Tällöin tarvitaan MicroPythonin SSD1306-ajuri ja näyttökohtaiset kytkennät.</li>
+<li><strong>Kolmas pelaaja:</strong> lisää kolmas painike ja vertaa kaikkien kolmen painikkeen tilaa samalla periaatteella.</li>
+<li><strong>Tilastot:</strong> tallenna kierrosten ajat ja laske keskiarvo sekä paras tulos. Picon RAM-muisti riittää pieneen pelisessioon; pysyvään tallennukseen voi lisätä tiedostoon kirjoittamisen.</li>
+</ul>
+
+<h2>Hyödylliset lähteet</h2>
+<ul>
+<li><a href="https://www.raspberrypi.com/documentation/microcontrollers/micropython.html">Raspberry Pi: MicroPython</a> – MicroPythonin asentaminen Picoon ja ohjelmointiympäristön käyttöönotto.</li>
+<li><a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html">Raspberry Pi: Pico-series documentation</a> – Pico-korttien ominaisuudet ja laitteistodokumentaatio.</li>
+<li><a href="https://docs.sunfounder.com/projects/thales-kit/en/latest/micropython/reaction_game.html">SunFounder: Reaction Game</a> – vertailuesimerkki yhden ja kahden pelaajan reaktiopelistä MicroPythonilla.</li>
+<li><a href="https://learn.adafruit.com/getting-started-with-raspberry-pi-pico-circuitpython/reaction-game">Adafruit: Reaction Game</a> – vaihtoehtoinen CircuitPython-toteutus ja selitys reaktioajan mittauksesta.</li>
+</ul>
+<p><strong>Toteutuksen rajaus:</strong> Kytkentä ja ohjelma on laadittu Pico- ja MicroPython-dokumentaation perusteella. Laitteistoa ei ole fyysisesti koottu eikä koodia ajettu tämän raportin yhteydessä. Tarkista oman korttisi pinout ja testaa painikkeiden logiikkatasot ennen pitkäaikaista käyttöä.</p>
+]]></content:encoded>
