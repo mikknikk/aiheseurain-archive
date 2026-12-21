@@ -1,0 +1,19 @@
+Tämän tehtäväkerran kattavan haun perusteella ei löytynyt uusia tai aiemmin raportoimattomia intialaisten elokuvien näytöksiä Suomessa. Kyseessä on normaali no-report-tulos.
+
+Ainoa edelleen tuleva, jo aiemmissa raporteissa ilmoitettu näytös on:
+- Athimanoharam (2026), sunnuntai 27.12.2026 klo 19.30, Kino Myyri, Vantaa.
+- Puhekieli: malajalam. Tekstitys: englanti.
+- Teatterin oma ohjelmistosivu vahvistaa edelleen saman näytöksen. Riippumattomat Valkokangas- ja Elokuviin.com-palvelut näyttävät saman yksittäisen näytöksen. Aiemmassa RSS-julkaisussa tämä näytös on jo ilmoitettu, eikä sen ajassa, paikassa tai kielitiedoissa havaittu muutosta.
+- Näytöstiedot: https://kinomyyri.fi/film/athimanoharam/
+- Riippumaton vahvistus: https://valkokangas.app/elokuvat/athimanoharam/
+
+Tarkistuksessa käytiin läpi:
+- Finnkinon ja BioRexin julkiset ohjelmistot sekä ajankohtaiset näytöstiedot.
+- Kino Myyrin ohjelmisto ja elokuvakohtaiset näytössivut.
+- Kinoon.fi:n sekä muiden paikallisten näytöspaikkojen ja järjestäjien julkisesti löydettävissä olevia tietoja.
+- Kolmansien osapuolten näytöstietoja: Valkokangas, Elokuviin.com, Leffavuoro ja Leffa-ajat. Leffa-ajat-palvelun Helsingin 21.12.2026 päiväsyöte sisälsi 189 näytöstä 43 elokuvasta; niissä ei ollut intialaisia elokuvia.
+- Intialaisia elokuvia Suomessa seuraavaa Vuosi elokuvissa -arkistosivua sekä FinBolly Moviesin ja Rasa Entertainmentin/FinTamil Moviesin julkisia ilmoituksia.
+
+Aiemmin ilmoitetut menneet näytökset eivät ole enää tulevia, eikä uusia, aiemmin raportoimattomia hiljattain menneitä näytöksiä löytynyt. Athimanoharam säilyy aiemman julkaisun mukaisena tulevana näytöksenä, mutta sitä ei julkaista uudelleen.
+
+Koska uusia näytöksiä tai olennaisia muutoksia ei löytynyt, item.xml- ja screenings.json-tiedostoja ei luoda.
