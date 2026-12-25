@@ -4,5 +4,6 @@
   "profiles": [],
   "period_start": null,
   "activated_at": "2026-12-24T06:54:11+02:00",
-  "task_id": "muumit_event-monitor_2026-12-24T06-54-11+0200"
+  "task_id": "muumit_event-monitor_2026-12-24T06-54-11+0200",
+  "monitor_id": "muumit_event-monitor"
 }

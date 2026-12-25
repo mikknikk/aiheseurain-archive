@@ -3,5 +3,6 @@
   "topic_id": "tokusatsu",
   "task_type_id": "review",
   "guid": "2690d609-cd78-43f7-9ce4-3cc9a45c7691",
-  "pubDate": "Fri, 25 Dec 2026 07:33:08 +0200"
+  "pubDate": "Fri, 25 Dec 2026 07:33:08 +0200",
+  "monitor_id": "tokusatsu_review"
 }

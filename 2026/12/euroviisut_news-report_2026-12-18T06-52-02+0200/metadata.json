@@ -3,5 +3,6 @@
   "topic_id": "euroviisut",
   "task_type_id": "news-report",
   "period_start": "2026-12-17T08:05:40+02:00",
-  "period_end": "2026-12-18T06:55:48+02:00"
+  "period_end": "2026-12-18T06:55:48+02:00",
+  "monitor_id": "euroviisut_news-report"
 }

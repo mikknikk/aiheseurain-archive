@@ -4,5 +4,6 @@
   "profiles": [],
   "period_start": null,
   "activated_at": "2026-12-16T19:20:50+02:00",
-  "task_id": "tokusatsu_review_2026-12-16T19-20-50+0200"
+  "task_id": "tokusatsu_review_2026-12-16T19-20-50+0200",
+  "monitor_id": "tokusatsu_review"
 }

@@ -3,5 +3,6 @@
   "topic_id": "euroviisut",
   "task_type_id": "news-report",
   "guid": "3df905b5-e7b7-43ad-acef-07b998cd571a",
-  "pubDate": "Mon, 21 Dec 2026 20:00:29 +0200"
+  "pubDate": "Mon, 21 Dec 2026 20:00:29 +0200",
+  "monitor_id": "euroviisut_news-report"
 }

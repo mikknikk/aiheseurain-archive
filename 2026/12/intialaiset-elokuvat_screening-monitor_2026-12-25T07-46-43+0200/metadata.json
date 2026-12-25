@@ -4,5 +4,6 @@
   "task_type_id": "screening-monitor",
   "profiles": [],
   "period_start": null,
-  "period_end": "2026-12-25T15:46:33+02:00"
+  "period_end": "2026-12-25T15:46:33+02:00",
+  "monitor_id": "intialaiset-elokuvat_screening-monitor"
 }

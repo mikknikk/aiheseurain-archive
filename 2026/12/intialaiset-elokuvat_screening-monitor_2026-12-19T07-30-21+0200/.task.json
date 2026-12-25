@@ -4,5 +4,6 @@
   "profiles": [],
   "period_start": null,
   "activated_at": "2026-12-19T07:30:21+02:00",
-  "task_id": "intialaiset-elokuvat_screening-monitor_2026-12-19T07-30-21+0200"
+  "task_id": "intialaiset-elokuvat_screening-monitor_2026-12-19T07-30-21+0200",
+  "monitor_id": "intialaiset-elokuvat_screening-monitor"
 }

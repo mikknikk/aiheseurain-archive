@@ -3,5 +3,6 @@
   "topic_id": "wakaliwood",
   "task_type_id": "news-report",
   "guid": "28ba8df1-981a-4091-9ade-b3346fd1979a",
-  "pubDate": "Thu, 24 Dec 2026 00:26:59 +0200"
+  "pubDate": "Thu, 24 Dec 2026 00:26:59 +0200",
+  "monitor_id": "wakaliwood_news-report"
 }

@@ -3,5 +3,6 @@
   "topic_id": "uutiset",
   "task_type_id": "news-report",
   "period_start": "2026-12-16T06:51:00+02:00",
-  "period_end": "2026-12-16T15:25:58+02:00"
+  "period_end": "2026-12-16T15:25:58+02:00",
+  "monitor_id": "uutiset_news-report"
 }

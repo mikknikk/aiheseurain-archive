@@ -3,5 +3,6 @@
   "topic_id": "avaruus",
   "task_type_id": "news-report",
   "guid": "be4a43d0-89c1-4b11-99cc-fbd821b15bc0",
-  "pubDate": "Sun, 20 Dec 2026 07:28:20 +0200"
+  "pubDate": "Sun, 20 Dec 2026 07:28:20 +0200",
+  "monitor_id": "avaruus_news-report"
 }

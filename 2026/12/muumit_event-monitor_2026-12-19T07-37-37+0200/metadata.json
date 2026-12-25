@@ -1,5 +1,6 @@
 {
   "task_id": "muumit_event-monitor_2026-12-19T07-37-37+0200",
   "period_start": null,
-  "period_end": "2026-12-19T07:38:11.727+02:00"
+  "period_end": "2026-12-19T07:38:11.727+02:00",
+  "monitor_id": "muumit_event-monitor"
 }

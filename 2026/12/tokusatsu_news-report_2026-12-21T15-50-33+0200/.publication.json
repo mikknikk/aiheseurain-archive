@@ -3,5 +3,6 @@
   "topic_id": "tokusatsu",
   "task_type_id": "news-report",
   "guid": "ca363ff8-c72b-4214-a8dd-81f3869d085e",
-  "pubDate": "Mon, 21 Dec 2026 15:54:54 +0200"
+  "pubDate": "Mon, 21 Dec 2026 15:54:54 +0200",
+  "monitor_id": "tokusatsu_news-report"
 }

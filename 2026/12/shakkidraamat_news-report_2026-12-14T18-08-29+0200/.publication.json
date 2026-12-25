@@ -3,5 +3,6 @@
   "topic_id": "shakkidraamat",
   "task_type_id": "news-report",
   "guid": "02350f5f-8e10-4a36-95e2-33a879c6e342",
-  "pubDate": "Mon, 14 Dec 2026 18:15:15 +0200"
+  "pubDate": "Mon, 14 Dec 2026 18:15:15 +0200",
+  "monitor_id": "shakkidraamat_news-report"
 }

@@ -3,5 +3,6 @@
   "topic_id": "muumit",
   "task_type_id": "news-report",
   "guid": "6502de9d-744a-42c9-b5fa-190400f4a2d4",
-  "pubDate": "Mon, 14 Dec 2026 12:19:03 +0200"
+  "pubDate": "Mon, 14 Dec 2026 12:19:03 +0200",
+  "monitor_id": "muumit_news-report"
 }

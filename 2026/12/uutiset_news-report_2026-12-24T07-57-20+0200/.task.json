@@ -4,5 +4,6 @@
   "profiles": [],
   "period_start": "2026-12-24T07:05:36+02:00",
   "activated_at": "2026-12-24T07:57:20+02:00",
-  "task_id": "uutiset_news-report_2026-12-24T07-57-20+0200"
+  "task_id": "uutiset_news-report_2026-12-24T07-57-20+0200",
+  "monitor_id": "uutiset_news-report"
 }

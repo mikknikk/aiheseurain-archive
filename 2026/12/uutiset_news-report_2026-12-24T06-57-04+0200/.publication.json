@@ -3,5 +3,6 @@
   "topic_id": "uutiset",
   "task_type_id": "news-report",
   "guid": "fd26c4e8-f4dc-4095-b01b-8b61e7dd83b6",
-  "pubDate": "Thu, 24 Dec 2026 07:07:06 +0200"
+  "pubDate": "Thu, 24 Dec 2026 07:07:06 +0200",
+  "monitor_id": "uutiset_news-report"
 }

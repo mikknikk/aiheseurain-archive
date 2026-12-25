@@ -3,5 +3,6 @@
   "topic_id": "muumit",
   "task_type_id": "event-monitor",
   "guid": "e38f7543-5c87-48c4-9ccb-24f05f98e83e",
-  "pubDate": "Thu, 17 Dec 2026 07:54:32 +0200"
+  "pubDate": "Thu, 17 Dec 2026 07:54:32 +0200",
+  "monitor_id": "muumit_event-monitor"
 }

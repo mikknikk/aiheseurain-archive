@@ -3,5 +3,6 @@
   "topic_id": "striimauskulttuuri",
   "task_type_id": "news-report",
   "period_start": "2026-12-17T08:03:10+02:00",
-  "period_end": "2026-12-18T06:50:32+02:00"
+  "period_end": "2026-12-18T06:50:32+02:00",
+  "monitor_id": "striimauskulttuuri_news-report_striimaajat-ja-aiheet"
 }

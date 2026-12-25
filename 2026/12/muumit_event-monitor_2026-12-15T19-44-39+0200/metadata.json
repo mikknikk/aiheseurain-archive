@@ -1,4 +1,5 @@
 {
   "period_start": null,
-  "period_end": "2026-12-15T19:48:00+02:00"
+  "period_end": "2026-12-15T19:48:00+02:00",
+  "monitor_id": "muumit_event-monitor"
 }

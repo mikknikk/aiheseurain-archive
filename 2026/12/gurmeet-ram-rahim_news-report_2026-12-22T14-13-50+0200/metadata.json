@@ -4,5 +4,6 @@
   "task_type_id": "news-report",
   "profiles": [],
   "period_start": "2026-12-22T06:19:36+02:00",
-  "period_end": "2026-12-22T14:25:00+02:00"
+  "period_end": "2026-12-22T14:25:00+02:00",
+  "monitor_id": "gurmeet-ram-rahim_news-report"
 }

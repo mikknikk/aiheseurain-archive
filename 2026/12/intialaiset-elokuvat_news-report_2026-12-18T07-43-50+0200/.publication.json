@@ -3,5 +3,6 @@
   "topic_id": "intialaiset-elokuvat",
   "task_type_id": "news-report",
   "guid": "64b26d11-6fed-421f-88e6-82926d2e0e29",
-  "pubDate": "Fri, 18 Dec 2026 07:45:55 +0200"
+  "pubDate": "Fri, 18 Dec 2026 07:45:55 +0200",
+  "monitor_id": "intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat"
 }

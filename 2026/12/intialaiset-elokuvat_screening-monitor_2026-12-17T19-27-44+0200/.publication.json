@@ -3,5 +3,6 @@
   "topic_id": "intialaiset-elokuvat",
   "task_type_id": "screening-monitor",
   "guid": "48c7a015-e1eb-4ab1-85d8-e1234f72ae8c",
-  "pubDate": "Fri, 18 Dec 2026 06:35:53 +0200"
+  "pubDate": "Fri, 18 Dec 2026 06:35:53 +0200",
+  "monitor_id": "intialaiset-elokuvat_screening-monitor"
 }

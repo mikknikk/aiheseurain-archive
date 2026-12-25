@@ -3,5 +3,6 @@
   "topic_id": "tolkien",
   "task_type_id": "news-report",
   "guid": "80c329c1-0a2c-4deb-a5f2-5964e3d27cd0",
-  "pubDate": "Tue, 22 Dec 2026 13:31:20 +0200"
+  "pubDate": "Tue, 22 Dec 2026 13:31:20 +0200",
+  "monitor_id": "tolkien_news-report"
 }

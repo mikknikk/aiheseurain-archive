@@ -3,5 +3,6 @@
   "topic_id": "muumit",
   "task_type_id": "event-monitor",
   "period_start": null,
-  "period_end": "2026-12-18T06:42:00+02:00"
+  "period_end": "2026-12-18T06:42:00+02:00",
+  "monitor_id": "muumit_event-monitor"
 }
