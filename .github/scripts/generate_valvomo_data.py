@@ -113,6 +113,13 @@ def collect_tasks(archive_root: Path) -> list[dict]:
 
                 task = {
                     "task_id": task_id,
+                    "monitor_id": str(
+                        publication.get("monitor_id")
+                        or metadata.get("monitor_id")
+                        or failure.get("monitor_id")
+                        or task_snapshot.get("monitor_id")
+                        or (f"{topic_id}-{task_type_id}" if topic_id and task_type_id else "")
+                    ),
                     "topic_id": topic_id,
                     "task_type_id": task_type_id,
                     "archive_path": task_dir.relative_to(archive_root).as_posix(),
