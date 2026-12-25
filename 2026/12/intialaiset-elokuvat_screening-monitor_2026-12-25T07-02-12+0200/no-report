@@ -1,0 +1,11 @@
+Kattava Suomen laajuinen ohjelmistotarkistus ei tuottanut uusia tai aiemmin ilmoittamatta jääneitä intialaisten elokuvien näytöksiä eikä vahvistettuja muutoksia rekisterin tietoihin.
+
+Tarkistin aiemman RSS-syötteen ja data/intialaiset-elokuvat/screenings.json-rekisterin. Rekisterissä on 15 tulevaa näytöstä:
+- KING: 14 näytöstä Finnkino Kinopalatsissa Helsingissä 25.12.2026–7.1.2027.
+- Athimanoharam: yksi näytös Kino Myyrissä Vantaalla 27.12.2026 klo 19.30.
+
+Kaikki 14 KING-näytösaikaa löytyivät edelleen Kinoafishan ajantasaisesta Helsingin ohjelmistosta (25.12.–7.1.). Kino Myyrin oma ohjelmistosivu vahvistaa Athimanoharamin 27.12. klo 19.30 sekä malajalaminkielisen puheen ja englanninkielisen tekstityksen. Näytösten tilat säilyvät vahvistettuina; yhtäkään ei siirretty missing_screenings-luetteloon.
+
+Muut hakutulokset eivät tuoneet uusia luotettavasti yksilöitäviä näytöksiä. Eräässä kolmannen osapuolen KING-listauksessa oli ristiriitainen kellonaika ja ilmeisen virheelliset elokuvan tekijä- ja näyttelijätiedot, joten sitä ei käytetty muutoksen perusteena.
+
+Aiemmin ilmoitetut menneet näytökset jätettiin toistamatta. Haku kattoi koko Suomen teatteri- ja tapahtumanäytöksiä koskevia lähteitä sekä kolmansien osapuolten ohjelmistopalveluja. Kyseessä on normaali no-report-tilanne, ei tekninen virhe.
