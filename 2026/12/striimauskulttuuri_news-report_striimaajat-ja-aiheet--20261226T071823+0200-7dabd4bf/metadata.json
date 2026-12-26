@@ -1,0 +1,11 @@
+{
+  "task_id": "striimauskulttuuri_news-report_striimaajat-ja-aiheet--20261226T071823+0200-7dabd4bf",
+  "monitor_id": "striimauskulttuuri_news-report_striimaajat-ja-aiheet",
+  "topic_id": "striimauskulttuuri",
+  "task_type_id": "news-report",
+  "profiles": [
+    "striimaajat-ja-aiheet"
+  ],
+  "period_start": "2026-12-26T00:58:00+02:00",
+  "period_end": "2026-12-26T07:19:14+02:00"
+}
