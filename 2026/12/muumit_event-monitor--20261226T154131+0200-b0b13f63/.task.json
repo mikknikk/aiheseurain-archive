@@ -1,0 +1,9 @@
+{
+  "topic_id": "muumit",
+  "task_type_id": "event-monitor",
+  "profiles": [],
+  "period_start": null,
+  "monitor_id": "muumit_event-monitor",
+  "activated_at": "2026-12-26T15:41:31+02:00",
+  "task_id": "muumit_event-monitor--20261226T154131+0200-b0b13f63"
+}
