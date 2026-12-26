@@ -1,0 +1,605 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "intialaiset-elokuvat",
+  "task_type_id": "screening-monitor",
+  "generated_at": "2026-12-26T15:31:18+02:00",
+  "period_start": null,
+  "period_end": "2026-12-26T15:31:18+02:00",
+  "screenings": [
+    {
+      "screening_id": "cf263d58-e788-4c7c-9eb6-3838bb250992",
+      "film": {
+        "title": "Athimanoharam",
+        "original_title": "Athimanoharam",
+        "year": 2026,
+        "tmdb_id": 1504729,
+        "imdb_id": null
+      },
+      "starts_at": "2026-12-27T19:30:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Kino Myyri",
+        "screen": null,
+        "municipality": "Vantaa",
+        "address": "Kinorinne 6, 01600 Vantaa, Finland",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": "ml",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://kinomyyri.fi/film/athimanoharam/",
+        "ticket": "https://kinomyyri.fi/checkout/10bbfbf0-e45c-48a6-8ff8-15f2a5761b9b/",
+        "film": "https://www.themoviedb.org/movie/1504729"
+      },
+      "sources": [
+        {
+          "url": "https://kinomyyri.fi/film/athimanoharam/",
+          "type": "theater",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        },
+        {
+          "url": "https://valkokangas.app/elokuvat/athimanoharam/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        }
+      ],
+      "observed_at": "2026-12-26T15:31:18+02:00",
+      "notes": "Teatterin oma ohjelmisto ja Valkokangas vahvistavat ajan sekä kielitiedot."
+    },
+    {
+      "screening_id": "024dcf94-e6d5-406b-be30-2004e613ee5a",
+      "film": {
+        "title": "KING",
+        "original_title": "KING",
+        "year": 2026,
+        "tmdb_id": 1145110,
+        "imdb_id": "tt28228084"
+      },
+      "starts_at": "2026-12-26T19:30:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Finnkino Kinopalatsi",
+        "screen": "Sali 10",
+        "municipality": "Helsinki",
+        "address": "Kaisaniemenkatu 2, 00100 Helsinki, Finland",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": "hi",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+        "ticket": "https://www.finnkino.fi/liput/valitse-paikat/?showtimeId=1100-18747",
+        "film": "https://www.finnkino.fi/en/films/king/HO00000745/"
+      },
+      "sources": [
+        {
+          "url": "https://www.finnkino.fi/elokuvat/king/HO00000745/?cinema=1100",
+          "type": "theater",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        },
+        {
+          "url": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        },
+        {
+          "url": "https://leffavuoro.fi/teatteri/finnkino-kinopalatsi-helsinki/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        },
+        {
+          "url": "https://leffajat.fi/feeds/helsinki/2026-12-26/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        }
+      ],
+      "observed_at": "2026-12-26T15:31:18+02:00",
+      "notes": "Finnkino, Kinoafisha, Leffavuoro ja Leffa-ajat antavat ristiriitaisia tietoja. Finnkinon oma nykyinen sivu näyttää 19.30 ja Sali 10; Kinoafisha ja Leffavuoro 19.45 ja Sali 9, Leffa-ajat 18.45 ja Sali 9. Pidä näytös olemassa olevana, mutta huomioi lähderistiriita."
+    },
+    {
+      "screening_id": "2b540661-53fe-4f77-9d52-bb149f4de45a",
+      "film": {
+        "title": "KING",
+        "original_title": "KING",
+        "year": 2026,
+        "tmdb_id": 1145110,
+        "imdb_id": "tt28228084"
+      },
+      "starts_at": "2026-12-27T19:45:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Finnkino Kinopalatsi",
+        "screen": "Sali 9",
+        "municipality": "Helsinki",
+        "address": "Kaisaniemenkatu 2, 00100 Helsinki, Finland",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": "hi",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+        "ticket": null,
+        "film": "https://www.finnkino.fi/en/films/king/HO00000745/"
+      },
+      "sources": [
+        {
+          "url": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        },
+        {
+          "url": "https://leffavuoro.fi/teatteri/finnkino-kinopalatsi-helsinki/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        }
+      ],
+      "observed_at": "2026-12-26T15:31:18+02:00",
+      "notes": null
+    },
+    {
+      "screening_id": "c7b4d7f7-5f5d-4da6-92ef-c084c713080d",
+      "film": {
+        "title": "KING",
+        "original_title": "KING",
+        "year": 2026,
+        "tmdb_id": 1145110,
+        "imdb_id": "tt28228084"
+      },
+      "starts_at": "2026-12-28T19:45:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Finnkino Kinopalatsi",
+        "screen": "Sali 9",
+        "municipality": "Helsinki",
+        "address": "Kaisaniemenkatu 2, 00100 Helsinki, Finland",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": "hi",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+        "ticket": null,
+        "film": "https://www.finnkino.fi/en/films/king/HO00000745/"
+      },
+      "sources": [
+        {
+          "url": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        },
+        {
+          "url": "https://leffavuoro.fi/teatteri/finnkino-kinopalatsi-helsinki/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        }
+      ],
+      "observed_at": "2026-12-26T15:31:18+02:00",
+      "notes": null
+    },
+    {
+      "screening_id": "6025bcd9-8245-4690-b5e5-ab0ff7adc4f5",
+      "film": {
+        "title": "KING",
+        "original_title": "KING",
+        "year": 2026,
+        "tmdb_id": 1145110,
+        "imdb_id": "tt28228084"
+      },
+      "starts_at": "2026-12-29T19:45:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Finnkino Kinopalatsi",
+        "screen": "Sali 9",
+        "municipality": "Helsinki",
+        "address": "Kaisaniemenkatu 2, 00100 Helsinki, Finland",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": "hi",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+        "ticket": null,
+        "film": "https://www.finnkino.fi/en/films/king/HO00000745/"
+      },
+      "sources": [
+        {
+          "url": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        },
+        {
+          "url": "https://leffavuoro.fi/teatteri/finnkino-kinopalatsi-helsinki/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        }
+      ],
+      "observed_at": "2026-12-26T15:31:18+02:00",
+      "notes": null
+    },
+    {
+      "screening_id": "bc6786a6-f961-4b86-bdf9-c7081adb98f3",
+      "film": {
+        "title": "KING",
+        "original_title": "KING",
+        "year": 2026,
+        "tmdb_id": 1145110,
+        "imdb_id": "tt28228084"
+      },
+      "starts_at": "2026-12-30T19:45:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Finnkino Kinopalatsi",
+        "screen": null,
+        "municipality": "Helsinki",
+        "address": "Kaisaniemenkatu 2, 00100 Helsinki, Finland",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": "hi",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+        "ticket": null,
+        "film": "https://www.finnkino.fi/en/films/king/HO00000745/"
+      },
+      "sources": [
+        {
+          "url": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        }
+      ],
+      "observed_at": "2026-12-26T15:31:18+02:00",
+      "notes": null
+    },
+    {
+      "screening_id": "29a3e9fd-044e-4e29-a84a-deeaa8a23f54",
+      "film": {
+        "title": "KING",
+        "original_title": "KING",
+        "year": 2026,
+        "tmdb_id": 1145110,
+        "imdb_id": "tt28228084"
+      },
+      "starts_at": "2026-12-31T18:00:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Finnkino Kinopalatsi",
+        "screen": null,
+        "municipality": "Helsinki",
+        "address": "Kaisaniemenkatu 2, 00100 Helsinki, Finland",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": "hi",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+        "ticket": null,
+        "film": "https://www.finnkino.fi/en/films/king/HO00000745/"
+      },
+      "sources": [
+        {
+          "url": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        }
+      ],
+      "observed_at": "2026-12-26T15:31:18+02:00",
+      "notes": "Aiemmin raportoitu 31.12. näytös löytyi edelleen."
+    },
+    {
+      "screening_id": "e9110c5b-0a78-492f-a272-ff1c0745f81f",
+      "film": {
+        "title": "KING",
+        "original_title": "KING",
+        "year": 2026,
+        "tmdb_id": 1145110,
+        "imdb_id": "tt28228084"
+      },
+      "starts_at": "2027-01-01T19:30:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Finnkino Kinopalatsi",
+        "screen": null,
+        "municipality": "Helsinki",
+        "address": "Kaisaniemenkatu 2, 00100 Helsinki, Finland",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": "hi",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+        "ticket": null,
+        "film": "https://www.finnkino.fi/en/films/king/HO00000745/"
+      },
+      "sources": [
+        {
+          "url": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        }
+      ],
+      "observed_at": "2026-12-26T15:31:18+02:00",
+      "notes": null
+    },
+    {
+      "screening_id": "b439fe84-69ba-4043-951d-7d68d9006a74",
+      "film": {
+        "title": "KING",
+        "original_title": "KING",
+        "year": 2026,
+        "tmdb_id": 1145110,
+        "imdb_id": "tt28228084"
+      },
+      "starts_at": "2027-01-02T19:30:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Finnkino Kinopalatsi",
+        "screen": null,
+        "municipality": "Helsinki",
+        "address": "Kaisaniemenkatu 2, 00100 Helsinki, Finland",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": "hi",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+        "ticket": null,
+        "film": "https://www.finnkino.fi/en/films/king/HO00000745/"
+      },
+      "sources": [
+        {
+          "url": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        }
+      ],
+      "observed_at": "2026-12-26T15:31:18+02:00",
+      "notes": null
+    },
+    {
+      "screening_id": "75d163c4-e8f6-4bb0-a8ee-fe9c3c78e4f5",
+      "film": {
+        "title": "KING",
+        "original_title": "KING",
+        "year": 2026,
+        "tmdb_id": 1145110,
+        "imdb_id": "tt28228084"
+      },
+      "starts_at": "2027-01-03T20:00:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Finnkino Kinopalatsi",
+        "screen": null,
+        "municipality": "Helsinki",
+        "address": "Kaisaniemenkatu 2, 00100 Helsinki, Finland",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": "hi",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+        "ticket": null,
+        "film": "https://www.finnkino.fi/en/films/king/HO00000745/"
+      },
+      "sources": [
+        {
+          "url": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        }
+      ],
+      "observed_at": "2026-12-26T15:31:18+02:00",
+      "notes": null
+    },
+    {
+      "screening_id": "d6202817-90f8-463e-9aa7-8c8753300614",
+      "film": {
+        "title": "KING",
+        "original_title": "KING",
+        "year": 2026,
+        "tmdb_id": 1145110,
+        "imdb_id": "tt28228084"
+      },
+      "starts_at": "2027-01-04T20:00:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Finnkino Kinopalatsi",
+        "screen": null,
+        "municipality": "Helsinki",
+        "address": "Kaisaniemenkatu 2, 00100 Helsinki, Finland",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": "hi",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+        "ticket": null,
+        "film": "https://www.finnkino.fi/en/films/king/HO00000745/"
+      },
+      "sources": [
+        {
+          "url": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        }
+      ],
+      "observed_at": "2026-12-26T15:31:18+02:00",
+      "notes": null
+    },
+    {
+      "screening_id": "e8f3f55d-f6dd-46e1-866d-67c990600adf",
+      "film": {
+        "title": "KING",
+        "original_title": "KING",
+        "year": 2026,
+        "tmdb_id": 1145110,
+        "imdb_id": "tt28228084"
+      },
+      "starts_at": "2027-01-05T20:00:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Finnkino Kinopalatsi",
+        "screen": null,
+        "municipality": "Helsinki",
+        "address": "Kaisaniemenkatu 2, 00100 Helsinki, Finland",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": "hi",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+        "ticket": null,
+        "film": "https://www.finnkino.fi/en/films/king/HO00000745/"
+      },
+      "sources": [
+        {
+          "url": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        }
+      ],
+      "observed_at": "2026-12-26T15:31:18+02:00",
+      "notes": null
+    },
+    {
+      "screening_id": "cd15a187-145a-47b7-842c-1756d9ed325f",
+      "film": {
+        "title": "KING",
+        "original_title": "KING",
+        "year": 2026,
+        "tmdb_id": 1145110,
+        "imdb_id": "tt28228084"
+      },
+      "starts_at": "2027-01-06T20:00:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Finnkino Kinopalatsi",
+        "screen": null,
+        "municipality": "Helsinki",
+        "address": "Kaisaniemenkatu 2, 00100 Helsinki, Finland",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": "hi",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+        "ticket": null,
+        "film": "https://www.finnkino.fi/en/films/king/HO00000745/"
+      },
+      "sources": [
+        {
+          "url": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        }
+      ],
+      "observed_at": "2026-12-26T15:31:18+02:00",
+      "notes": null
+    },
+    {
+      "screening_id": "be7a80ca-9c7b-4aa9-9b0c-eb8b54941345",
+      "film": {
+        "title": "KING",
+        "original_title": "KING",
+        "year": 2026,
+        "tmdb_id": 1145110,
+        "imdb_id": "tt28228084"
+      },
+      "starts_at": "2027-01-07T20:00:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Finnkino Kinopalatsi",
+        "screen": null,
+        "municipality": "Helsinki",
+        "address": "Kaisaniemenkatu 2, 00100 Helsinki, Finland",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": "hi",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+        "ticket": null,
+        "film": "https://www.finnkino.fi/en/films/king/HO00000745/"
+      },
+      "sources": [
+        {
+          "url": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+          "type": "other",
+          "accessed_at": "2026-12-26T15:31:18+02:00"
+        }
+      ],
+      "observed_at": "2026-12-26T15:31:18+02:00",
+      "notes": null
+    }
+  ]
+}
