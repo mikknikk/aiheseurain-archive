@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "intialaiset-elokuvat",
+  "task_type_id": "screening-monitor",
+  "generated_at": "2026-12-27T06:52:53+02:00",
+  "period_start": null,
+  "period_end": "2026-12-27T06:52:53+02:00",
+  "screenings": [
+    {
+      "screening_id": "2b540661-53fe-4f77-9d52-bb149f4de45a",
+      "film": {
+        "title": "KING",
+        "original_title": "KING",
+        "year": 2026,
+        "tmdb_id": 1145110,
+        "imdb_id": "tt28228084"
+      },
+      "starts_at": "2026-12-27T19:30:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Finnkino Kinopalatsi",
+        "screen": "Sali 10",
+        "municipality": "Helsinki",
+        "address": "Kaisaniemenkatu 2, 00100 Helsinki, Finland",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": "hi",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://www.finnkino.fi/elokuvat/king/HO00000745/?cinema=1100",
+        "ticket": "https://www.finnkino.fi/liput/valitse-paikat/?showtimeId=1100-18748",
+        "film": "https://www.finnkino.fi/en/films/king/HO00000745/"
+      },
+      "sources": [
+        {
+          "url": "https://www.finnkino.fi/elokuvat/king/HO00000745/?cinema=1100",
+          "type": "theater",
+          "accessed_at": "2026-12-27T06:52:53+02:00"
+        },
+        {
+          "url": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+          "type": "other",
+          "accessed_at": "2026-12-27T06:52:53+02:00"
+        },
+        {
+          "url": "https://leffajat.fi/feeds/helsinki/2026-12-27/",
+          "type": "other",
+          "accessed_at": "2026-12-27T06:52:53+02:00"
+        }
+      ],
+      "observed_at": "2026-12-27T06:52:53+02:00",
+      "notes": "Finnkinon oma ajantasainen Kinopalatsin sivu näyttää tämän päivän KING-näytökselle klo 19.30, Sali 10. Kinoafisha näyttää samalle päivälle klo 19.45 eikä salitietoa; Leffa-ajat näyttää klo 18.45 ja Sali 9. Finnkinon omaa listaa käytetään ensisijaisena, mutta kolmansien osapuolten ristiriita on syytä huomioida."
+    }
+  ]
+}
