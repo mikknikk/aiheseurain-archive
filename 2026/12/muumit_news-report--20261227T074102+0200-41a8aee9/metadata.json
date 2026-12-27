@@ -1,0 +1,10 @@
+{
+  "task_id": "muumit_news-report--20261227T074102+0200-41a8aee9",
+  "monitor_id": "muumit_news-report",
+  "topic_id": "muumit",
+  "task_type_id": "news-report",
+  "period_start": "2026-12-27T06:41:23+02:00",
+  "period_end": "2026-12-27T07:42:55+02:00",
+  "published_at": "2026-12-27T07:42:55+02:00",
+  "result": "report"
+}
