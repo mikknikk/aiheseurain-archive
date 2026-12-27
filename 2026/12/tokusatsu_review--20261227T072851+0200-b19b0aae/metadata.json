@@ -1,0 +1,10 @@
+{
+  "task_id": "tokusatsu_review--20261227T072851+0200-b19b0aae",
+  "monitor_id": "tokusatsu_review",
+  "topic_id": "tokusatsu",
+  "task_type_id": "review",
+  "period_start": null,
+  "period_end": "2026-12-27T07:33:00+02:00",
+  "published_at": "2026-12-27T07:33:00+02:00",
+  "result": "report"
+}
