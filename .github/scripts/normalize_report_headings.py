@@ -5,8 +5,8 @@ from pathlib import Path
 from html import unescape
 
 # Only touch the content:encoded element, not titles or other metadata.
-content = re.compile(r'(<content:encoded(?:\\s[^>]*)?>)(.*?)(</content:encoded>)', re.S)
-heading = re.compile(r'(&lt;|<)(/?)(h[1-6])(?=[\\s/>]|&gt;)', re.I)
+content = re.compile(r'(<content:encoded(?:\s[^>]*)?>)(.*?)(</content:encoded>)', re.S)
+heading = re.compile(r'(&lt;|<)(/?)(h[1-6])(?=[\s/>]|&gt;)', re.I)
 changed = 0
 for path in sorted(Path('.').glob('[0-9][0-9][0-9][0-9]/*/*/item.xml')):
     original = path.read_text(encoding='utf-8')
