@@ -1,0 +1,10 @@
+{
+  "task_id": "taylor-swift_news-report--20261227T073102+0200-868ac4cc",
+  "monitor_id": "taylor-swift_news-report",
+  "topic_id": "taylor-swift",
+  "task_type_id": "news-report",
+  "period_start": "2026-12-27T06:32:03+02:00",
+  "period_end": "2026-12-27T07:35:00+02:00",
+  "published_at": "2026-12-27T07:35:00+02:00",
+  "result": "no-report"
+}
