@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "tolkien",
+  "task_type_id": "tv-monitor",
+  "generated_at": "2026-12-27T07:15:20+02:00",
+  "period_start": null,
+  "period_end": "2026-12-27T07:15:20+02:00",
+  "broadcasts": [
+    {
+      "program": {
+        "title": "Hobitti - Smaugin autioittama maa",
+        "media_type": "movie",
+        "original_title": "The Hobbit: The Desolation of Smaug",
+        "year": 2013,
+        "tmdb_id": 57158,
+        "imdb_id": "tt1170358"
+      },
+      "channel": {
+        "name": "Nelonen"
+      },
+      "starts_at": "2027-01-03T20:00:00+02:00",
+      "ends_at": null,
+      "status": "scheduled",
+      "observed_at": "2026-12-27T07:15:20+02:00",
+      "episode": null,
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": "https://www.nelonen.fi/elokuvat/seuraavaksi/3"
+      },
+      "sources": [
+        {
+          "url": "https://www.nelonen.fi/elokuvat/seuraavaksi/3"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Taru Sormusten herrasta: Mahtisormukset",
+        "media_type": "tv",
+        "original_title": "The Lord of the Rings: The Rings of Power",
+        "year": 2022,
+        "tmdb_id": 84773,
+        "imdb_id": "tt7631058"
+      },
+      "channel": {
+        "name": "Yle TV1"
+      },
+      "starts_at": "2027-01-01T23:25:00+02:00",
+      "ends_at": "2027-01-02T00:36:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2026-12-27T07:15:20+02:00",
+      "episode": "Kausi 2, jakso 8/8: Varjo ja lieska",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": "https://areena.yle.fi/1-78030653"
+      },
+      "sources": [
+        {
+          "url": "https://areena.yle.fi/tv/opas?t=2027-01-01"
+        },
+        {
+          "url": "https://areena.yle.fi/1-78030653"
+        }
+      ]
+    }
+  ]
+}
