@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "muumit",
+  "task_type_id": "tv-monitor",
+  "broadcasts": [
+    {
+      "program": {
+        "title": "Muumipapan urotyöt – erään nuoren muumin seikkailut",
+        "media_type": "movie",
+        "original_title": "The Exploits of Moominpappa – Adventures of a Young Moomin",
+        "year": 2022,
+        "tmdb_id": 844485,
+        "imdb_id": "tt16310682"
+      },
+      "channel": {
+        "name": "Yle Teema & Fem"
+      },
+      "starts_at": "2026-12-27T07:55:00+02:00",
+      "ends_at": null,
+      "status": "scheduled",
+      "observed_at": "2026-12-27T07:22:04+02:00",
+      "episode": null,
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://yle.fi/aihe/tekstitv?P=312"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakso",
+        "media_type": "tv",
+        "original_title": "Moominvalley",
+        "year": 2019,
+        "tmdb_id": 70617,
+        "imdb_id": "tt6921882"
+      },
+      "channel": {
+        "name": "Yle Teema & Fem"
+      },
+      "starts_at": "2026-12-27T10:07:00+02:00",
+      "ends_at": null,
+      "status": "scheduled",
+      "observed_at": "2026-12-27T07:22:04+02:00",
+      "episode": null,
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://yle.fi/aihe/tekstitv?P=312"
+        }
+      ]
+    }
+  ]
+}
