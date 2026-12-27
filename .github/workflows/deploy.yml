@@ -2,7 +2,7 @@ name: Deploy to server
 
 on:
   workflow_run:
-    workflows: [Migrate archived monitor IDs]
+    workflows: [Migrate archived monitor IDs, Normalize archived report headings]
     types: [completed]
   push:
     branches:
