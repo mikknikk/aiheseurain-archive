@@ -17,7 +17,7 @@ for p in sorted(pathlib.Path('.').rglob('*.xml')):
         root=ET.fromstring(raw)
     except ET.ParseError as e:
         print('XML ERROR',p,e); bad+=1; continue
-    for item in root.iter('item'):
+    for item in ([root] if p.name=='item.xml' else root.iter('item')):
         bodies=[e for e in item if e.tag=='{http://purl.org/rss/1.0/modules/content/}encoded']
         for body in bodies:
             items+=1
