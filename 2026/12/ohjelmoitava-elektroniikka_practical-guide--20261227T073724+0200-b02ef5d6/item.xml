@@ -1,0 +1,141 @@
+<title>Seuraa sadevesisäiliön täyttöastetta ESP32:lla ja ultraäänisensorilla</title>
+<description>Rakenna kameraton ja veteen koskematon säiliön pinnankorkeusmittari ESP32:sta, A02YYUW-ultraäänisensorista ja ESPHomesta. Opas sisältää kytkennän, Home Assistant -integraation, täyttöasteen ja litramäärän laskennan, kalibroinnin sekä mittauksen rajoitukset.</description>
+<content:encoded><![CDATA[
+<p>Sadevesitynnyrin, kasteluvesisäiliön tai muun nestesäiliön täyttöastetta voi seurata ilman uimuria tai veteen asennettavaa anturia. Säiliön yläpuolelle kiinnitetty ultraäänisensori mittaa etäisyyden veden pintaan, ja ESP32 välittää tuloksen Home Assistantiin. Näin näet täyttöasteen puhelimesta ja voit myöhemmin rakentaa esimerkiksi ilmoituksen, kun vettä on vähän.</p>
+<p>Tässä toteutuksessa käytetään DFRobotin A02YYUW-sensoria ja ESPHomea. Se on eri käyttötapa kuin aiemmissa oppaissa käsitellyt sisäilma-, läsnäolo- ja äänimittaukset: mittaus kohdistuu nesteen pinnankorkeuteen.</p>
+
+<h2>Toimintaperiaate</h2>
+<p>A02YYUW lähettää ultraäänipulssin ja mittaa sen paluuajan. Kun sensori asennetaan säiliön yläpuolelle osoittamaan kohtisuoraan veden pintaa kohti, mitattu etäisyys pienenee säiliön täyttyessä. ESP32 muuntaa etäisyyden täyttöasteeksi tunnetun tyhjän ja täyden säiliön mittausetäisyyden perusteella.</p>
+<p>DFRobot ilmoittaa A02YYUW:n mittausalueeksi 3–450 cm, kuolleeksi alueeksi 3 cm, tarkkuudeksi noin ±1 cm ja käyttöjännitteeksi 3,3–5 V. Anturin ilmoitettu mittauskulma on 60 astetta. Millimetrin resoluutio ei tarkoita millimetrin mittaustarkkuutta: käytännön tarkkuus on selvästi karkeampi.</p>
+
+<h2>Tarvikkeet</h2>
+<ul>
+<li><strong>ESP32 DevKit V1 / ESP32-WROOM-32</strong> – Wi-Fi-yhteydellä varustettu mikrokontrollerikortti.</li>
+<li><strong>DFRobot A02YYUW (SEN0311)</strong> – automaattisesti mittaava UART-ultraäänisensori. Varmista, että kyseessä on UART-versio eikä saman tuoteperheen PWM-, RS485- tai ohjattu UART -malli.</li>
+<li>Nelijohtiminen PH2.0-liitin tai sensorin mukana toimitettu kaapeli.</li>
+<li>Koekytkentäjohtoja tai sopiva liitinadapteri.</li>
+<li>USB-virtalähde ja kaapeli ESP32:lle.</li>
+<li>Kuiva, roiskeilta suojattu kotelo ESP32-kortille ja liitoksille sekä kiinnike sensorille.</li>
+</ul>
+<p>Arvioitu kokonaiskustannus on noin 25–45 euroa toimituskuluineen ja kotelointitavasta riippuen. Sensorin voi hankkia esimerkiksi <a href="https://www.dfrobot.com/product-1935.html">DFRobotin tuotesivulta</a>. Tarkista liittimen ja tuotemallin tiedot ennen tilaamista.</p>
+
+<h2>Kytkentä ESP32:een</h2>
+<p>Käytä tavallista ESP32-WROOM-32-kehityskorttia, jossa GPIO16 on käytettävissä UART-vastaanottona. Esimerkiksi joissakin PSRAM-muistilla varustetuissa korteissa pinni voi olla varattu, joten tarkista oman korttisi pinout.</p>
+<table>
+<thead><tr><th>A02YYUW</th><th>ESP32 DevKit</th><th>Tehtävä</th></tr></thead>
+<tbody>
+<tr><td>VCC</td><td>3V3</td><td>3,3 V syöttö</td></tr>
+<tr><td>GND</td><td>GND</td><td>Yhteinen maa</td></tr>
+<tr><td>TX</td><td>GPIO16 (RX2)</td><td>Sensorin mittausdata ESP32:lle</td></tr>
+<tr><td>RX</td><td>3V3</td><td>Valitsee suodatetun mittaustilan</td></tr>
+</tbody>
+</table>
+<p>Sensorin RX-nasta on tässä automaattisessa UART-mallissa mittaustilan valinta, ei tavallinen UART-vastaanotto. Kun se jätetään kellumaan tai kytketään HIGH-tasoon, sensori lähettää vakaampaa käsiteltyä mittausarvoa. LOW-taso valitsee nopeamman reaaliaikaisen tilan. Tässä oppaassa RX kytketään 3,3 volttiin.</p>
+<p>UART-yhteydessä tarvitaan vain sensorin TX-lähtö ESP32:n RX-pinniin. ESP32:n TX-pinniä ei tarvita. Anturi toimii 3,3 voltin syötöllä, joten tällä kytkennällä vältetään 5 voltin signaalin tuominen ESP32:n GPIO-pinniin. Varmista kuitenkin aina ostamasi anturiversion liitinjärjestys; älä luota pelkästään johtojen väreihin.</p>
+
+<h2>ESPHome-ohjelmisto</h2>
+<p>Asenna ESPHome Home Assistantiin ja luo uusi ESP32-laite. Lisää seuraavat osat laitteen YAML-määritykseen. Wi-Fi-, API- ja OTA-asetukset tulevat normaalin ESPHome-laitemäärityksen mukana; käytä niissä Home Assistant -asennuksesi omia tunnuksia ja salaisuuksia.</p>
+<pre><code>uart:
+  id: tank_uart
+  rx_pin: GPIO16
+  baud_rate: 9600
+
+sensor:
+  - platform: a02yyuw
+    uart_id: tank_uart
+    id: distance_m
+    name: "Säiliön pintaetäisyys"
+    unit_of_measurement: "m"
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+      - median:
+          window_size: 5
+          send_every: 3
+          send_first_at: 1
+
+  - platform: template
+    id: fill_percent
+    name: "Säiliön täyttöaste"
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: |-
+      if (isnan(id(distance_m).state)) return NAN;
+
+      const float empty_distance_m = 1.30f;
+      const float full_distance_m = 0.10f;
+
+      float fill = (empty_distance_m - id(distance_m).state) /
+                   (empty_distance_m - full_distance_m) * 100.0f;
+
+      if (fill < 0.0f) fill = 0.0f;
+      if (fill > 100.0f) fill = 100.0f;
+      return fill;
+
+  - platform: template
+    name: "Säiliössä vettä"
+    unit_of_measurement: "L"
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: |-
+      if (isnan(id(fill_percent).state)) return NAN;
+      return id(fill_percent).state * 3.0f;</code></pre>
+<p>ESPHome-anturikomponentti lukee A02YYUW:n 9600 bit/s UART-virtaa. Anturin lähettämä etäisyys on millimetreinä, joten <code>multiply: 0.001</code> muuntaa sen metreiksi. Mediaanisuodatin vaimentaa yksittäisiä poikkeavia mittauksia. Esimerkin template-sensorit laskevat täyttöasteen ja litramäärän.</p>
+<p>Kun laite on asennettu, käännä ja siirrä firmware ESP32:een ESPHomen kautta. Lisää laite Home Assistantiin ESPHome-integraation avulla. Etäisyys, täyttöaste ja laskennallinen vesimäärä tulevat sen jälkeen käytettäviksi kojelaudoissa, historiagraafeissa ja automaatioissa.</p>
+
+<h2>Kalibroi säiliö omiin mittoihisi</h2>
+<p>Yllä oleva YAML on esimerkki 300 litran pystysäiliöstä, jossa sensorin etäisyys säiliön pohjaan on tyhjänä 1,30 metriä ja etäisyys veden pintaan täytenä 0,10 metriä. Nämä eivät ole yleispäteviä arvoja. Mittaa ne omasta asennuksestasi ja vaihda koodiin:</p>
+<ul>
+<li><code>empty_distance_m</code> – sensorin mittauspinnan ja säiliön pohjan välinen etäisyys tyhjässä säiliössä.</li>
+<li><code>full_distance_m</code> – sensorin ja veden pinnan välinen etäisyys säiliön suurimmalla sallitulla täyttötasolla.</li>
+<li>Litralaskennan kerroin – esimerkin 300 litran säiliössä 100 % vastaa 300 litraa, joten prosenttilukema kerrotaan kolmella.</li>
+</ul>
+<p>Anturin kuolleen alueen vuoksi täyden säiliön etäisyyden on jäätävä vähintään 3 cm:n ulkopuolelle. Käytä käytännössä suurempaa turvamarginaalia, esimerkiksi 8–10 cm, jotta veden aaltoilu ei vie pintaa mittausalueen ulkopuolelle.</p>
+<p>Täyttöasteen lineaarinen muunnos toimii suoraseinäisessä pystysäiliössä ja suorakulmaisessa säiliössä, koska poikkipinta-ala pysyy korkeuden mukana samana. Pystysuuntaisessa sylinterissäkin tilavuus kasvaa lineaarisesti korkeuden mukana. Vaakasuorassa lieriösäiliössä tai epäsäännöllisen muotoisessa astiassa litramäärä ei kasva lineaarisesti; silloin tarvitset säiliön mittoihin perustuvan laskennan tai mittauspisteistä rakennetun kalibrointitaulukon.</p>
+<p>Kalibroi laite vähintään kolmessa tunnetussa kohdassa: lähes tyhjänä, puolillaan ja täytenä. Vertaa anturin ilmoittamaa etäisyyttä mittanauhalla mitattuun arvoon. Jos lukema heittelee, tarkista ensin sensorin suuntaus, kiinnityksen tukevuus ja se, osuuko 60 asteen mittauskeila säiliön seinämään tai sisäisiin rakenteisiin.</p>
+
+<h2>Asennus säiliöön</h2>
+<ol>
+<li>Kiinnitä sensori säiliön yläosaan siten, että se osoittaa suoraan alaspäin veden pintaa kohti.</li>
+<li>Varmista, että mittauskeilan alueella ei ole täyttöputkea, poikkitukea, kelluketta tai muuta estettä.</li>
+<li>Sijoita sensori mahdollisuuksien mukaan kohtaan, jossa veden pinta ei ole jatkuvasti voimakkaasti kuohuva tai vaahtoava.</li>
+<li>Pidä ESP32, liittimet ja jatkoliitokset kuivassa kotelossa. Sensorin IP67-luokitus ei tee koko omatekoisesta elektroniikkakokoonpanosta vedenpitävää.</li>
+<li>Vedä kaapeli niin, ettei vesi pääse kulkeutumaan sitä pitkin elektroniikkakoteloon. Tee tarvittaessa kaapeliin tippalenkki.</li>
+<li>Testaa mittaus säiliön kannen ollessa kiinni. Kannen aukon, suojalasin tai muun rakenteen ei pidä estää ultraäänen kulkua.</li>
+</ol>
+
+<h2>Automaatioita Home Assistantissa</h2>
+<p>Kun täyttöaste näkyy Home Assistantissa, voit tehdä esimerkiksi seuraavat automaatiot:</p>
+<ul>
+<li>Ilmoita puhelimeen, kun sadevesisäiliö laskee alle 20 prosentin.</li>
+<li>Näytä säiliön litramäärä ja täyttöaste puutarhanäkymän kojelaudalla.</li>
+<li>Kirjaa sadevesivaraston muutokset pitkän aikavälin historiaan ja vertaa niitä sateisiin.</li>
+<li>Vertaa säiliön tasoa kastelun kulutukseen ja arvioi, kuinka pitkäksi aikaa vettä riittää.</li>
+</ul>
+<p>Älä tee ensimmäisestä versiosta automaattista pumpun tai venttiilin ohjainta. Jos lisäät myöhemmin pumppauksen, käytä erillistä riippumatonta ylä- ja alarajan turvakytkintä, kuivakäyntisuojausta ja kuormaan sopivaa hyväksyttyä ohjauslaitetta. Ohjelmiston tai Wi-Fi-yhteyden virhe ei saa yksin aiheuttaa ylivuotoa tai pumpun kuivakäyntiä.</p>
+
+<h2>Rajoitukset ja vianetsintä</h2>
+<ul>
+<li><strong>Väärä mittausmalli:</strong> varmista, että sensori on automaattinen UART-malli A02YYUW. Saman tuoteperheen PWM-, RS485- ja ohjattuja UART-versioita ei voi käyttää samalla ESPHome-määrityksellä.</li>
+<li><strong>Ei mittausarvoja:</strong> tarkista VCC, GND, TX–RX-kytkentä ja 9600 bit/s nopeus. ESP32:n UART-vastaanoton pitää olla samassa GPIO-pinnissä kuin sensorin TX.</li>
+<li><strong>Hyppivät lukemat:</strong> tarkista sensorin kohtisuoruus, kiinnitys ja esteet mittauskeilassa. Lisää tarvittaessa pidempi mediaani-ikkuna, mutta huomioi, että suodatus hidastaa muutosten näkymistä.</li>
+<li><strong>Vanhentunut arvo:</strong> jos sensori ei saa kaikista mittauksista kelvollista kaikua, ESPHome voi lokittaa virheellisiä kehyksiä eikä uusi mittaus välttämättä päivity. Seuraa myös viimeisimmän päivityksen aikaa äläkä käsittele vanhaa lukemaa varmana nykytilana.</li>
+<li><strong>Vaahto tai aaltoilu:</strong> pinta voi hajottaa tai suunnata kaikua pois sensorista. Testaa laite todellisessa käyttötilanteessa ennen kuin luotat automaatioihin.</li>
+<li><strong>Litramäärä ei täsmää:</strong> tarkista tyhjän ja täyden säiliön etäisyydet sekä säiliön geometria. Mittaustarkkuus ja tilavuuslaskennan tarkkuus ovat eri asioita.</li>
+</ul>
+
+<h2>Vaikeustaso ja jatkokehitys</h2>
+<p><strong>Vaikeustaso:</strong> aloittelija–keskitaso, jos Home Assistant ja ESPHome ovat jo käytössä; keskitaso, jos rakennat koko ohjelmistoympäristön ensimmäistä kertaa. <strong>Arvioitu aika:</strong> 2–4 tuntia prototyypille, minkä lisäksi asennus ja kalibrointi vievät aikaa. Kotelointi ja pysyvä kaapelointi voivat kasvattaa työmäärää.</p>
+<p>Seuraavaksi voit lisätä toisen mittauspisteen, esimerkiksi erillisen anturin sadevesikouruun, tai tehdä kalibrointitaulukon erikoismuotoiselle säiliölle. Voit myös käyttää samaa mittausperiaatetta polttoaineettomien nesteiden, kuten kasteluveden tai teknisen veden, varastointiin. Mittaa kuitenkin aina todellinen neste ja säiliö ennen automaation rakentamista; eri olosuhteet voivat vaikuttaa ultraäänimittaukseen.</p>
+
+<h2>Hyödylliset lähteet ja dokumentaatio</h2>
+<ul>
+<li><a href="https://wiki.dfrobot.com/sen0311">DFRobot: A02YYUW-sensorin tuotetiedot ja kytkentä</a> – jännite, mittausalue, pinnijärjestys ja anturin ominaisuudet.</li>
+<li><a href="https://wiki.dfrobot.com/sen0311/docs/21651">DFRobot: UART-protokolla</a> – 9600 bit/s, mittauskehyksen rakenne, tarkistussumma ja käsitellyn mittaustilan valinta.</li>
+<li><a href="https://esphome.io/components/sensor/a02yyuw/">ESPHome: A02YYUW-komponentti</a> – virallinen ESPHome-määritys ja sensorin käyttö UART-väylässä.</li>
+<li><a href="https://esphome.io/components/uart/">ESPHome: UART Bus</a> – sarjaliikenteen asetukset ja RX/TX-pinnit.</li>
+<li><a href="https://www.home-assistant.io/integrations/esphome/">Home Assistant: ESPHome-integraatio</a> – laitteen lisääminen Home Assistantiin ja sensorien käyttäminen.</li>
+<li><a href="https://github.com/RobTillaart/A02YYUW">Rob Tillaart: A02YYUW Arduino -kirjasto</a> – vaihtoehtoinen toteutus, jos haluat käyttää Arduino-kehitysympäristöä ESPHomen sijaan.</li>
+</ul>
+]]></content:encoded>
