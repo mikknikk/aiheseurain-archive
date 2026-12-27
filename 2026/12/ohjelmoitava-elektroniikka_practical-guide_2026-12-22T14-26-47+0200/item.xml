@@ -4,11 +4,11 @@
 &lt;p&gt;Mikrokontrolleri voi nykyään tehdä muutakin kuin mitata lämpötilaa tai reagoida painikkeeseen. Pienellä ääniluokittelumallilla ESP32-S3 pystyy tunnistamaan ympäristöstä ennalta määriteltyjä äänitapahtumia: esimerkiksi ovikellon, koiran haukun, käsien taputuksen tai tietyn laitteen äänimerkin. Malli suoritetaan itse laitteessa, joten tunnistus ei tarvitse jatkuvaa verkkoyhteyttä eikä ääntä tarvitse lähettää pilvipalveluun jokaisella havaintokerralla.&lt;/p&gt;
 &lt;p&gt;Tässä projektissa rakennetaan muokattava äänitapahtumien tunnistin. Esimerkkiluokat ovat &lt;code&gt;target_sound&lt;/code&gt;, &lt;code&gt;background&lt;/code&gt; ja &lt;code&gt;silence&lt;/code&gt;. Voit korvata ensimmäisen luokan omalla käyttötapauksellasi, kuten ovikellolla tai koiran haukulla. Tämä on eri projekti kuin Raspberry Pi -pohjainen lintujen äänitunnistus: nyt sekä äänen tallennus että koneoppimismallin suoritus tapahtuvat pienellä mikrokontrollerilla.&lt;/p&gt;
 
-&lt;h2&gt;Mitä rakennetaan?&lt;/h2&gt;
+&lt;h3&gt;Mitä rakennetaan?&lt;/h3&gt;
 &lt;p&gt;Laite ottaa mikrofonilta lyhyitä ääninäytteitä, muuntaa niistä mallille sopivat piirteet ja arvioi, mihin opetettuun luokkaan ääni kuuluu. Tuloksen voi näyttää sarjaportissa tai pienellä OLED-näytöllä. Myöhemmin tunnistuksesta voi lähettää tapahtumailmoituksen lähiverkon automaatiojärjestelmään.&lt;/p&gt;
 &lt;p&gt;Ääniluokitin ei tunnista äänen merkitystä samalla tavalla kuin ihminen eikä ymmärrä keskustelun sisältöä. Se oppii erottamaan koulutusaineistossa esiintyviä äänimalleja. Jos opetat sen tunnistamaan koiran haukun, se tunnistaa haukun kaltaisen äänitapahtuman – se ei pysty päättelemään, onko koira vihainen, peloissaan tai vaarallinen.&lt;/p&gt;
 
-&lt;h2&gt;Tarvikkeet ja ohjelmistot&lt;/h2&gt;
+&lt;h3&gt;Tarvikkeet ja ohjelmistot&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Seeed Studio XIAO ESP32S3 Sense&lt;/strong&gt; – suositeltu kehityskortti. Sense-versiossa on digitaalinen mikrofoni, ja kortilla on ESP32-S3-prosessori sekä 8 Mt PSRAM-muistia ja 8 Mt flash-muistia.&lt;/li&gt;
 &lt;li&gt;USB-C-datakaapeli ja tietokone ohjelmointia sekä aineiston käsittelyä varten.&lt;/li&gt;
@@ -19,7 +19,7 @@
 &lt;/ul&gt;
 &lt;p&gt;Huomaa mallivalinta: tavallisessa XIAO ESP32-S3 -kortissa ei ole Sense-version mikrofonia. Tässä ohjeessa käytetään nimenomaan Sense-mallia. Erillinen ESP32-S3-kortti ja I²S-mikrofoni, kuten INMP441, ovat myös mahdollinen vaihtoehto, mutta niiden kytkentä ja ohjelmiston mikrofoniajuri täytyy sovittaa käytettyyn korttiin.&lt;/p&gt;
 
-&lt;h2&gt;1. Testaa ensin mikrofonin toiminta&lt;/h2&gt;
+&lt;h3&gt;1. Testaa ensin mikrofonin toiminta&lt;/h3&gt;
 &lt;p&gt;XIAO ESP32S3 Sense -kortin mikrofonin PDM-datalinja on GPIO41 ja kellolinja GPIO42. Seeedin virallinen esimerkki käyttää 16 kHz:n näytteenottotaajuutta ja 16 bitin monoääntä. Aloita valmistajan mikrofonitestillä ennen Edge Impulse -mallin asentamista.&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;Asenna Arduino IDE ja Espressifin ESP32-levytuki. Valitse kortiksi XIAO ESP32S3.&lt;/li&gt;
@@ -31,7 +31,7 @@
 &lt;p&gt;Tässä testissä ei vielä tunnisteta äänen luokkaa. Sen tarkoitus on varmistaa, että laite pystyy lukemaan mikrofonia ja että näytteenottotaajuus vastaa myöhemmin koulutettavan mallin asetuksia.&lt;/p&gt;
 &lt;p&gt;Lähde: &lt;a href="https://wiki.seeedstudio.com/xiao_esp32s3_sense_mic/"&gt;Seeed Studio: Microphone Usage for Sense Version&lt;/a&gt;.&lt;/p&gt;
 
-&lt;h2&gt;2. Suunnittele ääniluokat ja kerää aineisto&lt;/h2&gt;
+&lt;h3&gt;2. Suunnittele ääniluokat ja kerää aineisto&lt;/h3&gt;
 &lt;p&gt;Mallin laatu riippuu ennen kaikkea siitä, millaisia ääniä sille opetetaan. Älä aloita liian monella luokalla. Kolmen luokan prototyyppi on hyvä lähtökohta:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;target_sound&lt;/strong&gt; – haluttu tapahtuma, kuten ovikellon ääni, tietty piippaus tai koiran haukku.&lt;/li&gt;
@@ -49,7 +49,7 @@
 &lt;p&gt;Edge Impulse tukee äänitiedostojen lataamista ja kehityskortilta tehtävää datankeruuta. Synteettisesti tuotettua ääntä voi käyttää aineiston täydentämiseen, mutta sitä ei pidä käyttää ainoana koulutusmateriaalina. Eräässä Edge Impulsen koiranhaukkuprojektissa synteettisellä aineistolla hyvin pärjännyt malli luokitteli todellisia mikrofonitallenteita aluksi heikosti, koska tallennusolosuhteet ja äänen laatu erosivat koulutusaineistosta. Myös tässä projektissa aidot, käytetystä laitteesta kerätyt näytteet ovat siksi olennaisia.&lt;/p&gt;
 &lt;p&gt;Lähde: &lt;a href="https://github.com/edgeimpulse/expert-projects/blob/main/audio-projects/synthetic-data-dog-bark-classifier.md"&gt;Edge Impulse Expert Projects: Enhancing Worker Safety using Synthetic Audio to Create a Dog Bark Classifier&lt;/a&gt;.&lt;/p&gt;
 
-&lt;h2&gt;3. Kouluta luokittelija Edge Impulsessa&lt;/h2&gt;
+&lt;h3&gt;3. Kouluta luokittelija Edge Impulsessa&lt;/h3&gt;
 &lt;p&gt;Edge Impulse Studio kokoaa yhteen aineiston, signaalinkäsittelyn, mallin koulutuksen ja mikrokontrollerille viennin. Perusprosessi on seuraava:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;Luo Edge Impulse Studioon uusi projekti ja valitse laitetyypiksi ESP32-S3:lle sopiva kohde.&lt;/li&gt;
@@ -64,7 +64,7 @@
 &lt;p&gt;Edge Impulsen koiranhaukkuesimerkissä MFE ja MFCC erottelivat luokat paremmin kuin raakadataan perustuva lähestymistapa. Tämä ei takaa samaa tulosta kaikissa projekteissa, mutta osoittaa, miksi eri käsittelylohkoja kannattaa vertailla samalla aineistolla.&lt;/p&gt;
 &lt;p&gt;Lähteet: &lt;a href="https://docs.edgeimpulse.com/docs/tutorials/end-to-end-tutorials/audio-classification"&gt;Edge Impulse: Audio classification tutorial&lt;/a&gt;; &lt;a href="https://studio.edgeimpulse.com/public/497492/latest"&gt;Edge Impulse: Generative AI powering dog sound classification (julkinen esimerkkiprojekti)&lt;/a&gt;.&lt;/p&gt;
 
-&lt;h2&gt;4. Siirrä malli ESP32-S3:lle&lt;/h2&gt;
+&lt;h3&gt;4. Siirrä malli ESP32-S3:lle&lt;/h3&gt;
 &lt;p&gt;Kun malli toimii testiaineistolla, siirrä se kehityskortille. Edge Impulsessa tämä tehdään Deployment-näkymästä:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;Valitse Deployment-kohdasta Arduino library ja luo ladattava kirjasto.&lt;/li&gt;
@@ -76,7 +76,7 @@
 &lt;p&gt;Edge Impulsen malli suoritetaan tämän jälkeen paikallisesti ESP32-S3:ssa. Verkkoyhteyttä tarvitaan mallin koulutukseen ja kirjaston lataamiseen, mutta itse tunnistus voi toimia ilman internet-yhteyttä.&lt;/p&gt;
 &lt;p&gt;Valmiita toteutuksia ja koodia: &lt;a href="https://github.com/SolomonGithu/tinyml_dog_bark_and_howl_classification"&gt;SolomonGithu: XIAO ESP32S3 dog sound classification (Arduino-koodi ja valmis Edge Impulse -kirjasto)&lt;/a&gt;; &lt;a href="https://wiki.seeedstudio.com/xiao_esp32s3_sense_mic/"&gt;Seeed Studio: mikrofonin PDM-käyttö ja esimerkkikoodi&lt;/a&gt;.&lt;/p&gt;
 
-&lt;h2&gt;5. Lisää tulosnäyttö ja käytännön toiminta&lt;/h2&gt;
+&lt;h3&gt;5. Lisää tulosnäyttö ja käytännön toiminta&lt;/h3&gt;
 &lt;p&gt;Kun luokittelija toimii sarjaportissa, lisää sille käyttäjälle näkyvä tulos. SSD1306-OLED-näytöllä voi näyttää esimerkiksi:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Viimeksi tunnistettu ääni: ovikello / koira / taustaääni.&lt;/li&gt;
@@ -93,7 +93,7 @@
 &lt;/ol&gt;
 &lt;p&gt;Seuraava laajennus on Wi-Fi-ilmoitus esimerkiksi Home Assistantiin. Lähetä vain tunnistettu tapahtuma ja aikaleima, älä koko äänitallennetta. Pidä laite lähiverkossa, käytä rajapinnan tunnistautumista ja varmista, että verkon katkeaminen ei pysäytä paikallista tunnistusta.&lt;/p&gt;
 
-&lt;h2&gt;6. Testaa todellisissa olosuhteissa&lt;/h2&gt;
+&lt;h3&gt;6. Testaa todellisissa olosuhteissa&lt;/h3&gt;
 &lt;p&gt;Tee testaus erillään koulutusdatasta. Soita kohdeääniä eri laitteilla ja etäisyyksiltä, kokeile niitä television tai radion taustalla ja testaa myös sellaisia ääniä, joita mallille ei ole opetettu. Kirjaa ylös sekä väärät positiiviset tulokset että tilanteet, joissa oikea ääni jää tunnistamatta.&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Jos malli tunnistaa taustaäänen kohdeääneksi, lisää kyseistä taustaääntä aineistoon ja tarkista luokkien tasapaino.&lt;/li&gt;
@@ -103,7 +103,7 @@
 &lt;li&gt;Tee lopputesti myös silloin, kun Wi-Fi on pois päältä. Tällöin varmistat, että paikallinen luokittelu ei ole riippuvainen pilvipalvelusta.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h2&gt;Vaikeustaso, kustannukset ja jatkokehitys&lt;/h2&gt;
+&lt;h3&gt;Vaikeustaso, kustannukset ja jatkokehitys&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; keskitaso. Mikrofonin peruslukeminen on melko suoraviivaista, mutta hyvän ääniaineiston kerääminen, mallin koulutus ja todellisissa olosuhteissa testaaminen vaativat kokeilua. Ensimmäinen toimiva prototyyppi voi syntyä yhden työpäivän aikana, mutta luotettavan mallin kehittäminen voi viedä useita iltoja tai pidempään.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Kustannukset:&lt;/strong&gt; XIAO ESP32S3 Sense -kortti muodostaa suurimman yksittäisen hankinnan. USB-kaapelin lisäksi OLED-näyttö, kotelo ja akku ovat valinnaisia lisäosia. Kokonaisuus pysyy yleensä pienen elektroniikkaprojektin hintaluokassa; tarkista kortin ja lisäosien ajantasaiset hinnat ennen hankintaa. Edge Impulse -palvelun ominaisuuksien ja tilauspakettien saatavuus voi muuttua, joten tarkista ennen työn aloittamista, että tarvitsemasi koulutus- ja vientitoiminnot sisältyvät käytössä olevaan pakettiin.&lt;/p&gt;
 &lt;p&gt;Mahdollisia jatkokehityskohteita:&lt;/p&gt;
@@ -115,11 +115,11 @@
 &lt;li&gt;Rakenna usean luokittelijan kokeilu ja vertaa MFE-, MFCC- ja spektrogrammipohjaista käsittelyä.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h2&gt;Yksityisyys ja turvallisuus&lt;/h2&gt;
+&lt;h3&gt;Yksityisyys ja turvallisuus&lt;/h3&gt;
 &lt;p&gt;Paikallinen mallin suoritus vähentää tarvetta lähettää jatkuvaa ääntä verkkoon, mutta mikrofonin käyttöön liittyy silti yksityisyysvastuu. Kerää koulutusaineistoa vain asianmukaisella luvalla, vältä keskustelujen tallentamista ja poista testitallenteet, joita et enää tarvitse. Jos laite asennetaan yhteiseen tilaan, kerro mikrofonin käytöstä niille, joita se koskee. Älä tallenna tai välitä puheen sisältöä, jos tarkoitus on tunnistaa vain äänitapahtuma.&lt;/p&gt;
 &lt;p&gt;Ääniluokitin on harrastus- ja automaatioprojekti, ei sertifioitu turvallisuuslaite. Älä käytä sitä palovaroittimen, häkävaroittimen, murtohälyttimen, lääkinnällisen laitteen tai muun turvallisuuskriittisen järjestelmän korvaajana. Myöskään koiran haukun tunnistuksesta ei voi päätellä eläimen käyttäytymistä tai uhkaavuutta.&lt;/p&gt;
 
-&lt;h2&gt;Hyödylliset lähteet ja esimerkkiprojektit&lt;/h2&gt;
+&lt;h3&gt;Hyödylliset lähteet ja esimerkkiprojektit&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href="https://wiki.seeedstudio.com/xiao_esp32s3_sense_mic/"&gt;Seeed Studio: XIAO ESP32S3 Sense -mikrofonin käyttö&lt;/a&gt; – PDM-pinnit, 16 kHz:n mikrofonitesti ja äänitallennus SD-kortille.&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://github.com/edgeimpulse/expert-projects/blob/main/audio-projects/synthetic-data-dog-bark-classifier.md"&gt;Edge Impulse: koiran haukun ja ulvonnan tunnistus TinyML:llä&lt;/a&gt; – laaja esimerkki aineiston keruusta, MFE/MFCC-kokeiluista ja ESP32-S3:lle viennistä. Erityisen hyödyllinen osuus käsittelee synteettisen aineiston ja todellisen mikrofonikäytön eroa.&lt;/li&gt;

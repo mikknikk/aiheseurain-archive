@@ -1,7 +1,7 @@
 <title>Rakenna ESP32-sisäilmamittari: CO2 ja pienhiukkaset Home Assistantiin</title>
 <description>Käytännön projekti SCD41-CO2-anturin ja PMS5003-hiukkasanturin liittämiseksi ESP32:een ja ESPHomeen. Mukana kytkentä, YAML-esimerkki, käyttöönotto ja mittausrajoitukset.</description>
 <content:encoded>&lt;p&gt;Tässä oppaassa rakennetaan ESP32-pohjainen sisäilman seurantalaite, joka mittaa oikeaa hiilidioksidipitoisuutta (CO₂) sekä pienhiukkasia. Laite lähettää mittaukset paikalliseen Home Assistantiin ESPHome-ohjelmistolla. Projekti täydentää aiempaa BirdNET-Pi-raporttia: nyt äänen tallentamisen sijaan seurataan huoneilman olosuhteita ja ilmanvaihdon vaikutusta.&lt;/p&gt;
-&lt;h2&gt;Projektin idea: CO₂ ja pienhiukkaset samaan mittariin&lt;/h2&gt;
+&lt;h3&gt;Projektin idea: CO₂ ja pienhiukkaset samaan mittariin&lt;/h3&gt;
 &lt;p&gt;CO₂-anturi auttaa havaitsemaan, miten ihmisten määrä ja ilmanvaihto vaikuttavat huoneilmaan. Hiukkasanturi puolestaan näyttää esimerkiksi ruoanlaiton, kynttilöiden, pölyn tai ulkoilman hiukkaspitoisuuden muutoksia. Näitä mittauksia kannattaa tarkastella rinnakkain, sillä ne kertovat eri asioista: CO₂ ei ole yleinen ilman epäpuhtauksien mittari eikä pienhiukkasluku kerro ilmanvaihdon riittävyydestä.&lt;/p&gt;
 &lt;p&gt;Suositeltu peruskokoonpano:&lt;/p&gt;
 &lt;ul&gt;
@@ -12,7 +12,7 @@
 &lt;li&gt;&lt;strong&gt;Johdot, kotelo ja tarvittaessa pieni ilmanottoaukollinen suojaritilä:&lt;/strong&gt; anturien turvalliseen ja ilmavasti tuuletettuun asennukseen.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Valitse SCD41-anturin valmis breakout-moduuli, jonka käyttöjännite ja I²C-tasot sopivat ESP32:n 3,3 voltin logiikkaan. Pelkän anturikomponentin ja eri valmistajien moduulien liitännät eivät ole automaattisesti keskenään samanlaisia.&lt;/p&gt;
-&lt;h2&gt;Kytkentä&lt;/h2&gt;
+&lt;h3&gt;Kytkentä&lt;/h3&gt;
 &lt;p&gt;Esimerkkikytkentä ESP32 DevKit -kortille:&lt;/p&gt;
 &lt;table&gt;
 &lt;tr&gt;&lt;th&gt;Osa&lt;/th&gt;&lt;th&gt;Liitäntä&lt;/th&gt;&lt;th&gt;Huomio&lt;/th&gt;&lt;/tr&gt;
@@ -25,7 +25,7 @@
 &lt;tr&gt;&lt;td&gt;Kaikkien osien GND&lt;/td&gt;&lt;td&gt;Yhteinen maa&lt;/td&gt;&lt;td&gt;Yhteinen referenssi on välttämätön&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 &lt;p&gt;ESP32:n GPIO16/17-pinnit ovat esimerkki tavallisesta ESP32-WROOM-kortista; tarkista oman korttisi pinout ja mahdolliset varaukset. PMS5003:n UART-signaalit ovat 3,3 voltin logiikkaa, vaikka anturin käyttöjännite on 5 V. Älä kytke anturin 5 V syöttöä signaalipinniin. Käytä vakaata 5 V lähdettä ja varmista, että sen virranantokyky riittää myös hiukkasanturin puhaltimelle.&lt;/p&gt;
-&lt;h2&gt;ESPHome-ohjelmisto ja Home Assistant&lt;/h2&gt;
+&lt;h3&gt;ESPHome-ohjelmisto ja Home Assistant&lt;/h3&gt;
 &lt;p&gt;ESPHome tarjoaa valmiit komponentit sekä SCD4x- että PMSX003-sarjan antureille. Kun ESPHome-laite liitetään Home Assistantiin sen natiivilla API-yhteydellä, mittaukset tulevat näkyviin ilman erillistä MQTT-välittäjää. Alla oleva YAML on lähtöpohja; vaihda Wi-Fi-salaisuudet ja tarkista oman korttisi pinni- ja anturimoduuliasetukset.&lt;/p&gt;
 &lt;pre&gt;&lt;code&gt;esphome:
   name: sisailman-mittari
@@ -79,7 +79,7 @@ sensor:
     pm_10_0:
       name: &quot;PM10&quot;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;ESPHome-versioiden YAML-syntaksi voi muuttua. Tarkista ennen käyttöönottoa nykyiset &lt;a href=&quot;https://esphome.io/components/sensor/scd4x/&quot;&gt;SCD4x-komponentin&lt;/a&gt; ja &lt;a href=&quot;https://esphome.io/components/sensor/pmsx003/&quot;&gt;PMSX003-komponentin&lt;/a&gt; dokumentaatiot. ESPHome-laitteen API-yhteys Home Assistantiin on ensisijainen vaihtoehto, jos käytät Home Assistantia; MQTT:tä ei tarvita pelkästään näiden mittausten siirtämiseen.&lt;/p&gt;
-&lt;h2&gt;Käyttöönotto vaihe vaiheelta&lt;/h2&gt;
+&lt;h3&gt;Käyttöönotto vaihe vaiheelta&lt;/h3&gt;
 &lt;ol&gt;
 &lt;li&gt;&lt;strong&gt;Testaa ensin CO₂-anturi yksin.&lt;/strong&gt; Kytke SCD41 I²C-väylään, käynnistä ESPHome ja tarkista lokista, että anturi löytyy. Osoite on tavallisesti 0x62.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Lisää hiukkasanturi.&lt;/strong&gt; Kytke PMS5003:n 5 V ja maa sekä TX/RX ristiin UART-pinneihin. Varmista, että UART-nopeus on 9600 baudia.&lt;/li&gt;
@@ -88,18 +88,18 @@ sensor:
 &lt;li&gt;&lt;strong&gt;Vertaa mittauksia arjessa.&lt;/strong&gt; Seuraa arvoja esimerkiksi huoneen ollessa tyhjä, ihmisten saapuessa, tuuletuksen aikana ja ruoanlaiton yhteydessä. Tarkista myös, että anturin paikka ei ole suoraan ikkunan, lämpöpatterin tai liesituulettimen ilmavirrassa.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Rakenna historiakuvaaja ja ilmoitukset.&lt;/strong&gt; Tee Home Assistantiin kuvaajat sekä harkitut ilmoitukset esimerkiksi pitkäkestoisesta CO₂-noususta. Älä perusta hälytyksiä yhteen hetkelliseen mittaukseen.&lt;/li&gt;
 &lt;/ol&gt;
-&lt;h2&gt;Mittauslaadun rajoitukset&lt;/h2&gt;
+&lt;h3&gt;Mittauslaadun rajoitukset&lt;/h3&gt;
 &lt;p&gt;SCD41 on tarkoitettu CO₂:n mittaamiseen, eikä sitä pidä sekoittaa eCO₂-arvoa arvioiviin VOC-antureihin. ESPHome-dokumentaation mukaan anturin lämpötilalukemaan vaikuttavat muun muassa mittaustila, lähellä olevien komponenttien itsekuumeneminen ja ilmavirta. Sijoita anturi erilleen ESP32:n kuumenevista osista ja säädä lämpötilakorjausta vasta vertaamalla mittausta luotettavaan vertailumittariin.&lt;/p&gt;
 &lt;p&gt;Automaattinen itsekalibrointi (ASC) on oletusarvoisesti käytössä. Se sopii ympäristöön, jossa anturi pääsee säännöllisesti lähelle ulkoilman taustapitoisuutta. Jos laite on jatkuvasti tilassa, jossa CO₂ ei laske koskaan lähelle ulkoilman tasoa, ASC:n oletuksia pitää arvioida. Pakotettua kalibrointia ei pidä tehdä arvaamalla: Sensirion edellyttää vakaata, tunnettua CO₂-pitoisuutta ja vertailukelpoista mittausta.&lt;/p&gt;
 &lt;p&gt;PMS5003 mittaa hiukkasia optisesti. Lukemat ovat hyödyllisiä muutosten ja suuntausten seuraamiseen, mutta ne eivät vastaa automaattisesti viranomais- tai laboratoriomittarin tuloksia. Kosteus, hiukkasten koostumus, anturin ikääntyminen ja ilmavirta voivat vaikuttaa tulokseen. ESPHome ilmoittaa PMSX003-laserin käyttöiäksi noin 8 000 tuntia; 120 sekunnin mittausväli ja UARTin TX-ohjaus voivat mahdollistaa puhaltimen pysäyttämisen mittausten välissä ja pidentää käyttöikää.&lt;/p&gt;
-&lt;h2&gt;Kotelo, sijoittelu ja turvallisuus&lt;/h2&gt;
+&lt;h3&gt;Kotelo, sijoittelu ja turvallisuus&lt;/h3&gt;
 &lt;p&gt;Älä sulje antureita ilmatiiviiseen laatikkoon. Tee koteloon vapaa ilman kulkureitti ja pidä PMS5003:n ilmanotto sekä poistoaukot esteettöminä. Älä sijoita laitetta suoraan keittiön höyryn, suihkun, pölypilven tai auringonpaisteen eteen. Kiinnitä johdot niin, etteivät ne rasita anturien liittimiä.&lt;/p&gt;
 &lt;p&gt;Pidä projekti pienjännitteisenä USB-virtalähteellä. Älä kytke kehityskorttia suoraan verkkosähköön tai rakenna verkkovirtakytkentöjä tämän oppaan perusteella. Jos laite sijoitetaan pysyvästi seinälle, käytä asianmukaista koteloa ja paloturvallista virtalähdettä.&lt;/p&gt;
-&lt;h2&gt;Vaikeustaso ja jatkokehitys&lt;/h2&gt;
+&lt;h3&gt;Vaikeustaso ja jatkokehitys&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; aloittelijan ja keskitason väliltä, jos ESPHome ja Home Assistant ovat jo käytössä. Ilman niitä verkon ja ohjelmointiympäristön käyttöönotto nostaa työn keskitasolle.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Arvioitu toteutusaika:&lt;/strong&gt; noin 2–4 tuntia ensimmäiseen toimivaan prototyyppiin, jos käytössä on valmis kehityskortti ja anturimoduulit. Kotelointi ja mittausten vertailu vievät lisäaikaa.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Jatkokehitys:&lt;/strong&gt; lisää näyttö, joka näyttää CO₂:n ja PM2.5:n ilman puhelinta; lisää BME280 paineen mittaamiseen; tallenna pitkäaikaiset arvot; tai tee automaatio, joka muistuttaa tuulettamaan huoneen, kun CO₂ nousee pitkäksi aikaa. Automaattinen ilmanvaihdon ohjaus kannattaa tehdä erillisen, turvalliseksi suunnitellun ohjausrajapinnan kautta.&lt;/p&gt;
-&lt;h2&gt;Hyödylliset projektit ja dokumentaatio&lt;/h2&gt;
+&lt;h3&gt;Hyödylliset projektit ja dokumentaatio&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href=&quot;https://sensirion.com/products/catalog/SCD41&quot;&gt;Sensirion SCD41&lt;/a&gt; – anturin viralliset ominaisuudet, mittausalue ja datasheet.&lt;/li&gt;
 &lt;li&gt;&lt;a href=&quot;https://esphome.io/components/sensor/scd4x/&quot;&gt;ESPHome SCD4x -dokumentaatio&lt;/a&gt; – CO₂-, lämpötila- ja kosteustietojen määritys sekä kalibrointitoiminnot.&lt;/li&gt;

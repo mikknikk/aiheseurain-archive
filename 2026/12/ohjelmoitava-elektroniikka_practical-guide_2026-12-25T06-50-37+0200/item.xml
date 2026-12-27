@@ -4,12 +4,12 @@
 &lt;p&gt;CAN-väylä on monen auton, teollisuuslaitteen ja robottijärjestelmän sisäinen viestiverkko. Sen liikenne koostuu lyhyistä kehyksistä, joissa on tunniste ja enintään kahdeksan datatavua perinteisessä Classical CAN -muodossa. Kehyksistä voi selvittää esimerkiksi, mitä ohjausyksiköt lähettävät toisilleen, kuinka usein viestit toistuvat ja miten liikenne muuttuu eri käyttötilanteissa.&lt;/p&gt;
 &lt;p&gt;Tässä projektissa rakennetaan ESP32-pohjainen passiivinen CAN-monitori. Se vastaanottaa väylän kehyksiä mutta ei lähetä viestejä, kuittaa niitä eikä pyydä auton ohjainlaitteilta diagnostisia tietoja. Tulokset siirretään USB-sarjaportin kautta tietokoneelle ja tallennetaan CSV-tiedostoon. Projekti sopii myös muiden kuin autojen CAN-väylien tutkimiseen, kunhan väylän nopeus ja sähköiset vaatimukset tunnetaan.&lt;/p&gt;
 
-&lt;h2&gt;1. Mitä rakennetaan?&lt;/h2&gt;
+&lt;h3&gt;1. Mitä rakennetaan?&lt;/h3&gt;
 &lt;p&gt;Kokonaisuus koostuu ESP32-kehityskortista, ulkoisesta CAN-lähetinvastaanottimesta ja tietokoneesta. ESP32:n TWAI-ohjain käsittelee CAN-kehysten protokollan, mutta se ei kykene kytkeytymään CANH- ja CANL-johtimiin suoraan. Väliin tarvitaan fyysisen kerroksen transceiver, joka muuntaa mikrokontrollerin TX/RX-logiikan differentiaaliseksi CAN-signaaliksi.&lt;/p&gt;
 &lt;p&gt;ESP32:n TWAI-ohjain tukee Classical CAN 2.0 -kehysmuotoja, sekä 11-bittisiä standarditunnisteita että 29-bittisiä laajennettuja tunnisteita. Se ei tue CAN FD -kehyksiä. Espressifin listen-only-tila estää lähettämisen, kuittausbitit ja virhekehykset, joten se soveltuu väylän tarkkailuun. Tämä on projektin tärkein ominaisuus: laite ei osallistu väylän ohjaamiseen.&lt;/p&gt;
 &lt;p&gt;Valmis lopputulos näyttää esimerkiksi seuraavalta: aikaleima, CAN-tunniste, tunnisteen pituus, kehystyypin tieto ja datatavujen heksadesimaaliesitys. Raakadata ei vielä kerro suoraan moottorin kierroslukua tai ajonopeutta; siihen tarvitaan ajoneuvokohtainen viestikuvaus tai erikseen määritelty OBD-II-diagnostiikkaprotokolla.&lt;/p&gt;
 
-&lt;h2&gt;2. Tarvikkeet ja vaikeustaso&lt;/h2&gt;
+&lt;h3&gt;2. Tarvikkeet ja vaikeustaso&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;ESP32 DevKit V1 -kehityskortti, jossa on klassinen ESP32 ja TWAI-ohjain.&lt;/li&gt;
 &lt;li&gt;3,3 voltin CAN-transceiver-moduuli, esimerkiksi Texas Instruments SN65HVD230, tai mieluummin galvaanisesti erotettu ISO1042-pohjainen moduuli ajoneuvokäyttöön.&lt;/li&gt;
@@ -19,12 +19,12 @@
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; keskitaso. ESP32:n ohjelmointi on melko suoraviivaista, mutta CAN-väylän sähköinen toteutus, päättäminen ja ajoneuvokäytön suojaus vaativat huolellisuutta. Ensimmäinen toimiva penkkitesti on realistinen yhden iltapäivän projekti, jos käytettävissä on jo CAN-laitteita.&lt;/p&gt;
 
-&lt;h2&gt;3. Valitse transceiver käyttökohteen mukaan&lt;/h2&gt;
+&lt;h3&gt;3. Valitse transceiver käyttökohteen mukaan&lt;/h3&gt;
 &lt;p&gt;SN65HVD230 on 3,3 voltin CAN-transceiver, joka sopii hyvin ESP32:n logiikkatasoon ja penkkitestaukseen. Se tukee ISO 11898-2 -fyysistä kerrosta ja enintään 1 Mbit/s:n signaalinopeutta. Moduulin RS-pinni asetetaan valmistajan ohjeen mukaiseen nopeaan tilaan; tavallisessa SN65HVD230-kytkennässä RS yhdistetään maahan. Tarkista aina oman moduulisi piirilevyn merkinnät, sillä valmiissa moduuleissa voi olla erilaisia kytkentöjä ja päätevastusjumpperit.&lt;/p&gt;
 &lt;p&gt;Auton OBD-II-porttiin kytkettäessä suositeltavampi valinta on galvaanisesti erotettu CAN-moduuli, esimerkiksi ISO1042-pohjainen toteutus, jossa on myös asianmukainen eristetty DC/DC-syöttö. ISO1042 tukee 3,3 voltin logiikkapuolta ja tarjoaa merkittävästi paremman väyläpuolen jännite- ja transienttisuojauksen kuin tavallinen harrastajamoduuli. Pelkkä eristetty transceiver-piiri ei kuitenkaan riitä: moduulin pitää sisältää tai käyttää oikeanlaista eristettyä käyttöjännitettä. Tarkista myös, että moduuli soveltuu ajoneuvon sähköiseen ympäristöön.&lt;/p&gt;
 &lt;p&gt;Älä kytke ESP32:n GPIO-pinneihin suoraan CANH- tai CANL-johtimia. Älä myöskään syötä auton OBD-II-liittimen akkukäyttöjännitettä kehityskortille. Käytä ESP32:n virtalähteenä USB-virtapankkia tai muuta erillistä, asianmukaisesti suojattua syöttöä.&lt;/p&gt;
 
-&lt;h2&gt;4. Kytkentä penkkitestissä&lt;/h2&gt;
+&lt;h3&gt;4. Kytkentä penkkitestissä&lt;/h3&gt;
 &lt;p&gt;Aloita irrallisella CAN-väylällä, älä autolla. Kytke ESP32 ja transceiver seuraavasti, kun käytössä on tavallinen SN65HVD230-moduuli:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;&lt;tr&gt;&lt;th&gt;ESP32 DevKit V1&lt;/th&gt;&lt;th&gt;Transceiver-moduuli&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
@@ -41,12 +41,12 @@
 &lt;p&gt;CANH ja CANL yhdistetään väylän vastaaviin johtimiin. Penkkitestissä väylän molempiin fyysisiin päihin tarvitaan 120 ohmin päätevastukset. Niitä tulee olla yhteensä kaksi, ei yksi jokaiselle laitteelle. Jos moduulissa on sisäinen 120 ohmin vastus, selvitä sen sijainti ja ota se tarvittaessa pois käytöstä. Väärä tai ylimääräinen päättäminen voi aiheuttaa virheitä ja kuormittaa väylää.&lt;/p&gt;
 &lt;p&gt;Listen-only-solmu ei kuittaa vastaanottamiaan kehyksiä. Siksi penkkitestissä tarvitaan lähettävän laitteen lisäksi toinen normaalitilassa toimiva CAN-solmu, joka voi kuitata kehykset. Pelkkä yksi lähettäjä ja tämä passiivinen monitori eivät muodosta normaalia kuittaavaa CAN-verkkoa. Älä vaihda monitoria normaalitilaan vain kuittausten saamiseksi.&lt;/p&gt;
 
-&lt;h2&gt;5. OBD-II-liitäntä autossa&lt;/h2&gt;
+&lt;h3&gt;5. OBD-II-liitäntä autossa&lt;/h3&gt;
 &lt;p&gt;Tavallisessa ISO 15765-4 -pohjaisessa OBD-II-liitännässä CAN High on liittimen pinni 6 ja CAN Low pinni 14. Pinnit 4 ja 5 ovat maa- ja signaalimaaliitäntöjä, ja pinni 16 on ajoneuvon akkujännite. Kaikki autot eivät kuitenkaan käytä samaa väylärakennetta tai samaa tiedonsiirtonopeutta kaikissa ohjainlaitteissa. Standardin mukaisen OBD-II-CANin yleinen nopeus on 500 kbit/s, mutta ajoneuvon todellinen kokoonpano on tarkistettava.&lt;/p&gt;
 &lt;p&gt;Käytä autossa galvaanisesti erotettua transceiver-moduulia, jossa on oma eristetty väyläpuolen syöttö. Noudata moduulin valmistajan ohjetta CAN-puolen referenssimaasta: älä yhdistä erotuksen yli ESP32:n logiikkamaata suoraan auton maahan. Käytä erillistä USB-virtapankkia ESP32:lle, äläkä ota käyttöjännitettä OBD-II-pinnistä 16. Auton CAN-väylässä on jo omat päätevastuksensa, joten älä lisää OBD-II-liitäntään 120 ohmin vastusta.&lt;/p&gt;
 &lt;p&gt;OBD-II-liittimen pinnit 6 ja 14 voivat olla vain yksi auton useista CAN-verkoista. Valmistaja voi käyttää muita väyliä esimerkiksi korielektroniikalle, infotainment-järjestelmälle tai voimansiirrolle. Tässä oppaassa ei kytketä valmistajakohtaisiin pinneihin eikä yritetä ohittaa auton verkkoerotteluja. Aloita vain standardoidusta OBD-II-CAN-liitännästä ja käytä omaa tai nimenomaisesti luvallista testiajoneuvoa.&lt;/p&gt;
 
-&lt;h2&gt;6. ESP32:n vastaanotto-ohjelma&lt;/h2&gt;
+&lt;h3&gt;6. ESP32:n vastaanotto-ohjelma&lt;/h3&gt;
 &lt;p&gt;Asenna Arduino IDE:hen Espressifin ESP32-levytuki ja valitse käytössä olevaa ESP32 DevKit V1 -korttia vastaava malli. Esimerkki käyttää ESP-IDF:n TWAI-ajuria Arduino-ympäristössä. Se asettaa väylänopeudeksi 500 kbit/s ja hyväksyy kaikki kehystunnisteet. Jos väylä käyttää muuta nopeutta, valitse dokumentaatiosta vastaava ajoitusasetus.&lt;/p&gt;
 &lt;pre&gt;&lt;code&gt;#include &amp;lt;Arduino.h&amp;gt;
 #include "driver/twai.h"
@@ -111,7 +111,7 @@ void loop() {
 &lt;p&gt;Ohjelma tulostaa jokaisen vastaanotetun kehyksen yhdelle riville. Kentät ovat laitteen käynnistyksestä kulunut aika millisekunteina, CAN-tunniste, laajennetun tunnisteen lippu, etäkehyksen lippu, datatavujen määrä ja datatavujen heksadesimaaliesitys. Esimerkiksi &lt;code&gt;1250,000007E8,0,0,8,02010D0000000000&lt;/code&gt; on standarditunnisteella 0x7E8 vastaanotettu kahdeksan tavun kehys. Tunnisteen 0x7E8 käyttö on tässä vain esimerkki, ei lupaus siitä, että jokainen auto lähettää samanlaisia kehyksiä.&lt;/p&gt;
 &lt;p&gt;Koodi pohjautuu Espressifin omaan TWAI-vastaanottoesimerkkiin ja dokumentoituun listen-only-tilaan. Sitä ei ole fyysisesti testattu tässä oppaassa esitetyllä laitteistolla. Tarkista käyttämäsi Arduino-ESP32- ja ESP-IDF-versio sekä oman transceiver-moduulisi pinnit ennen kytkentää.&lt;/p&gt;
 
-&lt;h2&gt;7. Tallenna liikenne CSV-tiedostoon Pythonilla&lt;/h2&gt;
+&lt;h3&gt;7. Tallenna liikenne CSV-tiedostoon Pythonilla&lt;/h3&gt;
 &lt;p&gt;ESP32:n sarjaportista tulevat rivit voi tallentaa tietokoneella. Asenna ensin pySerial:&lt;/p&gt;
 &lt;pre&gt;&lt;code&gt;python -m pip install pyserial&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Tallenna seuraava ohjelma tiedostoon &lt;code&gt;log_can.py&lt;/code&gt;. Anna sarjaportti komentorivillä, esimerkiksi Windowsissa &lt;code&gt;COM3&lt;/code&gt; tai Linuxissa &lt;code&gt;/dev/ttyUSB0&lt;/code&gt;:&lt;/p&gt;
@@ -152,7 +152,7 @@ with serial.Serial(sys.argv[1], 115200, timeout=1) as port:
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Käynnistä ohjelma komennolla &lt;code&gt;python log_can.py COM3&lt;/code&gt; ja vaihda portin nimi oman tietokoneesi mukaan. Ohjelma luo samaan kansioon tiedoston &lt;code&gt;can-log.csv&lt;/code&gt;. Jokainen rivi sisältää sekä tietokoneen UTC-aikaleiman että ESP32:n käynnistysajan. Jos haluat analysoida pitkää tallennetta, voit avata CSV:n taulukkolaskentaohjelmassa tai käsitellä sitä Pythonin pandas-kirjastolla.&lt;/p&gt;
 
-&lt;h2&gt;8. Testaus ja vianetsintä&lt;/h2&gt;
+&lt;h3&gt;8. Testaus ja vianetsintä&lt;/h3&gt;
 &lt;ol&gt;
 &lt;li&gt;Testaa ensin irrallisella CAN-väylällä. Varmista, että lähettävä solmu ja toinen kuittaava solmu ovat mukana ja että väylän päissä on täsmälleen kaksi 120 ohmin päätevastusta.&lt;/li&gt;
 &lt;li&gt;Kytke ESP32 monitoriksi ja avaa sarjamonitori nopeudella 115200. Käynnistyksen jälkeen pitäisi näkyä &lt;code&gt;READY&lt;/code&gt;.&lt;/li&gt;
@@ -162,7 +162,7 @@ with serial.Serial(sys.argv[1], 115200, timeout=1) as port:
 &lt;/ol&gt;
 &lt;p&gt;Jos CAN-tunnisteita näkyy mutta dataa ei voi tulkita, se ei ole vastaanottimen vika. CAN määrittelee kehyksen rakenteen, mutta ei yleistä tapaa nimetä jokaisen auton kaikkia datatavuja. Tarvitset ajoneuvon dokumentaation tai sopivan DBC-viestikuvauksen. Monet OBD-II-parametrit edellyttävät lisäksi erillisen kyselykehyksen lähettämistä; tätä projektia ei ole tarkoitettu siihen.&lt;/p&gt;
 
-&lt;h2&gt;9. Turvallisuus ja rajaukset&lt;/h2&gt;
+&lt;h3&gt;9. Turvallisuus ja rajaukset&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;Pidä laite vastaanottotilassa. Älä muuta &lt;code&gt;TWAI_MODE_LISTEN_ONLY&lt;/code&gt;-asetusta normaalitilaksi äläkä lisää ohjelmaan lähetyskutsuja.&lt;/li&gt;
 &lt;li&gt;Pidä transceiverin TXD fyysisesti vedettynä recessive-tilaan ja irti ESP32:n TX-pinnistä. Tämä muodostaa lisäsuojan ohjelmiston virheitä vastaan.&lt;/li&gt;
@@ -172,11 +172,11 @@ with serial.Serial(sys.argv[1], 115200, timeout=1) as port:
 &lt;li&gt;Tee kytkennät vain pysäköityyn, omaan tai nimenomaisesti luvalliseen ajoneuvoon. Älä käsittele laitetta tai tietokonetta ajon aikana.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h2&gt;10. Jatkokehitys ja vaihtoehdot&lt;/h2&gt;
+&lt;h3&gt;10. Jatkokehitys ja vaihtoehdot&lt;/h3&gt;
 &lt;p&gt;Kun raakadata tallentuu luotettavasti, voit lisätä CAN-tunnisteiden suodatuksen, kehysmäärien laskennan, aikaleimojen tarkkuuden, SQLite-tietokannan tai reaaliaikaisen kuvaajan. Jos käytössä on tunnettu DBC-tiedosto, voit dekoodata viestien tavut signaaleiksi, kuten nopeudeksi tai lämpötilaksi. Tällainen tulkinta on kuitenkin ajoneuvo- ja ohjelmistokohtaista, eikä sitä pidä päätellä pelkän tunnisteen perusteella.&lt;/p&gt;
 &lt;p&gt;ESP32:n sisäinen TWAI-ohjain sopii Classical CAN -liikenteen tarkkailuun. Jos tarvitset CAN FD -tukea, useita väyliä tai ajoneuvokäyttöön tarkoitettua laajempaa suojausta, valitse erillinen CAN FD -ohjain tai valmis USB-CAN-laite. ESP32 voi silti toimia tiedon tallennuksen, käyttöliittymän tai langattoman jatkokäsittelyn alustana.&lt;/p&gt;
 
-&lt;h2&gt;11. Lähteet ja hyödylliset toteutukset&lt;/h2&gt;
+&lt;h3&gt;11. Lähteet ja hyödylliset toteutukset&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/can.html"&gt;Espressif ESP-IDF: TWAI-ohjaimen dokumentaatio&lt;/a&gt; – ajurin käyttö, listen-only-tila, ajoitus ja väylävirheiden käsittely.&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://github.com/espressif/arduino-esp32/blob/master/libraries/ESP32/examples/TWAI/TWAIreceive/TWAIreceive.ino"&gt;Espressif Arduino-ESP32: TWAIreceive-esimerkki&lt;/a&gt; – virallinen vastaanottoesimerkki, jossa käytetään listen-only-tilaa ja sarjaporttia.&lt;/li&gt;

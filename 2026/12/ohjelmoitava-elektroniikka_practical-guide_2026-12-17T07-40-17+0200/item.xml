@@ -1,11 +1,11 @@
 <title>Anna kodin valoille tieto siitä, oletko oikeasti paikalla – ESP32 ja 24 GHz:n läsnäolotutka</title>
 <description>Rakenna ESP32:lla ja HLK-LD2410C-tutkalla Home Assistantiin läsnäoloanturi, joka havaitsee myös paikallaan istuvan ihmisen. Opas käsittelee kytkennät, ESPHome-konfiguraation, tutkan säätämisen, huonekohtaiset rajaukset ja automaation turvallisen testauksen.</description>
 <content:encoded><![CDATA[
-<h2>Miksi läsnäoloanturi on eri asia kuin liiketunnistin?</h2>
+<h3>Miksi läsnäoloanturi on eri asia kuin liiketunnistin?</h3>
 <p>Perinteinen PIR-liiketunnistin reagoi lämpösäteilyn muutokseen, kun ihminen liikkuu näkökentässään. Se sopii hyvin kulkuväylän valojen sytyttämiseen, mutta voi sammuttaa valot, kun ihminen jää lukemaan, työskentelemään tai katsomaan televisiota paikalleen. 24 GHz:n mmWave-tutka voi tunnistaa myös hyvin pieniä liikkeitä, kuten hengityksen aiheuttamaa liikettä. Siksi sitä voidaan käyttää huoneen läsnäolon, ei vain liikkeen, arviointiin.</p>
 <p>Tässä projektissa ESP32 lukee HLK-LD2410C-tutkaa UART-sarjaliitännän kautta. ESPHome julkaisee havainnot Home Assistantiin, jossa niistä voidaan tehdä valaistus- tai laiteautomaatioita. Tutka ei tunnista ihmisen henkilöllisyyttä eikä tuota kamera- tai äänikuvaa. Se ei silti ole erehtymätön: seinän takana liikkuvat ihmiset, tuulettimet, verhot ja muut pienet liikkeet voivat aiheuttaa havaintoja.</p>
 
-<h2>Projektin laitteisto</h2>
+<h3>Projektin laitteisto</h3>
 <ul>
 <li>ESP32 DevKit -kehityskortti, esimerkiksi tavallinen ESP32-WROOM-32-pohjainen kortti, jossa on vapaa UART-liitäntä.</li>
 <li>HLK-LD2410C 24 GHz:n tutkamoduuli. C-versiossa on tavalliset 2,54 mm:n pinnivälit, jotka helpottavat koekytkentää.</li>
@@ -15,7 +15,7 @@
 </ul>
 <p>Projektin voi aloittaa ilman juottamista koekytkentäjohdoilla. Valitse kuitenkin juuri oman ESP32-korttisi pinoutia vastaavat pinnit. Esimerkin GPIO16 ja GPIO17 sopivat monille klassisille ESP32 DevKit -korteille, mutta ne eivät ole yleispäteviä kaikille ESP32-perheen laitteille.</p>
 
-<h2>Kytkentä</h2>
+<h3>Kytkentä</h3>
 <table>
 <thead><tr><th>LD2410C</th><th>ESP32 DevKit</th><th>Selitys</th></tr></thead>
 <tbody>
@@ -29,7 +29,7 @@
 <p>TX ja RX kytketään ristiin: tutkan TX menee ESP32:n RX-pinniin ja tutkan RX ESP32:n TX-pinniin. LD2410C tarvitsee 5 voltin syötön, mutta sen UART-signaalitaso on 3,3 volttia. Älä syötä tutkaa ESP32:n 3,3 V -nastasta: riittämätön syöttö voi aiheuttaa satunnaisia yhteys- ja mittausongelmia. Tarkista silti oman moduulisi dokumentaatio ennen kytkentää.</p>
 <p>Kytke johdot virrattomana. Älä koskaan kytke tutkaa tai ESP32:ta verkkosähköön. Käytä vain USB:n pienjännitepuolta ja asianmukaista, ehjää virtalähdettä.</p>
 
-<h2>ESPHome-konfiguraation perusta</h2>
+<h3>ESPHome-konfiguraation perusta</h3>
 <p>Asenna ESPHome Home Assistantin ohjeiden mukaan ja luo uusi ESP32-laite. Valitse korttia vastaava alusta ja lisää Wi-Fi-tunnukset sekä API-salausavain ESPHomen salaisuuksien hallintaan. Älä julkaise tunnuksia tai avaimia julkisessa repositoriossa.</p>
 <p>LD2410 käyttää oletusarvoisesti 256000 bit/s UART-nopeutta. ESPHome-dokumentaatio edellyttää UART-komponenttia, pariteettia NONE ja yhtä stop-bittiä. Esimerkin olennaiset osat ovat:</p>
 <pre><code>uart:
@@ -68,7 +68,7 @@ switch:
 <p>Tämä on konfiguraation runko, ei sellaisenaan täydellinen laitekohtainen YAML-tiedosto: lisää siihen ESPHome-laitteen pakolliset <code>esphome</code>-, <code>esp32</code>-, <code>wifi</code>-, <code>logger</code>-, <code>api</code>- ja <code>ota</code>-osiot sekä oman korttisi asetukset. Tarkista GPIO-pinnit kortin valmistajan dokumentaatiosta. Esimerkkikokoonpano käyttää klassisen ESP32:n UART2-pareja.</p>
 <p>Kun firmware on ladattu, Home Assistantin pitäisi löytää ESPHome-laite verkosta. Lisää se integraation kautta ja varmista, että läsnäolo-, liikkuva kohde- ja paikallaan oleva kohde -entiteetit päivittyvät. Jos entiteetit jäävät tuntemattomiksi, tarkista ensin TX/RX-ristikytkentä ja 256000 baudinopeus.</p>
 
-<h2>Tutkan kalibrointi on projektin tärkein vaihe</h2>
+<h3>Tutkan kalibrointi on projektin tärkein vaihe</h3>
 <p>LD2410 jakaa havaintoetäisyyden etäisyysportteihin (gates). Oletusjaossa yksi portti kattaa noin 0,75 metriä; portit ulottuvat yhteensä noin kuuden metrin alueelle. Tutka arvioi kussakin portissa erikseen liikkeen ja paikallaanolon energiaa. Liian herkät asetukset voivat havaita myös huoneen ulkopuolisia liikkeitä.</p>
 <ol>
 <li><strong>Rajaa etäisyys ensin.</strong> Mittaa etäisyys tutkan asennuspaikasta huoneen kauimmaiseen kohtaan, jonka haluat havaita. Muunna etäisyys porttien määräksi jakamalla se noin 0,75 metrillä. Esimerkiksi 3,5 metrin huoneessa aloitusarvo on noin viisi porttia. Aseta liikkeen ja paikallaanolon enimmäisetäisyydet tämän mukaan ja testaa rajaa käytännössä.</li>
@@ -79,7 +79,7 @@ switch:
 </ol>
 <p>Älä kopioi toisen huoneen raja-arvoja sellaisinaan. Huoneen koko, seinämateriaalit, kalusteet, ilmanvaihto ja anturin suunta vaikuttavat tuloksiin. Erityisesti kevyt väliseinä ei välttämättä estä tutkaa havaitsemasta liikettä toisessa huoneessa.</p>
 
-<h2>Home Assistant -automaatio</h2>
+<h3>Home Assistant -automaatio</h3>
 <p>Kun anturin toiminta on ensin varmistettu käsin, voit käyttää yleistä läsnäoloentiteettiä valojen ohjaamiseen. Alla on esimerkkiautomaatio; vaihda entiteettitunnukset omiin laitteisiisi:</p>
 <pre><code>alias: Huoneen valo läsnäolon mukaan
 mode: restart
@@ -112,7 +112,7 @@ actions:
 <p>Automaation sammutusviive on tarkoituksella erillinen tutkan aikakatkaisusta. Näin lyhyt katkos havainnossa ei heti sammuta valoja. Makuuhuoneessa tai työhuoneessa viive voi olla pidempi. Harkitse lisäksi valoisuuden ehtoa, jotta valot eivät syty tarpeettomasti päivänvalossa.</p>
 <p>Älä kytke tutkan havaintoa suoraan kriittiseen turvatoimintoon, lukitukseen tai hälytysjärjestelmään. Se on mukavuus- ja automaatioanturi, ei sertifioitu turvalaite.</p>
 
-<h2>Sijoittelu, rajoitukset ja vianetsintä</h2>
+<h3>Sijoittelu, rajoitukset ja vianetsintä</h3>
 <ul>
 <li><strong>Asennussuunta:</strong> suuntaa tutka alueelle, jossa ihmiset istuvat tai työskentelevät. Kokeile rintakehän korkeutta tai katon nurkkaa; lopullinen sijainti ratkaistaan mittaamalla.</li>
 <li><strong>Kotelo:</strong> muovi ja ohut 3D-tulostettu kotelo sopivat yleensä tutkan eteen. Metallinen kotelo tai metallinen este voi vaimentaa tai estää signaalin.</li>
@@ -123,12 +123,12 @@ actions:
 </ul>
 <p>Jos huoneen rajaus ei onnistu yhdellä tutkalaitteella, vaihtoehtona on käyttää useampaa anturia tai yhdistää mmWave-tutka PIR-anturiin. PIR voi havaita nopeasti sisääntulon, ja tutka ylläpitää läsnäolotietoa silloin, kun ihminen pysyy paikallaan. Usean anturin yhdistelmä vaatii kuitenkin automaation, joka määrittelee selkeästi, milloin huone tulkitaan tyhjäksi.</p>
 
-<h2>Vaikeustaso, aika ja kustannukset</h2>
+<h3>Vaikeustaso, aika ja kustannukset</h3>
 <p><strong>Vaikeustaso:</strong> aloittelija–keskitaso. Peruskytkentä on yksinkertainen, mutta luotettava tulos vaatii UART-asetusten, ESPHomen ja tutkan kalibroinnin ymmärtämistä.</p>
 <p><strong>Aika:</strong> ensimmäinen koekytkentä ja firmware-asennus voivat onnistua noin tunnissa, jos Home Assistant ja ESPHome ovat jo käytössä. Huolelliseen huonekohtaiseen kalibrointiin kannattaa varata lisää aikaa ja seurata toimintaa useita päiviä.</p>
 <p><strong>Kustannukset:</strong> ESP32-kortti ja LD2410C ovat tavallisesti edullisia harrastekomponentteja, mutta hinnat vaihtelevat myyjän, toimituskulujen ja korttimallin mukaan. Erillistä näyttöä tai kameraa ei tarvita. Kotelon voi tehdä itse tai 3D-tulostaa.</p>
 
-<h2>Jatkokehitysideoita</h2>
+<h3>Jatkokehitysideoita</h3>
 <ul>
 <li>Lisää BME280-anturi ja näytä lämpötila sekä ilmankosteus samassa Home Assistant -näkymässä. Sijoita anturi erilleen ESP32:n lämpöä tuottavista osista.</li>
 <li>Rakenna huoneeseen kaksi havaintoaluetta ja käytä niitä esimerkiksi työpisteen ja oleskelualueen erottamiseen, jos laitteisto ja tutkamalli tarjoavat siihen riittävät tiedot.</li>
@@ -136,7 +136,7 @@ actions:
 <li>Tallenna havaintojen historiaa ja tarkastele väärien positiivisten havaintojen ajankohtia. Näin kalibrointi perustuu todelliseen käyttöön eikä yksittäiseen testiin.</li>
 </ul>
 
-<h2>Projektit ja tekniset lähteet</h2>
+<h3>Projektit ja tekniset lähteet</h3>
 <ul>
 <li><a href="https://esphome.io/components/sensor/ld2410/">ESPHome: LD2410 Sensor</a> – virallinen komponenttidokumentaatio, UART-asetukset, tutkan anturit ja säädettävät parametrit.</li>
 <li><a href="https://imakethings.fyi/esp-projects/guides/ld2410-mmwave-presence-sensor-esphome/">ESP Projects: Build an mmWave presence sensor with the LD2410 and ESPHome</a> – käytännön rakennusohje, kytkentätaulukko, porttien säätö ja esimerkki työpajan läsnäoloautomaatioista. Sivun hinta- ja aikaarviot ovat kirjoittajan arvioita, eivät yleispäteviä.</li>
