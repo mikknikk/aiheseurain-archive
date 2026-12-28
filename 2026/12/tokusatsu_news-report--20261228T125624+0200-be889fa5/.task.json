@@ -1,0 +1,9 @@
+{
+  "topic_id": "tokusatsu",
+  "task_type_id": "news-report",
+  "profiles": [],
+  "period_start": "2026-12-28T02:23:00+02:00",
+  "monitor_id": "tokusatsu_news-report",
+  "activated_at": "2026-12-28T12:56:24+02:00",
+  "task_id": "tokusatsu_news-report--20261228T125624+0200-be889fa5"
+}
