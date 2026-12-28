@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "tolkien",
+  "task_type_id": "tv-monitor",
+  "broadcasts": [
+    {
+      "program": {
+        "title": "Hobitti - Smaugin autioittama maa",
+        "media_type": "movie",
+        "original_title": "The Hobbit: The Desolation of Smaug",
+        "year": 2013,
+        "tmdb_id": 57158,
+        "imdb_id": "tt1170358"
+      },
+      "channel": {
+        "name": "Nelonen"
+      },
+      "starts_at": "2027-01-06T17:45:00+02:00",
+      "ends_at": "2027-01-06T21:00:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2026-12-28T13:11:51+02:00",
+      "episode": null,
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": "https://www.telsu.fi/hobitti-smaugin-autioittama-maa"
+      },
+      "sources": [
+        {
+          "url": "https://www.telsu.fi/hobitti-smaugin-autioittama-maa"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Hobitti - Smaugin autioittama maa",
+        "media_type": "movie",
+        "original_title": "The Hobbit: The Desolation of Smaug",
+        "year": 2013,
+        "tmdb_id": 57158,
+        "imdb_id": "tt1170358"
+      },
+      "channel": {
+        "name": "Jim"
+      },
+      "starts_at": "2027-01-08T20:00:00+02:00",
+      "ends_at": "2027-01-08T23:10:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2026-12-28T13:11:51+02:00",
+      "episode": null,
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": "https://www.telsu.fi/hobitti-smaugin-autioittama-maa"
+      },
+      "sources": [
+        {
+          "url": "https://www.telsu.fi/hobitti-smaugin-autioittama-maa"
+        }
+      ]
+    }
+  ]
+}
