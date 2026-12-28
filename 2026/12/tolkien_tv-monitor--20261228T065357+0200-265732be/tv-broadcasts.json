@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "tolkien",
+  "task_type_id": "tv-monitor",
+  "streaming": [
+    {
+      "program": {
+        "title": "Taru Sormusten herrasta: Mahtisormukset",
+        "media_type": "tv",
+        "original_title": "The Lord of the Rings: The Rings of Power",
+        "year": 2022,
+        "tmdb_id": 84773,
+        "imdb_id": "tt7631058"
+      },
+      "service": {
+        "service_id": "yle-areena",
+        "name": "Yle Areena",
+        "operator": "Yle",
+        "url": "https://areena.yle.fi"
+      },
+      "source_id": "1-78030651",
+      "available_from": null,
+      "available_until": null,
+      "observed_at": "2026-12-28T06:54:36+02:00",
+      "episode": "Kaudet 1–2 (16 jaksoa)",
+      "urls": {
+        "program": "https://areena.yle.fi/1-78030651",
+        "streaming": null
+      },
+      "sources": [
+        {
+          "url": "https://areena.yle.fi/1-78030651"
+        },
+        {
+          "url": "https://areena.yle.fi/1-78043407"
+        },
+        {
+          "url": "https://areena.yle.fi/1-78043491"
+        }
+      ]
+    }
+  ]
+}
