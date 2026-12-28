@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "intialaiset-elokuvat",
+  "task_type_id": "screening-monitor",
+  "generated_at": "2026-12-28T12:43:24+02:00",
+  "period_start": null,
+  "period_end": "2026-12-28T12:43:24+02:00",
+  "screenings": [
+    {
+      "screening_id": "c7b4d7f7-5f5d-4da6-92ef-c084c713080d",
+      "film": {
+        "title": "KING",
+        "original_title": "KING",
+        "year": 2026,
+        "tmdb_id": 1145110,
+        "imdb_id": "tt28228084"
+      },
+      "starts_at": "2026-12-28T19:30:00+02:00",
+      "timezone": "Europe/Helsinki",
+      "status": "scheduled",
+      "venue": {
+        "name": "Finnkino Kinopalatsi",
+        "screen": "Sali 10",
+        "municipality": "Helsinki",
+        "address": "Kaisaniemenkatu 2, 00100 Helsinki, Finland",
+        "region": "Pääkaupunkiseutu"
+      },
+      "language": {
+        "dialogue": "hi",
+        "subtitles": [
+          "en"
+        ]
+      },
+      "urls": {
+        "screening": "https://www.finnkino.fi/elokuvat/king/HO00000745/?cinema=1100",
+        "ticket": "https://www.finnkino.fi/liput/valitse-paikat/?showtimeId=1100-18748",
+        "film": "https://www.finnkino.fi/en/films/king/HO00000745/"
+      },
+      "sources": [
+        {
+          "url": "https://www.finnkino.fi/elokuvat/king/HO00000745/?cinema=1100",
+          "type": "theater",
+          "accessed_at": "2026-12-28T12:43:24+02:00"
+        },
+        {
+          "url": "https://fi.kinoafisha.info/helsinki/movies/8387754/",
+          "type": "other",
+          "accessed_at": "2026-12-28T12:43:24+02:00"
+        }
+      ],
+      "observed_at": "2026-12-28T12:43:24+02:00",
+      "notes": "Sama rekisterin näytös, jonka aika tarkentui teatterin oman ohjelmiston perusteella klo 19.30:een; Kinoafisha näyttää edelleen 19.45.",
+      "film_id": "tmdb-1145110",
+      "venue_id": "finnkino-kinopalatsi--helsinki",
+      "hall_id": null,
+      "monitor_id": "intialaiset-elokuvat_screening-monitor"
+    }
+  ]
+}
