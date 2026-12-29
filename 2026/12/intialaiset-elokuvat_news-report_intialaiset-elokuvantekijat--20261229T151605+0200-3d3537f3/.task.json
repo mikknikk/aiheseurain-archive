@@ -1,0 +1,11 @@
+{
+  "monitor_id": "intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat",
+  "topic_id": "intialaiset-elokuvat",
+  "task_type_id": "news-report",
+  "profiles": [
+    "intialaiset-elokuvantekijat"
+  ],
+  "period_start": "2026-12-28T10:20:15+02:00",
+  "activated_at": "2026-12-29T15:16:05+02:00",
+  "task_id": "intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat--20261229T151605+0200-3d3537f3"
+}
