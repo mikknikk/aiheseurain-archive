@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "muumit",
+  "task_type_id": "tv-monitor",
+  "broadcasts": [
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": null,
+        "year": 1991,
+        "tmdb_id": null,
+        "imdb_id": null
+      },
+      "channel": {
+        "name": "Sub"
+      },
+      "starts_at": "2027-01-03T07:15:00+02:00",
+      "ends_at": "2027-01-03T07:40:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2026-12-30T19:25:00+02:00",
+      "episode": "Kausi 2, jakso 11/26: Muumilaakson varas",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": "https://tv.fi/ohjelma/muumilaakson-tarinoita"
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/ohjelma/muumilaakson-tarinoita"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": null,
+        "year": 1991,
+        "tmdb_id": null,
+        "imdb_id": null
+      },
+      "channel": {
+        "name": "Sub"
+      },
+      "starts_at": "2027-01-03T07:40:00+02:00",
+      "ends_at": "2027-01-03T08:05:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2026-12-30T19:25:00+02:00",
+      "episode": "Kausi 2, jakso 12/26: Taianomainen auringonpimennys",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": "https://tv.fi/ohjelma/muumilaakson-tarinoita"
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/ohjelma/muumilaakson-tarinoita"
+        }
+      ]
+    }
+  ]
+}
