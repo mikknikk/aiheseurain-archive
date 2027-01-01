@@ -21,8 +21,20 @@ Toimituskansion sisäinen rakenne säilyy tehtävätyypin mukaisena. Tavallisia 
 - `no-report`: merkintä siitä, ettei raporttia tuotettu.
 - `.publication.json`: vastaanottajan luomat julkaisutiedot, kuten vakaa GUID ja julkaisuaika.
 - `task-completed`: merkintä siitä, että julkaisu ja arkistointi ovat valmistuneet.
+- Tehtävätyyppikohtaiset tilannekuvat, kuten `events.json`, `screenings.json` tai `tv-broadcasts.json`.
 
 Arkistopolkujen muodostaminen ja toimitusten etsiminen on keskitetty Aiheseurain-repositorion `scripts/archive.py`-moduuliin. Muut skriptit käyttävät samaa logiikkaa. Myös myöhemmin kehitettävän Valvomon arkistohakujen tulee perustua tähän yhteiseen arkistorajapintaan.
+
+## Viimeisimmät toimitukset monitoreittain
+
+Arkiston juuressa oleva `latest-deliveries.json` on automaattisesti muodostettava indeksi. Se sisältää jokaiselle monitorille viimeisimmän onnistuneesti valmistuneen toimituksen:
+
+- `monitor_id`: monitorin pysyvä tunniste.
+- `task_id` ja `archive_path`: toimituksen yksilöinti ja sijainti.
+- `completed_at`: valmistumishetki. Ensisijainen lähde on `task-completed`-merkinnän Git-commit-aika.
+- `state_files`: toimituksen mukana tulleiden rekisteri- ja tilannekuvatiedostojen polut.
+
+Indeksi päivittyy GitHub Actions -ajolla aina, kun arkistoon lisätään tai muutetaan vuosihakemistojen toimituksia. Vain `task-completed`-merkinnällä varustetut toimitukset huomioidaan. Tämä sisältää myös onnistuneet `no-report`-ajot, jos niissä on toimitettu tehtävätyypin vaatima tilannekuva. Epäonnistuneita tai keskeneräisiä toimituksia ei nosteta uusimmaksi.
 
 ## Tehtävätilannekuvat
 
