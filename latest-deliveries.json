@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2027-01-01T08:01:26+02:00",
+  "completed_delivery_count": 607,
+  "monitor_count": 21,
+  "monitors": {
+    "avaruus_news-report": {
+      "monitor_id": "avaruus_news-report",
+      "topic_id": "avaruus",
+      "task_type_id": "news-report",
+      "profile_ids": [],
+      "task_id": "avaruus_news-report--20270101T074231+0200-34df2fa7",
+      "archive_path": "2027/01/avaruus_news-report--20270101T074231+0200-34df2fa7",
+      "completed_at": "2027-01-01T07:43:51+02:00",
+      "state_files": {}
+    },
+    "euroviisut_news-report": {
+      "monitor_id": "euroviisut_news-report",
+      "topic_id": "euroviisut",
+      "task_type_id": "news-report",
+      "profile_ids": [],
+      "task_id": "euroviisut_news-report--20270101T073147+0200-1b3c9952",
+      "archive_path": "2027/01/euroviisut_news-report--20270101T073147+0200-1b3c9952",
+      "completed_at": "2027-01-01T07:39:05+02:00",
+      "state_files": {}
+    },
+    "gurmeet-ram-rahim_news-report": {
+      "monitor_id": "gurmeet-ram-rahim_news-report",
+      "topic_id": "gurmeet-ram-rahim",
+      "task_type_id": "news-report",
+      "profile_ids": [],
+      "task_id": "gurmeet-ram-rahim_news-report--20270101T074117+0200-d0e6379d",
+      "archive_path": "2027/01/gurmeet-ram-rahim_news-report--20270101T074117+0200-d0e6379d",
+      "completed_at": "2027-01-01T07:42:30+02:00",
+      "state_files": {}
+    },
+    "intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat": {
+      "monitor_id": "intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat",
+      "topic_id": "intialaiset-elokuvat",
+      "task_type_id": "news-report",
+      "profile_ids": [
+        "intialaiset-elokuvantekijat"
+      ],
+      "task_id": "intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat--20270101T074812+0200-b64b6561",
+      "archive_path": "2027/01/intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat--20270101T074812+0200-b64b6561",
+      "completed_at": "2027-01-01T07:50:26+02:00",
+      "state_files": {}
+    },
+    "intialaiset-elokuvat_screening-monitor": {
+      "monitor_id": "intialaiset-elokuvat_screening-monitor",
+      "topic_id": "intialaiset-elokuvat",
+      "task_type_id": "screening-monitor",
+      "profile_ids": [],
+      "task_id": "intialaiset-elokuvat_screening-monitor--20270101T075027+0200-16c7ba09",
+      "archive_path": "2027/01/intialaiset-elokuvat_screening-monitor--20270101T075027+0200-16c7ba09",
+      "completed_at": "2027-01-01T07:52:41+02:00",
+      "state_files": {}
+    },
+    "intialaiset-elokuvat_tv-monitor": {
+      "monitor_id": "intialaiset-elokuvat_tv-monitor",
+      "topic_id": "intialaiset-elokuvat",
+      "task_type_id": "tv-monitor",
+      "profile_ids": [],
+      "task_id": "intialaiset-elokuvat_tv-monitor--20270101T071455+0200-e9476a5b",
+      "archive_path": "2027/01/intialaiset-elokuvat_tv-monitor--20270101T071455+0200-e9476a5b",
+      "completed_at": "2027-01-01T07:19:19+02:00",
+      "state_files": {
+        "tv-broadcasts.json": "2027/01/intialaiset-elokuvat_tv-monitor--20270101T071455+0200-e9476a5b/tv-broadcasts.json"
+      }
+    },
+    "muumit_event-monitor": {
+      "monitor_id": "muumit_event-monitor",
+      "topic_id": "muumit",
+      "task_type_id": "event-monitor",
+      "profile_ids": [],
+      "task_id": "muumit_event-monitor--20270101T075412+0200-e7a628bd",
+      "archive_path": "2027/01/muumit_event-monitor--20270101T075412+0200-e7a628bd",
+      "completed_at": "2027-01-01T07:55:27+02:00",
+      "state_files": {}
+    },
+    "muumit_news-report": {
+      "monitor_id": "muumit_news-report",
+      "topic_id": "muumit",
+      "task_type_id": "news-report",
+      "profile_ids": [],
+      "task_id": "muumit_news-report--20270101T074638+0200-4f498278",
+      "archive_path": "2027/01/muumit_news-report--20270101T074638+0200-4f498278",
+      "completed_at": "2027-01-01T07:48:10+02:00",
+      "state_files": {}
+    },
+    "muumit_tv-monitor": {
+      "monitor_id": "muumit_tv-monitor",
+      "topic_id": "muumit",
+      "task_type_id": "tv-monitor",
+      "profile_ids": [],
+      "task_id": "muumit_tv-monitor--20270101T072253+0200-9b752fd9",
+      "archive_path": "2027/01/muumit_tv-monitor--20270101T072253+0200-9b752fd9",
+      "completed_at": "2027-01-01T07:25:45+02:00",
+      "state_files": {
+        "tv-broadcasts.json": "2027/01/muumit_tv-monitor--20270101T072253+0200-9b752fd9/tv-broadcasts.json"
+      }
+    },
+    "ohjelmoitava-elektroniikka_practical-guide": {
+      "monitor_id": "ohjelmoitava-elektroniikka_practical-guide",
+      "topic_id": "ohjelmoitava-elektroniikka",
+      "task_type_id": "practical-guide",
+      "profile_ids": [],
+      "task_id": "ohjelmoitava-elektroniikka_practical-guide--20270101T074457+0200-52323aac",
+      "archive_path": "2027/01/ohjelmoitava-elektroniikka_practical-guide--20270101T074457+0200-52323aac",
+      "completed_at": "2027-01-01T07:46:37+02:00",
+      "state_files": {}
+    },
+    "shakkidraamat_news-report": {
+      "monitor_id": "shakkidraamat_news-report",
+      "topic_id": "shakkidraamat",
+      "task_type_id": "news-report",
+      "profile_ids": [],
+      "task_id": "shakkidraamat_news-report--20270101T075528+0200-65c7046a",
+      "archive_path": "2027/01/shakkidraamat_news-report--20270101T075528+0200-65c7046a",
+      "completed_at": "2027-01-01T07:57:42+02:00",
+      "state_files": {}
+    },
+    "striimauskulttuuri_news-report_striimaajat-ja-aiheet": {
+      "monitor_id": "striimauskulttuuri_news-report_striimaajat-ja-aiheet",
+      "topic_id": "striimauskulttuuri",
+      "task_type_id": "news-report",
+      "profile_ids": [
+        "striimaajat-ja-aiheet"
+      ],
+      "task_id": "striimauskulttuuri_news-report_striimaajat-ja-aiheet--20270101T072546+0200-5f65a8a8",
+      "archive_path": "2027/01/striimauskulttuuri_news-report_striimaajat-ja-aiheet--20270101T072546+0200-5f65a8a8",
+      "completed_at": "2027-01-01T07:29:02+02:00",
+      "state_files": {}
+    },
+    "taylor-swift_news-report": {
+      "monitor_id": "taylor-swift_news-report",
+      "topic_id": "taylor-swift",
+      "task_type_id": "news-report",
+      "profile_ids": [],
+      "task_id": "taylor-swift_news-report--20270101T074030+0200-0918221e",
+      "archive_path": "2027/01/taylor-swift_news-report--20270101T074030+0200-0918221e",
+      "completed_at": "2027-01-01T07:41:16+02:00",
+      "state_files": {}
+    },
+    "tokusatsu_news-report": {
+      "monitor_id": "tokusatsu_news-report",
+      "topic_id": "tokusatsu",
+      "task_type_id": "news-report",
+      "profile_ids": [],
+      "task_id": "tokusatsu_news-report--20270101T075937+0200-55a47d8a",
+      "archive_path": "2027/01/tokusatsu_news-report--20270101T075937+0200-55a47d8a",
+      "completed_at": "2027-01-01T08:01:26+02:00",
+      "state_files": {}
+    },
+    "tokusatsu_review": {
+      "monitor_id": "tokusatsu_review",
+      "topic_id": "tokusatsu",
+      "task_type_id": "review",
+      "profile_ids": [],
+      "task_id": "tokusatsu_review--20270101T073906+0200-a16bcc32",
+      "archive_path": "2027/01/tokusatsu_review--20270101T073906+0200-a16bcc32",
+      "completed_at": "2027-01-01T07:40:29+02:00",
+      "state_files": {}
+    },
+    "tolkien_event-monitor": {
+      "monitor_id": "tolkien_event-monitor",
+      "topic_id": "tolkien",
+      "task_type_id": "event-monitor",
+      "profile_ids": [],
+      "task_id": "tolkien_event-monitor--20270101T072903+0200-a264c05d",
+      "archive_path": "2027/01/tolkien_event-monitor--20270101T072903+0200-a264c05d",
+      "completed_at": "2027-01-01T07:30:36+02:00",
+      "state_files": {}
+    },
+    "tolkien_news-report": {
+      "monitor_id": "tolkien_news-report",
+      "topic_id": "tolkien",
+      "task_type_id": "news-report",
+      "profile_ids": [],
+      "task_id": "tolkien_news-report--20270101T074352+0200-d547d0c4",
+      "archive_path": "2027/01/tolkien_news-report--20270101T074352+0200-d547d0c4",
+      "completed_at": "2027-01-01T07:44:56+02:00",
+      "state_files": {}
+    },
+    "tolkien_screening-monitor": {
+      "monitor_id": "tolkien_screening-monitor",
+      "topic_id": "tolkien",
+      "task_type_id": "screening-monitor",
+      "profile_ids": [],
+      "task_id": "tolkien_screening-monitor--20270101T073038+0200-be459bda",
+      "archive_path": "2027/01/tolkien_screening-monitor--20270101T073038+0200-be459bda",
+      "completed_at": "2027-01-01T07:31:45+02:00",
+      "state_files": {}
+    },
+    "tolkien_tv-monitor": {
+      "monitor_id": "tolkien_tv-monitor",
+      "topic_id": "tolkien",
+      "task_type_id": "tv-monitor",
+      "profile_ids": [],
+      "task_id": "tolkien_tv-monitor--20270101T071920+0200-6578a7eb",
+      "archive_path": "2027/01/tolkien_tv-monitor--20270101T071920+0200-6578a7eb",
+      "completed_at": "2027-01-01T07:22:52+02:00",
+      "state_files": {
+        "tv-broadcasts.json": "2027/01/tolkien_tv-monitor--20270101T071920+0200-6578a7eb/tv-broadcasts.json"
+      }
+    },
+    "uutiset_news-report": {
+      "monitor_id": "uutiset_news-report",
+      "topic_id": "uutiset",
+      "task_type_id": "news-report",
+      "profile_ids": [],
+      "task_id": "uutiset_news-report--20270101T075744+0200-d6790fb0",
+      "archive_path": "2027/01/uutiset_news-report--20270101T075744+0200-d6790fb0",
+      "completed_at": "2027-01-01T07:59:36+02:00",
+      "state_files": {}
+    },
+    "wakaliwood_news-report": {
+      "monitor_id": "wakaliwood_news-report",
+      "topic_id": "wakaliwood",
+      "task_type_id": "news-report",
+      "profile_ids": [],
+      "task_id": "wakaliwood_news-report--20270101T075242+0200-13b11db0",
+      "archive_path": "2027/01/wakaliwood_news-report--20270101T075242+0200-13b11db0",
+      "completed_at": "2027-01-01T07:54:11+02:00",
+      "state_files": {}
+    }
+  }
+}
