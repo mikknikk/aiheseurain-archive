@@ -1,0 +1,44 @@
+name: Update latest delivery index
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '20[0-9][0-9]/**'
+      - '.github/scripts/build_latest_deliveries.py'
+      - '.github/workflows/update-latest-deliveries.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: latest-deliveries-index
+  cancel-in-progress: false
+
+jobs:
+  update-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout archive with history
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Build latest delivery index
+        run: python3 .github/scripts/build_latest_deliveries.py
+
+      - name: Commit index when changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- latest-deliveries.json
+          if git diff --cached --quiet; then
+            echo "Latest delivery index is already up to date."
+            exit 0
+          fi
+          git commit -m "Update latest completed delivery index"
+          git push
