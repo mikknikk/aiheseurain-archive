@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02T00:50:55+02:00",
-  "completed_delivery_count": 609,
-  "monitor_count": 21,
+  "updated_at": "2027-01-02T00:57:40+02:00",
+  "completed_delivery_count": 610,
+  "monitor_count": 22,
   "monitors": {
     "avaruus_news-report": {
       "monitor_id": "avaruus_news-report",
@@ -200,6 +200,20 @@
       "completed_at": "2027-01-02T00:50:55+02:00",
       "state_files": {
         "tv-broadcasts.json": "2027/01/tolkien_tv-monitor--20270101T225532+0200-39a916e7/tv-broadcasts.json"
+      }
+    },
+    "tulevaisuus_bingo-monitor_tulevaisuusbingo-2027": {
+      "monitor_id": "tulevaisuus_bingo-monitor_tulevaisuusbingo-2027",
+      "topic_id": "tulevaisuus",
+      "task_type_id": "bingo-monitor",
+      "profile_ids": [
+        "tulevaisuusbingo-2027"
+      ],
+      "task_id": "tulevaisuus_bingo-monitor_tulevaisuusbingo-2027--20270102T005056+0200-0613cbcd",
+      "archive_path": "2027/01/tulevaisuus_bingo-monitor_tulevaisuusbingo-2027--20270102T005056+0200-0613cbcd",
+      "completed_at": "2027-01-02T00:57:40+02:00",
+      "state_files": {
+        "events.json": "2027/01/tulevaisuus_bingo-monitor_tulevaisuusbingo-2027--20270102T005056+0200-0613cbcd/events.json"
       }
     },
     "uutiset_news-report": {
