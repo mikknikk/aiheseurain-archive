@@ -1,0 +1,18 @@
+<title>Muumisisältöjä löytyi Elisa Viihteen Vuokraamosta</title>
+<description>Elisa Viihteen omasta Vuokraamosta löytyi uusia Muumi-aiheisia on-demand-saatavuuksia: Muumien taikatalvi, Muumipeikko ja pyrstötähti, Muumit Rivieralla sekä Muumien Maailma -kokoelma.</description>
+<content:encoded>
+<h3>Elisa Viihde Vuokraamo: neljä Muumi-aiheista sisältöä</h3>
+<p>Elisa Viihteen ajantasaisessa Vuokraamo-katalogissa näkyy neljä Muumi-aiheista nimikettä, joita ei ollut aiemmassa Muumien TV-rekisterissä:</p>
+<ul>
+<li><strong>Muumien taikatalvi</strong> (2017; alkuperäinen nimi <em>Moomins and the Winter Wonderland</em>). Elisan ohjelmasivu kuvaa elokuvan ja sen 2017 tuotannon. Sivulla ei näy puhe- tai tekstityskielitietoja.</li>
+<li><strong>Muumipeikko ja pyrstötähti</strong> (alkuperäinen elokuva 1992; <em>Comet in Moominland</em>). Elisan katalogi näyttää version julkaisuvuodeksi 2022, mutta Ylen arkisto vahvistaa alkuperäisen elokuvan valmistuneen 1992. Elisan sisältösivu ilmoittaa ääniraidoiksi suomen ja ruotsin; tekstityksiä ei ole lueteltu.</li>
+<li><strong>Muumit Rivieralla</strong> (2014; <em>Moomins on the Riviera</em>). Elisan sivun mukaan puhekieli on suomi ja tekstityskielet norja, ruotsi, suomi ja tanska. Elokuva oli jo rekisterissä Ruutu-saatavuutena; tämä on uusi palvelukohtainen saatavuus Elisa Viihteessä.</li>
+<li><strong>Muumien Maailma - Joulujuhla ja muita Muumi-tarinoita</strong>. Nimi löytyy Elisan lasten jouluelokuvien Vuokraamo-kokoelmasta. Kyse vaikuttaa olevan Muumi-jaksojen kokoelmasta, ei yksittäisestä pitkästä elokuvasta; tuotantovuotta ja yksilöivää TMDB/IMDb-tunnistetta ei saatu vahvistettua.</li>
+</ul>
+<p>Elisa Viihde Vuokraamo on Elisan oma TVOD-palvelu eli digitaalinen vuokraamo, ei tilauspohjainen suoratoistopalvelu. Se on kuitenkin suomalaisen televisiotoimijan oma on-demand-palvelu, joten se on sisällytetty seurantaan erillisenä palveluna. Saatavuuden alku- tai päättymispäiviä ei ilmoiteta, joten niitä ei ole arvioitu.</p>
+<h3>Kielitiedot</h3>
+<p>Muumit Rivieralla: suomenkielinen ääniraita; tekstitykset norjaksi, ruotsiksi, suomeksi ja tanskaksi. Muumipeikko ja pyrstötähti: Elisa ilmoittaa suomen- ja ruotsinkieliset ääniraidat, mutta JSON-mallin yksittäinen puhekielikenttä ei voi esittää molempia; siksi kenttä on null ja molemmat kielet on kuvattu tässä raportissa. Muumien taikatalven ja Muumien Maailma -kokoelman kielitietoja ei löytynyt Elisan omilta sivuilta, joten niitä ei päätelty muista julkaisuversioista.</p>
+<p>Yle Areenan, MTV Katsomon ja Ruudun aiemmin raportoiduissa Muumi-saatavuuksissa ei havaittu uutta muutosta. Myös aiemmin rekisteröidyt lineaariset TV-lähetykset pysyvät ennallaan. Elisa Viihteen kautta tarjolla oleva Viaplay-sisältö jätettiin pois, koska Viaplay ei ole Elisan oma palvelu.</p>
+<p>Lähteet: <a href="https://elisaviihde.fi/haku?q=muumi">Elisa Viihde: Muumi-haku ja Vuokraamo-tulokset</a>; <a href="https://elisaviihde.fi/elokuvat/49260/muumipeikko-ja-pyrstotahti">Muumipeikko ja pyrstötähti – Elisan sisältösivu</a>; <a href="https://elisaviihde.fi/elokuvat/2238/muumit-rivieralla">Muumit Rivieralla – Elisan sisältösivu</a>; <a href="https://elisaviihde.fi/ohjelma/49937132">Muumien taikatalvi – Elisan sisältösivu</a>; <a href="https://elisaviihde.fi/vuokraamo/lasten-jouluelokuvat">Elisa Viihde: Lasten jouluelokuvat -Vuokraamo-kokoelma</a>; <a href="https://vintti.yle.fi/yle.fi/kinokone/index-884.html?doc=48&s=8">Ylen Kinokone: Muumipeikko ja pyrstötähti, valmistusvuosi 1992</a>.</p>
+<p>Havaintohetki: 1.1.2027 klo 07.24.57 Suomen aikaa.</p>
+</content:encoded>
