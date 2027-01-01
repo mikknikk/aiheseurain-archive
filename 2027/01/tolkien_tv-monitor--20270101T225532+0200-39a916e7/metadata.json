@@ -1,0 +1,9 @@
+{
+  "task_id": "tolkien_tv-monitor--20270101T225532+0200-39a916e7",
+  "monitor_id": "tolkien_tv-monitor",
+  "topic_id": "tolkien",
+  "task_type_id": "tv-monitor",
+  "profiles": [],
+  "period_start": null,
+  "period_end": "2027-01-02T00:50:00+02:00"
+}
