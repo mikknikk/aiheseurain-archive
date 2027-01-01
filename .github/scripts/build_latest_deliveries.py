@@ -79,6 +79,7 @@ def completion_time(
 def collect_latest(root: Path) -> dict:
     latest: dict[str, dict] = {}
     completed_count = 0
+    marker_times = completion_times(root)
 
     for year_dir in sorted(root.iterdir()):
         if not year_dir.is_dir() or not year_dir.name.isdigit() or len(year_dir.name) != 4:
