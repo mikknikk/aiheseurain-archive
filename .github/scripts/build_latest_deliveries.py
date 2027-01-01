@@ -40,8 +40,8 @@ def completion_times(root: Path) -> dict[str, str]:
     times: dict[str, str] = {}
     current_time: str | None = None
     for line in result.stdout.splitlines():
-        if "\\t" in line:
-            current_time = line.split("\\t", 1)[0].strip()
+        if "\t" in line:
+            current_time = line.split("\t", 1)[0].strip()
         elif line.endswith("/task-completed") and current_time:
             # git log is newest-first; retain the first occurrence per marker.
             times.setdefault(line.strip(), current_time)
