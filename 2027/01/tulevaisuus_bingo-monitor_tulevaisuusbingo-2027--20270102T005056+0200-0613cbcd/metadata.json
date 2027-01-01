@@ -1,0 +1,9 @@
+{
+  "task_id": "tulevaisuus_bingo-monitor_tulevaisuusbingo-2027--20270102T005056+0200-0613cbcd",
+  "monitor_id": "tulevaisuus_bingo-monitor_tulevaisuusbingo-2027",
+  "topic_id": "tulevaisuus",
+  "task_type_id": "bingo-monitor",
+  "profile_id": "tulevaisuusbingo-2027",
+  "period_start": null,
+  "period_end": "2027-01-02T00:56:59+02:00"
+}
