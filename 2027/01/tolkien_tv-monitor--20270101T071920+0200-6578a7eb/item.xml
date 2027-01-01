@@ -1,0 +1,27 @@
+<title>Tolkien-elokuvia löytyi Elisa Viihteen Vuokraamosta</title>
+<description>Elisa Viihteen omasta Vuokraamosta löytyi yhdeksän varmasti Tolkien-aiheista elokuvaa sekä yleisestä Peter Jackson -hausta lisäksi Hobitti – Odottamaton matka. Mukana ovat Taru sormusten herrasta -trilogian teatteri- ja pidennetyt versiot, Rohirrimin sota sekä Hobitti-elokuvat.</description>
+<content:encoded>
+<h3>Elisa Viihde Vuokraamo: Tolkien-elokuvien saatavuus</h3>
+<p>Elisa Viihteen Vuokraamon ajantasaisessa katalogissa on useita Tolkienin Keski-Maahan liittyviä elokuvia. Tämä on uusi havainto Tolkien-aiheen TV-rekisteriin: aiempi rekisteri sisälsi Yle Areenan Mahtisormukset-saatavuuden ja televisiolähetyksiä, mutta ei Elisa Viihteen Vuokraamon elokuvia.</p>
+<p>Vuokraamosta löytyvät seuraavat sisällöt:</p>
+<ul>
+<li><strong>Taru sormusten herrasta: Sormuksen ritarit</strong> (2001) sekä <em>Extended Edition</em> -versio.</li>
+<li><strong>Taru sormusten herrasta: Kaksi tornia</strong> (2002) sekä <em>Extended Edition</em> -versio.</li>
+<li><strong>Taru sormusten herrasta: Kuninkaan paluu</strong> (2003) sekä <em>Extended Version</em> -versio.</li>
+<li><strong>Taru sormusten herrasta: Rohirrimin sota</strong> (2024).</li>
+<li><strong>Hobitti - Odottamaton matka</strong> (2012), joka näkyy Elisan Peter Jackson -haun Vuokraamo-tuloksissa, vaikka se ei ole mukana erillisellä Tolkien–Hobitti-kategoriasivulla.</li>
+<li><strong>Hobitti - Smaugin autioittama maa</strong> (2013).</li>
+<li><strong>Hobitti - Viiden armeijan taistelu</strong> (2014).</li>
+</ul>
+<p>Elisa Viihde Vuokraamo on Elisan oma TVOD-palvelu eli digitaalinen vuokraamo, ei tilauspohjainen suoratoistopalvelu. Se on kuitenkin suomalaisen televisiotoimijan oma on-demand-palvelu, joten se on otettu mukaan TV-seurantaan. Saatavuuden alku- tai päättymispäiviä ei ilmoiteta, joten JSONin vastaavat kentät ovat null-arvoja.</p>
+<h3>Puhe- ja tekstityskielet</h3>
+<ul>
+<li><strong>Sormuksen ritarit (teatteriversio):</strong> puhekieli englanti, tekstitykset suomi.</li>
+<li><strong>Kuninkaan paluu (teatteriversio):</strong> puhekieli englanti, tekstitykset suomi.</li>
+<li><strong>Rohirrimin sota:</strong> puhekieli englanti, tekstitykset ruotsi ja suomi.</li>
+</ul>
+<p>Elisan sisältösivuilta ei löytynyt luotettavia kielitietoja Kaksi tornia -elokuvalle, Hobbit-elokuville eikä kolmelle pidennetylle versiolle. Niiden kielikenttiin on siksi jätetty null ja tyhjä tekstitystaulukko; muiden versioiden kieliä ei ole päätelty samoiksi.</p>
+<p>Elisa Viihteen katalogi listaa myös HBO Maxin kautta tarjottavia Tolkien-elokuvia, mutta niitä ei ole sisällytetty tähän toimitukseen, koska HBO Max ei ole suomalaisen TV-toimijan oma palvelu. MTV Katsomosta, Ruudusta, Telia Playsta tai Yle Areenasta ei löytynyt uutta Tolkien-aiheista suoratoistosaatavuutta. Yle Areenan Mahtisormukset-kausien 1–2 aiemmin raportoitu saatavuus on ennallaan. Lineaaristen lähetysten osalta aiemmin rekisteröidyt Hobitti- ja Mahtisormukset-esitykset pysyvät samoina; uusia lähetyksiä ei löytynyt.</p>
+<p>Lähteet: <a href="https://elisaviihde.fi/vuokraamo/taru-sormusten-herrasta-ja-hobitti">Elisa Viihde: Taru sormusten herrasta ja Hobitti -vuokraamokokoelma</a>; <a href="https://elisaviihde.fi/haku?q=Peter+Jackson">Elisa Viihde: Peter Jackson -haku ja Vuokraamo-tulokset</a>; <a href="https://elisaviihde.fi/elokuvat/10019/taru-sormusten-herrasta-sormuksen-ritarit">Sormuksen ritarit – kielet ja tekstitykset</a>; <a href="https://elisaviihde.fi/elokuvat/4445/taru-sormusten-herrasta-kuninkaan-paluu">Kuninkaan paluu – kielet ja tekstitykset</a>; <a href="https://elisaviihde.fi/elokuvat/51333/taru-sormusten-herrasta-rohirrimin-sota">Rohirrimin sota – kielet ja tekstitykset</a>.</p>
+<p>Raportointijakso: jatkuva saatavuusseuranta; havainnot tarkistettu 1.1.2027 klo 07.21.53 Suomen aikaa.</p>
+</content:encoded>
