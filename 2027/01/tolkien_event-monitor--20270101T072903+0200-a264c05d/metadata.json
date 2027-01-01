@@ -1,0 +1,8 @@
+{
+  "task_id": "tolkien_event-monitor--20270101T072903+0200-a264c05d",
+  "topic_id": "tolkien",
+  "task_type_id": "event-monitor",
+  "monitor_id": "tolkien_event-monitor",
+  "period_start": null,
+  "period_end": "2027-01-01T07:30:11+02:00"
+}
