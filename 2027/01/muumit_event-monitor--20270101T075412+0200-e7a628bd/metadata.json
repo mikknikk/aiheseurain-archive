@@ -1,0 +1,8 @@
+{
+  "task_id": "muumit_event-monitor--20270101T075412+0200-e7a628bd",
+  "monitor_id": "muumit_event-monitor",
+  "topic_id": "muumit",
+  "task_type_id": "event-monitor",
+  "period_start": null,
+  "period_end": "2027-01-01T07:54:53+02:00"
+}
