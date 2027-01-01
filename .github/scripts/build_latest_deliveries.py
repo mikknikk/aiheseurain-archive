@@ -16,6 +16,8 @@ YEAR_MONTH = __import__("re").compile(r"^\d{4}/(0[1-9]|1[0-2])$")
 
 
 def read_json(path: Path) -> dict:
+    if not path.is_file():
+        return {}
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
         return value if isinstance(value, dict) else {}
