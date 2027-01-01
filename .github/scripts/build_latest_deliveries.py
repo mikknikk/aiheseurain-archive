@@ -25,21 +25,44 @@ def read_json(path: Path) -> dict:
         raise ValueError(f"Cannot read valid JSON from {path}: {exc}") from exc
 
 
-def completion_time(root: Path, task_dir: Path, metadata: dict, snapshot: dict) -> str | None:
-    relative_marker = (task_dir / "task-completed").relative_to(root).as_posix()
+def completion_times(root: Path) -> dict[str, str]:
+    """Read completion-marker commit times in one Git operation."""
     try:
         result = subprocess.run(
-            ["git", "-C", str(root), "log", "-1", "--format=%cI", "--", relative_marker],
+            ["git", "-C", str(root), "log", "--format=%cI%x09%H", "--name-only", "--", ":(glob)**/task-completed"],
             check=True,
             capture_output=True,
             text=True,
         )
-        value = result.stdout.strip()
-        if value:
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+
+    times: dict[str, str] = {}
+    current_time: str | None = None
+    for line in result.stdout.splitlines():
+        if "\\t" in line:
+            current_time = line.split("\\t", 1)[0].strip()
+        elif line.endswith("/task-completed") and current_time:
+            # git log is newest-first; retain the first occurrence per marker.
+            times.setdefault(line.strip(), current_time)
+    return times
+
+
+def completion_time(
+    root: Path,
+    task_dir: Path,
+    metadata: dict,
+    snapshot: dict,
+    marker_times: dict[str, str],
+) -> str | None:
+    relative_marker = (task_dir / "task-completed").relative_to(root).as_posix()
+    value = marker_times.get(relative_marker)
+    if value:
+        try:
             parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
             return parsed.astimezone(HELSINKI).isoformat()
-    except (OSError, subprocess.CalledProcessError, ValueError):
-        pass
+        except ValueError:
+            pass
 
     # Legacy fallback only. New deliveries should always have a committed
     # completion marker, whose Git commit time is the authoritative value.
@@ -52,7 +75,6 @@ def completion_time(root: Path, task_dir: Path, metadata: dict, snapshot: dict) 
             except ValueError:
                 continue
     return None
-
 
 def collect_latest(root: Path) -> dict:
     latest: dict[str, dict] = {}
@@ -88,7 +110,7 @@ def collect_latest(root: Path) -> dict:
                     print(f"WARNING: skipping {task_dir}: monitor_id missing", file=sys.stderr)
                     continue
 
-                completed_at = completion_time(root, task_dir, metadata, snapshot)
+                completed_at = completion_time(root, task_dir, metadata, snapshot, marker_times)
                 if completed_at is None:
                     print(f"WARNING: completion time unavailable for {task_dir}", file=sys.stderr)
 
