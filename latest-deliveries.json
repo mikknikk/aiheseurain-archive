@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02T15:29:54+02:00",
-  "completed_delivery_count": 647,
+  "updated_at": "2027-01-02T15:33:39+02:00",
+  "completed_delivery_count": 648,
   "monitor_count": 22,
   "monitors": {
     "avaruus_news-report": {
@@ -71,9 +71,9 @@
       "topic_id": "muumit",
       "task_type_id": "event-monitor",
       "profile_ids": [],
-      "task_id": "muumit_event-monitor--20270102T071150+0200-27849843",
-      "archive_path": "2027/01/muumit_event-monitor--20270102T071150+0200-27849843",
-      "completed_at": "2027-01-02T07:15:38+02:00",
+      "task_id": "muumit_event-monitor--20270102T152956+0200-a56938e6",
+      "archive_path": "2027/01/muumit_event-monitor--20270102T152956+0200-a56938e6",
+      "completed_at": "2027-01-02T15:33:39+02:00",
       "state_files": {}
     },
     "muumit_news-report": {
