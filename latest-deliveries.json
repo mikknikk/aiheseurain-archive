@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02T06:48:26+02:00",
-  "completed_delivery_count": 611,
+  "updated_at": "2027-01-02T06:49:37+02:00",
+  "completed_delivery_count": 612,
   "monitor_count": 22,
   "monitors": {
     "avaruus_news-report": {
@@ -125,9 +125,9 @@
       "profile_ids": [
         "striimaajat-ja-aiheet"
       ],
-      "task_id": "striimauskulttuuri_news-report_striimaajat-ja-aiheet--20270101T072546+0200-5f65a8a8",
-      "archive_path": "2027/01/striimauskulttuuri_news-report_striimaajat-ja-aiheet--20270101T072546+0200-5f65a8a8",
-      "completed_at": "2027-01-01T07:29:02+02:00",
+      "task_id": "striimauskulttuuri_news-report_striimaajat-ja-aiheet--20270102T064827+0200-77909e46",
+      "archive_path": "2027/01/striimauskulttuuri_news-report_striimaajat-ja-aiheet--20270102T064827+0200-77909e46",
+      "completed_at": "2027-01-02T06:49:37+02:00",
       "state_files": {}
     },
     "taylor-swift_news-report": {
