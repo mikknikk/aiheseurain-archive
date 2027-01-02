@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02T07:05:15+02:00",
-  "completed_delivery_count": 622,
+  "updated_at": "2027-01-02T07:09:53+02:00",
+  "completed_delivery_count": 623,
   "monitor_count": 22,
   "monitors": {
     "avaruus_news-report": {
@@ -51,10 +51,12 @@
       "topic_id": "intialaiset-elokuvat",
       "task_type_id": "screening-monitor",
       "profile_ids": [],
-      "task_id": "intialaiset-elokuvat_screening-monitor--20270101T075027+0200-16c7ba09",
-      "archive_path": "2027/01/intialaiset-elokuvat_screening-monitor--20270101T075027+0200-16c7ba09",
-      "completed_at": "2027-01-01T07:52:41+02:00",
-      "state_files": {}
+      "task_id": "intialaiset-elokuvat_screening-monitor--20270102T070238+0200-6a38f3d9",
+      "archive_path": "2027/01/intialaiset-elokuvat_screening-monitor--20270102T070238+0200-6a38f3d9",
+      "completed_at": "2027-01-02T07:09:53+02:00",
+      "state_files": {
+        "screenings.json": "2027/01/intialaiset-elokuvat_screening-monitor--20270102T070238+0200-6a38f3d9/screenings.json"
+      }
     },
     "intialaiset-elokuvat_tv-monitor": {
       "monitor_id": "intialaiset-elokuvat_tv-monitor",
