@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02T07:15:38+02:00",
-  "completed_delivery_count": 626,
+  "updated_at": "2027-01-02T07:16:21+02:00",
+  "completed_delivery_count": 627,
   "monitor_count": 22,
   "monitors": {
     "avaruus_news-report": {
@@ -113,9 +113,9 @@
       "topic_id": "shakkidraamat",
       "task_type_id": "news-report",
       "profile_ids": [],
-      "task_id": "shakkidraamat_news-report--20270101T075528+0200-65c7046a",
-      "archive_path": "2027/01/shakkidraamat_news-report--20270101T075528+0200-65c7046a",
-      "completed_at": "2027-01-01T07:57:42+02:00",
+      "task_id": "shakkidraamat_news-report--20270102T071539+0200-60d26f38",
+      "archive_path": "2027/01/shakkidraamat_news-report--20270102T071539+0200-60d26f38",
+      "completed_at": "2027-01-02T07:16:21+02:00",
       "state_files": {}
     },
     "striimauskulttuuri_news-report_striimaajat-ja-aiheet": {
