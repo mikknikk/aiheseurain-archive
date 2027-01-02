@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02T06:53:58+02:00",
-  "completed_delivery_count": 616,
+  "updated_at": "2027-01-02T06:54:55+02:00",
+  "completed_delivery_count": 617,
   "monitor_count": 22,
   "monitors": {
     "avaruus_news-report": {
@@ -29,9 +29,9 @@
       "topic_id": "gurmeet-ram-rahim",
       "task_type_id": "news-report",
       "profile_ids": [],
-      "task_id": "gurmeet-ram-rahim_news-report--20270101T074117+0200-d0e6379d",
-      "archive_path": "2027/01/gurmeet-ram-rahim_news-report--20270101T074117+0200-d0e6379d",
-      "completed_at": "2027-01-01T07:42:30+02:00",
+      "task_id": "gurmeet-ram-rahim_news-report--20270102T065359+0200-36be518d",
+      "archive_path": "2027/01/gurmeet-ram-rahim_news-report--20270102T065359+0200-36be518d",
+      "completed_at": "2027-01-02T06:54:55+02:00",
       "state_files": {}
     },
     "intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat": {
