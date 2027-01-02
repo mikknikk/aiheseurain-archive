@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02T06:56:46+02:00",
-  "completed_delivery_count": 618,
+  "updated_at": "2027-01-02T06:57:40+02:00",
+  "completed_delivery_count": 619,
   "monitor_count": 22,
   "monitors": {
     "avaruus_news-report": {
@@ -175,9 +175,9 @@
       "topic_id": "tolkien",
       "task_type_id": "news-report",
       "profile_ids": [],
-      "task_id": "tolkien_news-report--20270101T074352+0200-d547d0c4",
-      "archive_path": "2027/01/tolkien_news-report--20270101T074352+0200-d547d0c4",
-      "completed_at": "2027-01-01T07:44:56+02:00",
+      "task_id": "tolkien_news-report--20270102T065648+0200-be54dae4",
+      "archive_path": "2027/01/tolkien_news-report--20270102T065648+0200-be54dae4",
+      "completed_at": "2027-01-02T06:57:40+02:00",
       "state_files": {}
     },
     "tolkien_screening-monitor": {
