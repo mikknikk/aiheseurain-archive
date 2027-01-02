@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02T13:10:21+02:00",
-  "completed_delivery_count": 644,
+  "updated_at": "2027-01-02T13:14:05+02:00",
+  "completed_delivery_count": 645,
   "monitor_count": 22,
   "monitors": {
     "avaruus_news-report": {
@@ -41,9 +41,9 @@
       "profile_ids": [
         "intialaiset-elokuvantekijat"
       ],
-      "task_id": "intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat--20270102T070134+0200-c41d07d7",
-      "archive_path": "2027/01/intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat--20270102T070134+0200-c41d07d7",
-      "completed_at": "2027-01-02T07:05:15+02:00",
+      "task_id": "intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat--20270102T131022+0200-d4e4c6c3",
+      "archive_path": "2027/01/intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat--20270102T131022+0200-d4e4c6c3",
+      "completed_at": "2027-01-02T13:14:05+02:00",
       "state_files": {}
     },
     "intialaiset-elokuvat_screening-monitor": {
