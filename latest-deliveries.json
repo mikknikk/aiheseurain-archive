@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02T11:55:43+02:00",
-  "completed_delivery_count": 642,
+  "updated_at": "2027-01-02T13:08:04+02:00",
+  "completed_delivery_count": 643,
   "monitor_count": 22,
   "monitors": {
     "avaruus_news-report": {
@@ -103,9 +103,9 @@
       "topic_id": "ohjelmoitava-elektroniikka",
       "task_type_id": "practical-guide",
       "profile_ids": [],
-      "task_id": "ohjelmoitava-elektroniikka_practical-guide--20270102T065742+0200-030c6799",
-      "archive_path": "2027/01/ohjelmoitava-elektroniikka_practical-guide--20270102T065742+0200-030c6799",
-      "completed_at": "2027-01-02T06:59:55+02:00",
+      "task_id": "ohjelmoitava-elektroniikka_practical-guide--20270102T115544+0200-3a70b955",
+      "archive_path": "2027/01/ohjelmoitava-elektroniikka_practical-guide--20270102T115544+0200-3a70b955",
+      "completed_at": "2027-01-02T13:08:04+02:00",
       "state_files": {}
     },
     "shakkidraamat_news-report": {
