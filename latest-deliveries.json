@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02T15:26:13+02:00",
-  "completed_delivery_count": 646,
+  "updated_at": "2027-01-02T15:29:54+02:00",
+  "completed_delivery_count": 647,
   "monitor_count": 22,
   "monitors": {
     "avaruus_news-report": {
@@ -229,9 +229,9 @@
       "topic_id": "wakaliwood",
       "task_type_id": "news-report",
       "profile_ids": [],
-      "task_id": "wakaliwood_news-report--20270102T071046+0200-49d085a2",
-      "archive_path": "2027/01/wakaliwood_news-report--20270102T071046+0200-49d085a2",
-      "completed_at": "2027-01-02T07:11:49+02:00",
+      "task_id": "wakaliwood_news-report--20270102T152614+0200-5689c4a5",
+      "archive_path": "2027/01/wakaliwood_news-report--20270102T152614+0200-5689c4a5",
+      "completed_at": "2027-01-02T15:29:54+02:00",
       "state_files": {}
     }
   }
