@@ -1,0 +1,2003 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "muumit",
+  "task_type_id": "tv-monitor",
+  "broadcasts": [
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "Nelonen"
+      },
+      "starts_at": "2027-01-20T06:05:00+02:00",
+      "ends_at": "2027-01-20T06:30:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": null,
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://www.telsu.fi/20270120"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "Sub"
+      },
+      "starts_at": "2027-01-20T07:10:00+02:00",
+      "ends_at": "2027-01-20T07:35:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 4, jakso 3/25: Vapaata elämää",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=18"
+        },
+        {
+          "url": "https://www.telsu.fi/20270120"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "Sub"
+      },
+      "starts_at": "2027-01-20T07:35:00+02:00",
+      "ends_at": "2027-01-20T08:00:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 4, jakso 4/25: Hemulitädin vierailu",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=18"
+        },
+        {
+          "url": "https://www.telsu.fi/20270120"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-20T06:00:00+02:00",
+      "ends_at": "2027-01-20T06:25:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 2, jakso 5/26: Muumipappa muistelee osa 3",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=18"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-20T06:25:00+02:00",
+      "ends_at": "2027-01-20T06:50:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 2, jakso 6/26: Muumipapan tuoli",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=18"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-20T07:15:00+02:00",
+      "ends_at": "2027-01-20T07:40:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 3, jakso 6/24: Aliisan noitakävely",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=18"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-20T07:40:00+02:00",
+      "ends_at": "2027-01-20T08:05:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 3, jakso 7/24: Uskomaton lahja",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=18"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-20T08:05:00+02:00",
+      "ends_at": "2027-01-20T08:30:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 3, jakso 8/24: Kuningatarsmaragdi",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=18"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-20T11:45:00+02:00",
+      "ends_at": "2027-01-20T12:10:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 4, jakso 20/25: Merenneito ja lohikäärmeen kyynel",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=18"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-20T12:10:00+02:00",
+      "ends_at": "2027-01-20T12:35:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 4, jakso 21/25: Retki renessanssiin",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=18"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-20T12:35:00+02:00",
+      "ends_at": "2027-01-20T13:00:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 4, jakso 22/25: Punainen Kuutamo",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=18"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-20T13:00:00+02:00",
+      "ends_at": "2027-01-20T13:25:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 4, jakso 23/25: Koulunpenkille",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=18"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-20T13:25:00+02:00",
+      "ends_at": "2027-01-20T13:50:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 4, jakso 24/25: Lumimiehen tarina",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=18"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "Nelonen"
+      },
+      "starts_at": "2027-01-21T06:05:00+02:00",
+      "ends_at": "2027-01-21T06:30:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": null,
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://www.telsu.fi/20270121"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "Sub"
+      },
+      "starts_at": "2027-01-21T07:10:00+02:00",
+      "ends_at": "2027-01-21T07:35:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": null,
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://www.telsu.fi/20270121"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "Sub"
+      },
+      "starts_at": "2027-01-21T07:35:00+02:00",
+      "ends_at": "2027-01-21T08:00:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": null,
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://www.telsu.fi/20270121"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "Nelonen"
+      },
+      "starts_at": "2027-01-22T06:05:00+02:00",
+      "ends_at": "2027-01-22T06:30:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": null,
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://www.telsu.fi/20270122"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "Sub"
+      },
+      "starts_at": "2027-01-22T07:15:00+02:00",
+      "ends_at": "2027-01-22T07:40:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 4, jakso 15/25: Nipsu on reipas apuri",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=20"
+        },
+        {
+          "url": "https://www.telsu.fi/20270122"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "Sub"
+      },
+      "starts_at": "2027-01-22T07:40:00+02:00",
+      "ends_at": "2027-01-22T08:05:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 4, jakso 16/25: Muumipeikko ja Haisuli vaihtavat paikkaa",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=20"
+        },
+        {
+          "url": "https://www.telsu.fi/20270122"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-22T06:00:00+02:00",
+      "ends_at": "2027-01-22T06:25:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 2, jakso 13/26: Primadonna ja voimamies",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=20"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-22T06:25:00+02:00",
+      "ends_at": "2027-01-22T06:50:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 2, jakso 14/26: Palaa kotiin Nuuskamuikkunen!",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=20"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-22T07:15:00+02:00",
+      "ends_at": "2027-01-22T07:40:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 3, jakso 18/24: Muumipeikko povaa tulevaisuutta",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=20"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-22T07:40:00+02:00",
+      "ends_at": "2027-01-22T08:05:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 3, jakso 19/24: Iso pamaus",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=20"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-22T08:05:00+02:00",
+      "ends_at": "2027-01-22T08:30:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 3, jakso 20/24: Muumipappa tahtoo nuortua",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=20"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-22T10:30:00+02:00",
+      "ends_at": "2027-01-22T10:55:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 1, jakso 15/26: Noitametsän asukkaat",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=20"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-22T10:55:00+02:00",
+      "ends_at": "2027-01-22T11:20:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 1, jakso 16/26: Kohta tulee joulu",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=20"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-22T11:20:00+02:00",
+      "ends_at": "2027-01-22T11:45:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 1, jakso 17/26: Matka majakalle",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=20"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-22T11:45:00+02:00",
+      "ends_at": "2027-01-22T12:10:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 1, jakso 18/26: Majakan vartija",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=20"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-22T12:10:00+02:00",
+      "ends_at": "2027-01-22T12:35:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 1, jakso 19/26: Vilijonkka muuttaa naapuriin",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=20"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV3"
+      },
+      "starts_at": "2027-01-23T06:25:00+02:00",
+      "ends_at": "2027-01-23T06:50:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 4, jakso 9/25: Aikamatka esi-isien luo",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=21"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV3"
+      },
+      "starts_at": "2027-01-23T06:50:00+02:00",
+      "ends_at": "2027-01-23T07:15:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 4, jakso 10/25: Tahmatassu ja salaisuudet",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=21"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "Sub"
+      },
+      "starts_at": "2027-01-23T07:15:00+02:00",
+      "ends_at": "2027-01-23T07:40:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 4, jakso 11/25: Vierailulla Mimmi-tädin luona",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=21"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "Sub"
+      },
+      "starts_at": "2027-01-23T07:40:00+02:00",
+      "ends_at": "2027-01-23T08:05:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 4, jakso 12/25: Aikamatka aavikolle",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=21"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-23T06:00:00+02:00",
+      "ends_at": "2027-01-23T06:25:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 2, jakso 11/26: Muumilaakson varas",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=21"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-23T06:25:00+02:00",
+      "ends_at": "2027-01-23T06:50:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 2, jakso 12/26: Taianomainen auringonpimennys",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=21"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-23T07:15:00+02:00",
+      "ends_at": "2027-01-23T07:40:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 3, jakso 15/24: Hienot naamiaiset",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=21"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-23T07:40:00+02:00",
+      "ends_at": "2027-01-23T08:05:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 3, jakso 16/24: Vampyyri hukassa",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=21"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-23T08:05:00+02:00",
+      "ends_at": "2027-01-23T08:30:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 3, jakso 17/24: Hirmuinen Pikku Myy",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=21"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-23T10:30:00+02:00",
+      "ends_at": "2027-01-23T10:55:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 1, jakso 10/26: Arvoituksellinen matkalaukku",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=21"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-23T10:55:00+02:00",
+      "ends_at": "2027-01-23T11:20:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 1, jakso 11/26: Muumipeikko löytää lohikäärmeen",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=21"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-23T11:20:00+02:00",
+      "ends_at": "2027-01-23T11:45:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 1, jakso 12/26: Taikuri ja kuningasrubiini",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=21"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-23T11:45:00+02:00",
+      "ends_at": "2027-01-23T12:10:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 1, jakso 13/26: Prinsessa Niiskuneiti",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=21"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-23T12:10:00+02:00",
+      "ends_at": "2027-01-23T12:35:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 1, jakso 14/26: Muumimamman ruokahuolet",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=21"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV3"
+      },
+      "starts_at": "2027-01-24T06:25:00+02:00",
+      "ends_at": "2027-01-24T06:50:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 4, jakso 13/25: Aikamatka Kleopatran luo",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=22"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV3"
+      },
+      "starts_at": "2027-01-24T06:50:00+02:00",
+      "ends_at": "2027-01-24T07:15:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 4, jakso 14/25: Aarrekartta",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=22"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "Sub"
+      },
+      "starts_at": "2027-01-24T07:15:00+02:00",
+      "ends_at": "2027-01-24T07:40:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 4, jakso 15/25: Nipsu on reipas apuri",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=22"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "Sub"
+      },
+      "starts_at": "2027-01-24T07:40:00+02:00",
+      "ends_at": "2027-01-24T08:05:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 4, jakso 16/25: Muumipeikko ja Haisuli vaihtavat paikkaa",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=22"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-24T06:00:00+02:00",
+      "ends_at": "2027-01-24T06:25:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 2, jakso 13/26: Primadonna ja voimamies",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=22"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-24T06:25:00+02:00",
+      "ends_at": "2027-01-24T06:50:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 2, jakso 14/26: Palaa kotiin Nuuskamuikkunen!",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=22"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-24T07:15:00+02:00",
+      "ends_at": "2027-01-24T07:40:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 3, jakso 18/24: Muumipeikko povaa tulevaisuutta",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=22"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-24T07:40:00+02:00",
+      "ends_at": "2027-01-24T08:05:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 3, jakso 19/24: Iso pamaus",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=22"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-24T08:05:00+02:00",
+      "ends_at": "2027-01-24T08:30:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 3, jakso 20/24: Muumipappa tahtoo nuortua",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=22"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-24T10:30:00+02:00",
+      "ends_at": "2027-01-24T10:55:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 1, jakso 15/26: Noitametsän asukkaat",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=22"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-24T10:55:00+02:00",
+      "ends_at": "2027-01-24T11:20:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 1, jakso 16/26: Kohta tulee joulu",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=22"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-24T11:20:00+02:00",
+      "ends_at": "2027-01-24T11:45:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 1, jakso 17/26: Matka majakalle",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=22"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-24T11:45:00+02:00",
+      "ends_at": "2027-01-24T12:10:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 1, jakso 18/26: Majakan vartija",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=22"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "channel": {
+        "name": "MTV Juniori"
+      },
+      "starts_at": "2027-01-24T12:10:00+02:00",
+      "ends_at": "2027-01-24T12:35:00+02:00",
+      "status": "scheduled",
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Kausi 1, jakso 19/26: Vilijonkka muuttaa naapuriin",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "broadcast": null
+      },
+      "sources": [
+        {
+          "url": "https://tv.fi/?day=22"
+        }
+      ]
+    }
+  ],
+  "streaming": [
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "service": {
+        "service_id": "ruutu",
+        "name": "Ruutu",
+        "operator": "Sanoma Media Finland",
+        "url": "https://www.ruutu.fi"
+      },
+      "source_id": null,
+      "available_from": "2027-03-29T06:00:00+03:00",
+      "available_until": null,
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Jakso 2",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "program": "https://www.ruutu.fi/ohjelmat/muumilaakson-tarinoita",
+        "streaming": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ruutu.fi/ohjelmat/muumilaakson-tarinoita"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "service": {
+        "service_id": "ruutu",
+        "name": "Ruutu",
+        "operator": "Sanoma Media Finland",
+        "url": "https://www.ruutu.fi"
+      },
+      "source_id": null,
+      "available_from": "2027-03-30T06:00:00+03:00",
+      "available_until": null,
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Jakso 3",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "program": "https://www.ruutu.fi/ohjelmat/muumilaakson-tarinoita",
+        "streaming": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ruutu.fi/ohjelmat/muumilaakson-tarinoita"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "service": {
+        "service_id": "ruutu",
+        "name": "Ruutu",
+        "operator": "Sanoma Media Finland",
+        "url": "https://www.ruutu.fi"
+      },
+      "source_id": null,
+      "available_from": "2027-03-31T06:00:00+03:00",
+      "available_until": null,
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Jakso 4",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "program": "https://www.ruutu.fi/ohjelmat/muumilaakson-tarinoita",
+        "streaming": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ruutu.fi/ohjelmat/muumilaakson-tarinoita"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "service": {
+        "service_id": "ruutu",
+        "name": "Ruutu",
+        "operator": "Sanoma Media Finland",
+        "url": "https://www.ruutu.fi"
+      },
+      "source_id": null,
+      "available_from": "2027-04-16T06:00:00+03:00",
+      "available_until": null,
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Jakso 16",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "program": "https://www.ruutu.fi/ohjelmat/muumilaakson-tarinoita",
+        "streaming": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ruutu.fi/ohjelmat/muumilaakson-tarinoita"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "service": {
+        "service_id": "ruutu",
+        "name": "Ruutu",
+        "operator": "Sanoma Media Finland",
+        "url": "https://www.ruutu.fi"
+      },
+      "source_id": null,
+      "available_from": "2027-04-19T06:00:00+03:00",
+      "available_until": null,
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Jakso 17",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "program": "https://www.ruutu.fi/ohjelmat/muumilaakson-tarinoita",
+        "streaming": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ruutu.fi/ohjelmat/muumilaakson-tarinoita"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "service": {
+        "service_id": "ruutu",
+        "name": "Ruutu",
+        "operator": "Sanoma Media Finland",
+        "url": "https://www.ruutu.fi"
+      },
+      "source_id": null,
+      "available_from": "2027-04-20T06:00:00+03:00",
+      "available_until": null,
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Jakso 18",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "program": "https://www.ruutu.fi/ohjelmat/muumilaakson-tarinoita",
+        "streaming": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ruutu.fi/ohjelmat/muumilaakson-tarinoita"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "service": {
+        "service_id": "ruutu",
+        "name": "Ruutu",
+        "operator": "Sanoma Media Finland",
+        "url": "https://www.ruutu.fi"
+      },
+      "source_id": null,
+      "available_from": "2027-04-21T06:00:00+03:00",
+      "available_until": null,
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Jakso 19",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "program": "https://www.ruutu.fi/ohjelmat/muumilaakson-tarinoita",
+        "streaming": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ruutu.fi/ohjelmat/muumilaakson-tarinoita"
+        }
+      ]
+    },
+    {
+      "program": {
+        "title": "Muumilaakson tarinoita",
+        "media_type": "tv",
+        "original_title": "Tanoshî Mûmin ikka",
+        "year": 1990,
+        "tmdb_id": 67575,
+        "imdb_id": "tt0247117"
+      },
+      "service": {
+        "service_id": "ruutu",
+        "name": "Ruutu",
+        "operator": "Sanoma Media Finland",
+        "url": "https://www.ruutu.fi"
+      },
+      "source_id": null,
+      "available_from": "2027-04-22T06:00:00+03:00",
+      "available_until": null,
+      "observed_at": "2027-01-02T11:27:45+02:00",
+      "episode": "Jakso 20",
+      "language": {
+        "dialogue": null,
+        "subtitles": []
+      },
+      "urls": {
+        "program": "https://www.ruutu.fi/ohjelmat/muumilaakson-tarinoita",
+        "streaming": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ruutu.fi/ohjelmat/muumilaakson-tarinoita"
+        }
+      ]
+    }
+  ]
+}
