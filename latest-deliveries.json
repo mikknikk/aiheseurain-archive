@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02T11:13:02+02:00",
-  "completed_delivery_count": 629,
+  "updated_at": "2027-01-02T11:14:17+02:00",
+  "completed_delivery_count": 630,
   "monitor_count": 22,
   "monitors": {
     "avaruus_news-report": {
@@ -155,9 +155,9 @@
       "topic_id": "tokusatsu",
       "task_type_id": "review",
       "profile_ids": [],
-      "task_id": "tokusatsu_review--20270101T073906+0200-a16bcc32",
-      "archive_path": "2027/01/tokusatsu_review--20270101T073906+0200-a16bcc32",
-      "completed_at": "2027-01-01T07:40:29+02:00",
+      "task_id": "tokusatsu_review--20270102T111303+0200-9870eaeb",
+      "archive_path": "2027/01/tokusatsu_review--20270102T111303+0200-9870eaeb",
+      "completed_at": "2027-01-02T11:14:17+02:00",
       "state_files": {}
     },
     "tolkien_event-monitor": {
