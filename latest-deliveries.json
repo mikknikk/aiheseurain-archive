@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02T11:39:23+02:00",
-  "completed_delivery_count": 637,
+  "updated_at": "2027-01-02T11:43:30+02:00",
+  "completed_delivery_count": 638,
   "monitor_count": 22,
   "monitors": {
     "avaruus_news-report": {
@@ -19,9 +19,9 @@
       "topic_id": "euroviisut",
       "task_type_id": "news-report",
       "profile_ids": [],
-      "task_id": "euroviisut_news-report--20270102T065107+0200-c1cd6fff",
-      "archive_path": "2027/01/euroviisut_news-report--20270102T065107+0200-c1cd6fff",
-      "completed_at": "2027-01-02T06:52:13+02:00",
+      "task_id": "euroviisut_news-report--20270102T113925+0200-5926ba5f",
+      "archive_path": "2027/01/euroviisut_news-report--20270102T113925+0200-5926ba5f",
+      "completed_at": "2027-01-02T11:43:30+02:00",
       "state_files": {}
     },
     "gurmeet-ram-rahim_news-report": {
