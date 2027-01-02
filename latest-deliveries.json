@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02T11:21:55+02:00",
-  "completed_delivery_count": 633,
+  "updated_at": "2027-01-02T11:29:05+02:00",
+  "completed_delivery_count": 634,
   "monitor_count": 22,
   "monitors": {
     "avaruus_news-report": {
@@ -91,11 +91,11 @@
       "topic_id": "muumit",
       "task_type_id": "tv-monitor",
       "profile_ids": [],
-      "task_id": "muumit_tv-monitor--20270102T005741+0200-cd5ddaed",
-      "archive_path": "2027/01/muumit_tv-monitor--20270102T005741+0200-cd5ddaed",
-      "completed_at": "2027-01-02T06:48:26+02:00",
+      "task_id": "muumit_tv-monitor--20270102T112156+0200-3434aea5",
+      "archive_path": "2027/01/muumit_tv-monitor--20270102T112156+0200-3434aea5",
+      "completed_at": "2027-01-02T11:29:05+02:00",
       "state_files": {
-        "tv-broadcasts.json": "2027/01/muumit_tv-monitor--20270102T005741+0200-cd5ddaed/tv-broadcasts.json"
+        "tv-broadcasts.json": "2027/01/muumit_tv-monitor--20270102T112156+0200-3434aea5/tv-broadcasts.json"
       }
     },
     "ohjelmoitava-elektroniikka_practical-guide": {
