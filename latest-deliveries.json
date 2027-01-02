@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02T06:49:37+02:00",
-  "completed_delivery_count": 612,
+  "updated_at": "2027-01-02T06:50:26+02:00",
+  "completed_delivery_count": 613,
   "monitor_count": 22,
   "monitors": {
     "avaruus_news-report": {
@@ -165,9 +165,9 @@
       "topic_id": "tolkien",
       "task_type_id": "event-monitor",
       "profile_ids": [],
-      "task_id": "tolkien_event-monitor--20270101T072903+0200-a264c05d",
-      "archive_path": "2027/01/tolkien_event-monitor--20270101T072903+0200-a264c05d",
-      "completed_at": "2027-01-01T07:30:36+02:00",
+      "task_id": "tolkien_event-monitor--20270102T064938+0200-5d33a7ef",
+      "archive_path": "2027/01/tolkien_event-monitor--20270102T064938+0200-5d33a7ef",
+      "completed_at": "2027-01-02T06:50:26+02:00",
       "state_files": {}
     },
     "tolkien_news-report": {
