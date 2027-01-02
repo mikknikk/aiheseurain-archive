@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02T11:43:30+02:00",
-  "completed_delivery_count": 638,
+  "updated_at": "2027-01-02T11:47:12+02:00",
+  "completed_delivery_count": 639,
   "monitor_count": 22,
   "monitors": {
     "avaruus_news-report": {
@@ -135,9 +135,9 @@
       "topic_id": "taylor-swift",
       "task_type_id": "news-report",
       "profile_ids": [],
-      "task_id": "taylor-swift_news-report--20270102T065214+0200-06880e4d",
-      "archive_path": "2027/01/taylor-swift_news-report--20270102T065214+0200-06880e4d",
-      "completed_at": "2027-01-02T06:53:58+02:00",
+      "task_id": "taylor-swift_news-report--20270102T114331+0200-356632a8",
+      "archive_path": "2027/01/taylor-swift_news-report--20270102T114331+0200-356632a8",
+      "completed_at": "2027-01-02T11:47:12+02:00",
       "state_files": {}
     },
     "tokusatsu_news-report": {
