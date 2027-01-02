@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02T11:37:25+02:00",
-  "completed_delivery_count": 636,
+  "updated_at": "2027-01-02T11:39:23+02:00",
+  "completed_delivery_count": 637,
   "monitor_count": 22,
   "monitors": {
     "avaruus_news-report": {
@@ -185,9 +185,9 @@
       "topic_id": "tolkien",
       "task_type_id": "screening-monitor",
       "profile_ids": [],
-      "task_id": "tolkien_screening-monitor--20270102T065028+0200-f431991f",
-      "archive_path": "2027/01/tolkien_screening-monitor--20270102T065028+0200-f431991f",
-      "completed_at": "2027-01-02T06:51:06+02:00",
+      "task_id": "tolkien_screening-monitor--20270102T113727+0200-a2f5544c",
+      "archive_path": "2027/01/tolkien_screening-monitor--20270102T113727+0200-a2f5544c",
+      "completed_at": "2027-01-02T11:39:23+02:00",
       "state_files": {}
     },
     "tolkien_tv-monitor": {
