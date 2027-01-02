@@ -1,0 +1,9 @@
+{
+  "monitor_id": "avaruus_news-report",
+  "topic_id": "avaruus",
+  "task_type_id": "news-report",
+  "profiles": [],
+  "period_start": "2027-01-02T06:55:54+02:00",
+  "activated_at": "2027-01-02T11:49:37+02:00",
+  "task_id": "avaruus_news-report--20270102T114937+0200-ea7a6ac4"
+}
